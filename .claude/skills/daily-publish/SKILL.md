@@ -26,7 +26,8 @@ so no one has to keep a list.
    `node scripts/bing-keyword-volume.mjs "<keyword>"`; replace any with no Bing data.
 5. **Titles and openings** follow the winners: a specific hook after the colon, a description
    and a lede that open with the one truth readers get wrong (see rule 0.5 in
-   `.claude/skills/daily-amazon-guide/SKILL.md`).
+   `.claude/skills/daily-amazon-guide/SKILL.md`). Descriptions are 120-160 characters and end
+   on a full sentence; `SEO.astro` cuts longer ones mid-thought.
 
 ## 1. Get the brief
 
