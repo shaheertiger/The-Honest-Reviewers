@@ -38,6 +38,8 @@ These come from the analysis of the Nov 6-17 traffic jump: what made it, and wha
      "Which to Buy, Which to Skip", "Simple Wins". Generic "Tested & Ranked" or a list of
      product types ("Basket, Dual-Zone and Oven-Style") is what the low-CTR pages use.
    - **Description** opens with the one truth buyers get wrong, then what the page gives.
+     **120-160 characters, ending on a full sentence.** `SEO.astro` cuts anything longer, and
+     on Nov 28 273 of 378 rewritten descriptions were showing on Bing cut off with "…".
    - **Hero paragraph** under the H1 leads with that truth: "The little solar panel on a
      power bank looks like free, endless power. It adds a few percent a day. Here is what
      actually keeps phones charged off grid: ..."
