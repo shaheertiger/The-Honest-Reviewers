@@ -108,6 +108,8 @@ const priorityGuides = new Set([
   'best-gas-fire-pit',
   'best-firewood-rack',
   'best-cordless-glue-gun',
+  'best-heat-gun',
+  'best-natural-gas-detector',
   'best-electric-screwdriver',
   'best-camping-stove',
   'best-weatherstripping-for-doors',
