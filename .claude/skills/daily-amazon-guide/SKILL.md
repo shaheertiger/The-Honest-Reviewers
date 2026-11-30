@@ -54,6 +54,33 @@ These come from the analysis of the Nov 6-17 traffic jump: what made it, and wha
 7. **Season decides.** Write in the niche that is about to peak (winter outage and heating
    from November to February; driveway, deck and lawn from February to April). Bing and
    DuckDuckGo reward guides that are live before the peak.
+8. **One Bing guide and one Vercel guide every day** (owner, Nov 30). Pull both data sets
+   fresh every run, then write exactly two guides:
+   - **The Bing guide** is chosen from Bing data: a gap next to the page earning the most
+     Bing clicks (`node scripts/bing-report.mjs` "top pages by clicks", `working`, `rising`,
+     or `GetPageStats` for the last 4 weeks), with demand confirmed by
+     `scripts/bing-keyword-volume.mjs`. It is written for Bing-powered engines (Bing,
+     DuckDuckGo, Yahoo): the query's exact wording in the title, H1 and first sentence.
+   - **The Vercel guide** is chosen from Vercel data: a gap next to the page with the most
+     visitors in the last 7 days, or the page rising fastest against the 7 days before
+     (run `aggregate_pageviews` for both weeks). It must be a different niche from the Bing
+     guide where an honest gap exists; it still needs Bing demand (rule 0.3).
+   Name the source page and its numbers for each guide in the report. If one source has no
+   honest gap, write only the other and say why.
+9. **Copy the top-ranking pages' structure, links included** (owner, Nov 30). Before
+   writing, open the top 2 pages by Bing clicks in the guide's niche (they are frozen: read,
+   never edit) and match them. Measured on Nov 30, the click-earning roundups have:
+   15-19 numbered H2s, 35-65 H3s, 1-2 comparison tables, 7 products with 16 Amazon links,
+   about 6,000-7,800 words of HTML text, **25-45 unique internal links**, and **6-12 links
+   inside body paragraphs** (not only in the related grid). New guides must hit the same
+   ranges: put 8-12 contextual links in the body (pillar, the source page, siblings, how-to
+   and cost pages in the cluster, each anchored on the target page's keyword), plus the
+   related and more-in-category grids, so the page reaches 25+ unique internal links.
+   Inbound: link each new guide from **at least 3** related pages outside the top 40 (cards
+   or one-sentence body links) and from `best-of`, so it is not an orphan.
+   After the build, run `node scripts/structure-check.mjs <slug> [<slug>]`: it prints each
+   guide's H2/H3/table/Amazon counts, unique internal links, paragraph links and inbound
+   pages, and exits 1 on a miss. Fix the links before pushing.
 
 ## 1. Pull 7 days of traffic from Vercel
 
@@ -228,7 +255,7 @@ Rules (same house rules as `daily-publish`):
 
 ### Writing two guides
 
-Pick the seed rows first; for two, write them in parallel: one subagent per guide, each
+The two guides are the Bing guide and the Vercel guide (rule 0.8). Pick both first, then write them in parallel: one subagent per guide, each
 given its seed row, keyword file, the "Format to follow" rules above and
 `content/semrush/seed-keywords.csv` notes, and told to create only its own spec and page,
 verify every product on Amazon (Amazon Creators API in the environment) and not to build,
@@ -238,7 +265,8 @@ and commits each guide as its own commit before one merge to `main`.
 
 ## 4. Wire it in
 
-- Link it from the **closest related page outside the top 40** (one sentence + link in the
+- Link it from **at least 3 related pages outside the top 40** (rule 0.9), starting with the
+  **closest related page outside the top 40** (one sentence + link in the
   body, or a card in its related block, or a `MANUAL_LINKS` entry in
   `scripts/build-interlinks.mjs`) and from the cluster pillar's cluster grid if the pillar is
   outside the top 40. Never edit a top-40 page (rule 0.2).
