@@ -28,6 +28,7 @@ const REPORT = process.argv.includes('--report');
 
 const MORE_SIZE = 6; // two rows of three cards
 const MAX_MORE = 9;
+const EXTRA_MORE = 3; // strong-match siblings added after the block (owner, Nov 30)
 // "best-" pages that answer a timing question rather than recommend products.
 const NOT_A_GUIDE = new Set(['best-time-of-year-to-stain-a-deck', 'best-time-to-seal-driveway']);
 // Articles with no sticky CTA whose closest guide by wording is the wrong one.
@@ -41,6 +42,8 @@ const PILLAR_OVERRIDES = {
 // Pages too unlike the rest of the site in wording for the model to place, linked
 // from the pages a reader would actually come from (host -> targets).
 const MANUAL_LINKS = {
+  'best-chainsaw': ['best-firewood-rack'],
+  'best-hookaroon-reviews': ['best-firewood-rack'],
   'best-sauna': ['best-cold-plunge'],
   'best-hot-tub': ['best-cold-plunge', 'best-sauna'],
   'best-home-gym-equipment-on-a-budget': ['best-cold-plunge', 'best-sauna', 'best-weight-bench'],
@@ -271,7 +274,7 @@ for (const slug of slugs) {
   const titles = new Map(hand.map((l) => [l.slug, l.title]));
   // Room for the guide, two close matches and every hand-picked link that still
   // fits, between two and three rows of cards.
-  const size = Math.min(MAX_MORE, Math.max(MORE_SIZE, hand.length + 3));
+  let size = Math.min(MAX_MORE, Math.max(MORE_SIZE, hand.length + 3));
   const picked = [];
   const take = (t) => {
     if (t && t !== slug && meta.has(t) && !blocked(slug, t) && !picked.includes(t) && picked.length < size) picked.push(t);
@@ -287,6 +290,12 @@ for (const slug of slugs) {
   for (const l of hand) take(l.slug);
   // Thin topics get a shorter block rather than a weak match.
   for (const [t, s] of ranked) if (s >= 0.2) take(t);
+  // Owner, Nov 30: top-ranking pages carry 25-45 internal links. Keep the block above
+  // exactly as it was and add up to EXTRA_MORE close siblings on top, held to a stronger
+  // match so longer blocks never pick up pages that only share a word ("heat gun" /
+  // "heat pump dryer").
+  size = Math.min(MAX_MORE + EXTRA_MORE, picked.length + EXTRA_MORE);
+  for (const [t, s] of ranked) if (s >= 0.35 && shared(slug, t) >= 2) take(t);
 
   more[slug] = picked.map((t) => ({ title: titles.get(t) || shortTitle(t), url: `/${t}/` }));
 
@@ -323,7 +332,7 @@ for (const slug of slugs) {
     if (inbound.get(slug).size >= MIN_INBOUND) break;
     const list = more[host];
     const entry = { title: shortTitle(slug), url: `/${slug}/` };
-    if (list.length >= MAX_MORE) {
+    if (list.length >= MAX_MORE + EXTRA_MORE) {
       // Replace the host's weakest link, never its guide (always first), and only
       // one the target can spare without dropping under the minimum itself.
       const weakest = list.slice(1).reduce((w, l) => (score(host, l.url.slice(1, -1)) < score(host, w.url.slice(1, -1)) ? l : w));
@@ -344,7 +353,7 @@ for (const [host, targets] of Object.entries(MANUAL_LINKS)) {
   for (const t of targets) {
     if (list.some((l) => l.url === `/${t}/`)) continue;
     const entry = { title: shortTitle(t), url: `/${t}/` };
-    if (list.length < MAX_MORE) list.push(entry);
+    if (list.length < MAX_MORE + EXTRA_MORE) list.push(entry);
     else if (slot > 0) list[slot--] = entry;
   }
 }
