@@ -81,6 +81,18 @@ These come from the analysis of the Nov 6-17 traffic jump: what made it, and wha
    After the build, run `node scripts/structure-check.mjs <slug> [<slug>]`: it prints each
    guide's H2/H3/table/Amazon counts, unique internal links, paragraph links and inbound
    pages, and exits 1 on a miss. Fix the links before pushing.
+10. **Shift effort to winners first** (owner, Dec 1). Each run, before writing new guides:
+   - **Link to the winners.** Take the pages earning the most Bing clicks (top pages by
+     clicks in `bing-report.mjs`, `GetPageStats` for 4 weeks). For each, add in-paragraph
+     links anchored on its exact query (e.g. "best home generators for power outages") from
+     related pages **outside the top 40**, aiming over time for 20+ linking pages per
+     winner. Linking TO a frozen page is fine; editing one is not.
+   - **Fix pages at Bing positions 4-10 first.** Pages outside the top 40 that rank 4-10
+     with impressions (query table / `GetQueryStats`) get a title and description rewrite
+     (rule 0.5), the exact query in the H1 and first sentence, an FAQ for the query, and
+     links from related pages. Only the top 3 positions earn clicks.
+   - Then write the day's guides (rule 0.8). Report the winners linked (pages and links
+     added) and the 4-10 pages fixed. The top 40 stay frozen throughout (rule 0.2).
 
 ## 1. Pull 7 days of traffic from Vercel
 
