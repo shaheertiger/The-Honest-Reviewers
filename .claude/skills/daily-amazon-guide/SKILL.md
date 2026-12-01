@@ -91,6 +91,14 @@ These come from the analysis of the Nov 6-17 traffic jump: what made it, and wha
      with impressions (query table / `GetQueryStats`) get a title and description rewrite
      (rule 0.5), the exact query in the H1 and first sentence, an FAQ for the query, and
      links from related pages. Only the top 3 positions earn clicks.
+   - **Use the study of our own winners.** `docs/thr-what-works-2026-12-01.md` (sections 1-4;
+     section 5 is about another site) and `docs/thr-study/thr-top100-2026-12-01.csv` (top 100
+     pages by Bing clicks: clicks, impressions, position, title, words, H2/H3, links out,
+     linking pages in paragraphs) are measured from this site's top performers. Read them each
+     run: pick winners to link to from the CSV (most clicks, fewest `linking_pages_in_paragraph`
+     first), match their word count and link numbers, and copy the anchor pattern (the
+     winner's exact query, repeated across many pages). Do not rewrite the same page's title
+     within 14 days; judge a change after 4-8 weeks, not days.
    - Then write the day's guides (rule 0.8). Report the winners linked (pages and links
      added) and the 4-10 pages fixed. The top 40 stay frozen throughout (rule 0.2).
 
