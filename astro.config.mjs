@@ -110,6 +110,8 @@ const priorityGuides = new Set([
   'best-cordless-glue-gun',
   'best-heat-gun',
   'best-washer-dryer-combo',
+  'best-patio-heater',
+  'best-solar-battery-charger',
   'best-automatic-transfer-switch',
   'best-natural-gas-detector',
   'best-electric-screwdriver',
