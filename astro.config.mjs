@@ -112,6 +112,8 @@ const priorityGuides = new Set([
   'best-washer-dryer-combo',
   'best-patio-heater',
   'best-laser-measure',
+  'best-water-distiller',
+  'best-generator-enclosure',
   'best-tankless-water-heater-flush-kit',
   'best-solar-battery-charger',
   'best-automatic-transfer-switch',
