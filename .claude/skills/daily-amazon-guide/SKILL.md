@@ -54,8 +54,12 @@ These come from the analysis of the Nov 6-17 traffic jump: what made it, and wha
 7. **Season decides.** Write in the niche that is about to peak (winter outage and heating
    from November to February; driveway, deck and lawn from February to April). Bing and
    DuckDuckGo reward guides that are live before the peak.
-8. **One Bing guide and one Vercel guide every day** (owner, Nov 30). Pull both data sets
-   fresh every run, then write exactly two guides:
+8. **One new guide a day, alternating Bing and Vercel** (owner, Dec 4; was two a day). Pull
+   both data sets fresh every run, then write ONE guide: on odd dates the Bing guide, on even
+   dates the Vercel guide (if that source has no honest gap, write the other one). Why: Bing
+   clicks stepped up 2-4 weeks after each internal-linking change (Sep cluster wiring -> Oct 5,
+   Oct 24 topic interlinking -> Nov 16), while page bursts raised impressions but not clicks.
+   The effort saved goes to rule 0.10.
    - **The Bing guide** is chosen from Bing data: a gap next to the page earning the most
      Bing clicks (`node scripts/bing-report.mjs` "top pages by clicks", `working`, `rising`,
      or `GetPageStats` for the last 4 weeks), with demand confirmed by
@@ -81,7 +85,9 @@ These come from the analysis of the Nov 6-17 traffic jump: what made it, and wha
    After the build, run `node scripts/structure-check.mjs <slug> [<slug>]`: it prints each
    guide's H2/H3/table/Amazon counts, unique internal links, paragraph links and inbound
    pages, and exits 1 on a miss. Fix the links before pushing.
-10. **Shift effort to winners first** (owner, Dec 1). Each run, before writing new guides:
+10. **Shift effort to winners first** (owner, Dec 1; doubled Dec 4). Each run, before writing
+   the day's guide: link to **at least 5 winners** (about 50 new in-paragraph links in total)
+   and fix **up to 4** pages at positions 4-10. Report the counts.
    - **Link to the winners.** Take the pages earning the most Bing clicks (top pages by
      clicks in `bing-report.mjs`, `GetPageStats` for 4 weeks). For each, add in-paragraph
      links anchored on its exact query (e.g. "best home generators for power outages") from
@@ -343,7 +349,7 @@ gate results, and anything skipped. Never push a guide that failed a gate.
 
 ## Guardrails
 
-- **One or two guides per run.** Never more than two. Each must be a distinct product category with its own
+- **One guide per run** (owner, Dec 4). Never more than one unless the owner asks. Each must be a distinct product category with its own
   primary keyword; never split one topic into near-duplicate pages to hit the number.
 - Never edit an existing article except to add links to the new guide, and never edit a
   top-40 page at all (rule 0.2).
