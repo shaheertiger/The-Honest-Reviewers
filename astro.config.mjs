@@ -1026,6 +1026,21 @@ const priorityGuides = new Set([
   'best-welder-for-beginners',
   'best-plasma-cutter',
   'best-kitchen-faucet',
+  'best-coffee-maker',
+  'best-blender',
+  'best-microwave',
+  'best-cookware-set',
+  'best-kitchen-knife-set',
+  'best-vacuum-sealer',
+  'best-pillow-for-side-sleepers',
+  'best-pillow-for-neck-pain',
+  'best-pillow',
+  'best-wifi-extender',
+  'best-upright-vacuum',
+  'best-washing-machine-cleaner',
+  'best-toaster-oven-air-fryer',
+  'best-bed-sheets',
+  'best-paint-for-kitchen-cabinets',
 ]);
 
 export default defineConfig({
