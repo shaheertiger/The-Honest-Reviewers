@@ -125,6 +125,27 @@ These come from the analysis of the Nov 6-17 traffic jump: what made it, and wha
    Summer and evergreen niches (lawn, deck, driveway sealing, flooring, tools) wait until
    the owner switches the season.
 
+12. **Supporting articles instead of new buyer's guides** (owner, Dec 5; replaces rule 0.8's
+   daily guide until the owner says otherwise). Each run writes **3 supporting articles**
+   (question, how-to, cost or X-vs-Y pages) for **one winter buyer's guide that has Bing
+   demand but is not getting traffic**, instead of a new buyer's guide:
+   - **Pick the guide:** winter buyer's guides (rule 0.11) outside the top 40 whose head term
+     has Bing demand (`scripts/bing-keyword-volume.mjs "<tags[0]>"`, or the volumes in
+     `content/semrush/keywords/bing-winter-best-queries-2026-12-05.csv`) but that earned few
+     Bing clicks (GetPageStats, 4 weeks) and few Vercel visitors (30 days). Rank by demand
+     divided by clicks; take the top one not worked in the last 7 days. Name it, its demand,
+     clicks and visitors in the report.
+   - **Pick the articles:** from Bing's related queries for its head term (GetRelatedKeywords:
+     how / what / does / can / vs / cost / size questions, not "best X" variants) that no page
+     answers yet, each with Bing demand. Follow `.claude/skills/daily-publish/SKILL.md` for the
+     article format, `scripts/scaffold-article.mjs`, the length gate and wiring, and the top
+     question/how-to/cost winners' layout (docs/thr-what-works-2026-12-01.md section 4).
+   - **Link up to the guide:** each article links to the guide in its first 200 words, anchored
+     on the guide's exact keyword (tags[0]), plus to its sibling articles and 1-2 related
+     winter pages; add the three articles to the guide's related grid (the guide is outside
+     the top 40, so it may be edited). Run `structure-check.mjs` on the guide afterwards.
+   - Winner links (0.10) and positions 4-10 fixes stay as they are.
+
 ## 1. Pull 7 days of traffic from Vercel
 
 Use the Vercel MCP tool `aggregate_pageviews` (load it with ToolSearch if needed):
