@@ -144,19 +144,21 @@ const MANUAL_GUIDE = {
   'how-to-winterize-outdoor-faucets': 'best-outdoor-faucet-cover', 'liquid-rubber-vs-drylok': 'best-basement-wall-sealer',
   'drylok-vs-flex-seal': 'best-basement-wall-sealer', 'sand-calculator': 'best-polymeric-sand',
   'concrete-driveway-cost': 'best-concrete-driveway-sealer-reviews', 'why-paver-sealer-turns-white': 'best-paver-sealer',
+  // Frozen pages with no Amazon link at all (owner asked for these too, Dec 5 2026).
+  'milwaukee-vs-dewalt': 'best-cordless-drills', 'how-to-remove-oil-stains-from-driveway': 'best-oil-stain-remover-for-concrete',
 };
 // Articles with no guide of ours: a generic category search only.
 const MANUAL_KEYWORD = {
   'braun-type-5544-vs-series-7': 'electric shaver', 'buzz-cut-guide': 'hair clippers',
-  'rust-converter-vs-rust-remover': 'rust converter',
+  'rust-converter-vs-rust-remover': 'rust converter', 'how-to-remove-moss-from-asphalt-driveway': 'moss killer',
 };
 const categories = {};
 for (const [slug, src] of sources) {
-  if (MANUAL_GUIDE[slug] && !FROZEN.has(slug)) {
+  if (MANUAL_GUIDE[slug]) {
     const g = MANUAL_GUIDE[slug];
     if (pillars[g]) { spokes[slug] = g; continue; }
   }
-  if (MANUAL_KEYWORD[slug] && !FROZEN.has(slug)) { categories[slug] = { keyword: MANUAL_KEYWORD[slug] }; continue; }
+  if (MANUAL_KEYWORD[slug]) { categories[slug] = { keyword: MANUAL_KEYWORD[slug] }; continue; }
   if (slug.startsWith('best-') || SKIP.has(slug) || FROZEN.has(slug) || spokes[slug]) continue;
   // A single-product review links a tagged Amazon search for the product it reviews,
   // never another product's box.
