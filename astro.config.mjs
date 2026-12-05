@@ -1041,6 +1041,7 @@ const priorityGuides = new Set([
   'best-toaster-oven-air-fryer',
   'best-bed-sheets',
   'best-paint-for-kitchen-cabinets',
+  'best-winter-boots',
 ]);
 
 export default defineConfig({
