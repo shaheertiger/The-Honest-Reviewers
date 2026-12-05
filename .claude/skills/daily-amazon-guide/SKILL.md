@@ -108,6 +108,23 @@ These come from the analysis of the Nov 6-17 traffic jump: what made it, and wha
    - Then write the day's guides (rule 0.8). Report the winners linked (pages and links
      added) and the 4-10 pages fixed. The top 40 stay frozen throughout (rule 0.2).
 
+11. **Winter only** (owner, Dec 5; until the owner says otherwise). Every part of the run
+   stays in winter niches: power outages and generators (incl. Generac/standby, transfer
+   switches, batteries, fuel), heating (space, propane, kerosene, wood/pellet, heated
+   apparel and bedding, thermostats), water heaters and frozen-pipe prevention, snow and ice
+   (snow blowers, shovels, roof rakes, ice melt, heated mats), winter car prep (jump
+   starters, battery maintainers), outage power (power stations, solar power banks,
+   lanterns, radios) and draft-proofing (weatherstripping, window kits, insulation).
+   - Winner links: pick winners in these niches first (e.g. best-home-generator-for-power-
+     outages, generac-generator-cost, best-solar-power-bank, best-gas-water-heater,
+     best-indoor-heater-for-power-outage, best-natural-gas-generator, best-ice-melt-for-
+     concrete, best-indoor-propane-heater, best-kerosene-heater) and host links on winter pages.
+   - Positions 4-10 fixes: winter pages only (e.g. ego-snow-blower, best-mini-split-heat-pump,
+     best-heat-pump-water-heater, best-snow-blower pages).
+   - New guide: a winter product only; if no honest winter gap has Bing demand, write none.
+   Summer and evergreen niches (lawn, deck, driveway sealing, flooring, tools) wait until
+   the owner switches the season.
+
 ## 1. Pull 7 days of traffic from Vercel
 
 Use the Vercel MCP tool `aggregate_pageviews` (load it with ToolSearch if needed):
