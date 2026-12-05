@@ -82,8 +82,10 @@ function guideTitle(src) {
 const { ranked } = buildClusters();
 const pillars = {};
 const spokes = {};
+const clusterOf = {};
 
 for (const { pillar, spokes: list } of ranked) {
+  for (const spoke of list) clusterOf[spoke] ??= pillar;
   const src = readFileSync(join(PAGES_DIR, `${pillar}.astro`), 'utf8');
   const block = firstProductBlock(src);
   if (!block) continue;
@@ -122,7 +124,62 @@ for (const [spoke, pillar] of Object.entries(spokes)) {
   if (!pillars[pillar] || isReview || !(explicit || related)) delete spokes[spoke];
 }
 
-writeFileSync(OUT, JSON.stringify({ pillars, spokes }, null, 2) + '\n');
+// Owner rule (Dec 5, 2026): every question article carries an affiliate link for its
+// category. (1) An article whose sticky CTA names a guide with a #1 pick gets that pick,
+// even when the cluster report filed it under a different guide. (2) Any other question
+// article gets a generic, tagged Amazon category search for its guide's keyword
+// (TopPick.astro renders it). Frozen top-40 pages and single-product reviews are left out.
+const FROZEN = new Set(JSON.parse(readFileSync(join(ROOT, 'scripts', 'frozen-pages.json'), 'utf8')).pages);
+const SKIP = new Set(['index', 'best-of', '404', 'about', 'contact', 'privacy-policy', 'terms', 'affiliate-disclosure', 'home-improvement-ideas', 'how-we-test']);
+const ctaGuide = (src) => src?.match(/stickyCta=\{\{[\s\S]*?link:\s*"\/(best-[a-z0-9-]+)\/"/)?.[1];
+const guideKeyword = (slug) => {
+  const src = sources.get(slug);
+  const tag = src?.match(/tags[^\[]*\[\s*["']([^"']+)["']/)?.[1];
+  return (tag || slug.replace(/^best-/, '').replace(/-/g, ' ')).replace(/^best\s+/, '').replace(/\s+reviews?$/, '');
+};
+// Hand-checked matches the slug rules miss or get loosely.
+const MANUAL_GUIDE = {
+  'dewalt-vs-makita': 'best-cordless-drills', 'milwaukee-vs-ryobi': 'best-cordless-drills',
+  'joint-compound-vs-spackle': 'best-spackle', 'silane-vs-siloxane-sealers': 'best-penetrating-concrete-sealer',
+  'how-to-winterize-outdoor-faucets': 'best-outdoor-faucet-cover', 'liquid-rubber-vs-drylok': 'best-basement-wall-sealer',
+  'drylok-vs-flex-seal': 'best-basement-wall-sealer', 'sand-calculator': 'best-polymeric-sand',
+  'concrete-driveway-cost': 'best-concrete-driveway-sealer-reviews', 'why-paver-sealer-turns-white': 'best-paver-sealer',
+};
+// Articles with no guide of ours: a generic category search only.
+const MANUAL_KEYWORD = {
+  'braun-type-5544-vs-series-7': 'electric shaver', 'buzz-cut-guide': 'hair clippers',
+  'rust-converter-vs-rust-remover': 'rust converter',
+};
+const categories = {};
+for (const [slug, src] of sources) {
+  if (MANUAL_GUIDE[slug] && !FROZEN.has(slug)) {
+    const g = MANUAL_GUIDE[slug];
+    if (pillars[g]) { spokes[slug] = g; continue; }
+  }
+  if (MANUAL_KEYWORD[slug] && !FROZEN.has(slug)) { categories[slug] = { keyword: MANUAL_KEYWORD[slug] }; continue; }
+  if (slug.startsWith('best-') || SKIP.has(slug) || FROZEN.has(slug) || spokes[slug]) continue;
+  // A single-product review links a tagged Amazon search for the product it reviews,
+  // never another product's box.
+  if (/-reviews?$/.test(slug)) {
+    const g = ctaGuide(src);
+    categories[slug] = {
+      keyword: slug.replace(/-reviews?$/, '').replace(/-/g, ' '),
+      ...(g && sources.has(g) ? { guide: g, title: guideTitle(sources.get(g)) } : {}),
+    };
+    continue;
+  }
+  let guide = ctaGuide(src);
+  // No sticky CTA: fall back to the cluster's guide when the slug shares a topic word with it.
+  if (!guide && clusterOf[slug]) {
+    const g = tokens(clusterOf[slug]);
+    if ([...tokens(slug)].some((w) => g.has(w))) guide = clusterOf[slug];
+  }
+  if (!guide || !sources.has(guide)) continue;
+  if (pillars[guide]) { spokes[slug] = guide; continue; }
+  categories[slug] = { guide, keyword: guideKeyword(guide), title: guideTitle(sources.get(guide)) };
+}
+
+writeFileSync(OUT, JSON.stringify({ pillars, spokes, categories }, null, 2) + '\n');
 
 // ---------------------------------------------------------------------------
 // src/data/guide-links.json, for PlanTheJob.astro on every guide:
