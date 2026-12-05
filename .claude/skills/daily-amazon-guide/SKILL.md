@@ -108,7 +108,7 @@ These come from the analysis of the Nov 6-17 traffic jump: what made it, and wha
    - Then write the day's guides (rule 0.8). Report the winners linked (pages and links
      added) and the 4-10 pages fixed. The top 40 stay frozen throughout (rule 0.2).
 
-11. **Winter only** (owner, Dec 5; until the owner says otherwise). Every part of the run
+11. **Winter first** (owner, Dec 5; softened the same day: prefer winter, all-season allowed for supporting articles, see 0.12). Every part of the run
    stays in winter niches: power outages and generators (incl. Generac/standby, transfer
    switches, batteries, fuel), heating (space, propane, kerosene, wood/pellet, heated
    apparel and bedding, thermostats), water heaters and frozen-pipe prevention, snow and ice
@@ -129,7 +129,10 @@ These come from the analysis of the Nov 6-17 traffic jump: what made it, and wha
    daily guide until the owner says otherwise). Each run writes **3 supporting articles**
    (question, how-to, cost or X-vs-Y pages) for **one winter buyer's guide that has Bing
    demand but is not getting traffic**, instead of a new buyer's guide:
-   - **Pick the guide:** winter buyer's guides (rule 0.11) outside the top 40 whose head term
+   - **Season (owner, Dec 5, later):** no hard rule. Prefer winter guides; all-season
+     (evergreen) guides are allowed too, e.g. kitchen, bedding, home-network guides. Summer-only
+     niches still wait.
+   - **Pick the guide:** winter buyer's guides (rule 0.11), or all-season ones, outside the top 40 whose head term
      has Bing demand (`scripts/bing-keyword-volume.mjs "<tags[0]>"`, or the volumes in
      `content/semrush/keywords/bing-winter-best-queries-2026-12-05.csv`) but that earned few
      Bing clicks (GetPageStats, 4 weeks) and few Vercel visitors (30 days). Rank by demand
