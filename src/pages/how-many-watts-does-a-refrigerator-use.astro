@@ -1,0 +1,673 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import TopPick from "../components/TopPick.astro";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Best Small Generators for Home",
+    "url": "/best-small-generator-for-home/"
+  },
+  {
+    "title": "Generator Wattage Chart",
+    "url": "/generator-wattage-chart/"
+  },
+  {
+    "title": "Can a Portable Power Station Run a Refrigerator?",
+    "url": "/can-a-portable-power-station-run-a-refrigerator/"
+  },
+  {
+    "title": "How Many Watts to Power a House",
+    "url": "/how-many-watts-to-power-a-house/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-06", modified: "2026-12-06" });
+const title = "How Many Watts Does a Refrigerator Use? Running vs Startup";
+const description =
+  "A modern fridge runs on about 100-250 watts but needs several times that for a second at startup. Here is how to read your label and size a generator.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.thehonestreviewers.com/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.thehonestreviewers.com/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "How Many Watts Does a Refrigerator Use",
+          item: "https://www.thehonestreviewers.com/how-many-watts-does-a-refrigerator-use/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "How many watts does a refrigerator use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A modern full-size refrigerator typically draws about 100 to 250 watts while the compressor runs, and briefly several times that at startup. Averaged over a day, because the compressor cycles on and off, most use 40 to 90 watts, or about 1 to 2 kWh per day. Older fridges and large side-by-side models use more."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many watts does a refrigerator need to start?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Startup surge is commonly three to five times running watts, so roughly 600 to 2,000 watts for a typical fridge, and generator charts plan around 2,200 watts to be safe. The surge lasts only a fraction of a second, but your generator or power station must be able to deliver it or the compressor will not start."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many kWh does a refrigerator use per day?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most current full-size refrigerators use about 1 to 2 kWh per day, based on EnergyGuide ratings of roughly 400 to 800 kWh per year. Divide the yearly figure on your label by 365 for your own daily number. Hot rooms, frequent door openings and dirty condenser coils all push real use above the label."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will a 2,000-watt generator run a refrigerator?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually yes. A 2,000-watt inverter generator typically delivers about 1,600 to 1,800 running watts and 2,000 starting watts, which covers the startup surge of most modern full-size fridges. It will not leave much headroom for other large loads, so add lights and phone chargers but avoid space heaters or microwaves at the same time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I find out how many watts my fridge uses?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check the EnergyGuide label or look it up by model number for yearly kWh, then check the data plate inside the fridge for amps and volts. Multiply amps by volts for a maximum wattage. For your real running draw and daily kWh, plug the fridge into a plug-in electricity usage monitor for a few days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long can a power station run a refrigerator?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide the power station's usable watt-hours by your fridge's average hourly use. A modern fridge using 1.5 kWh a day averages about 60 watts, so a 1,000 Wh unit, after inverter losses, typically runs it for roughly 8 to 14 hours. Cycling the fridge on and off in an outage stretches that further."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a fridge use more power in summer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A refrigerator works harder when the surrounding air is warmer, so a fridge in a hot kitchen or an uninsulated garage runs its compressor more often and uses more energy than its label suggests. Keeping the condenser coils clean and leaving a few inches of space around the cabinet helps it shed heat efficiently."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      description: description,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "The Honest Reviewers" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Home Emergency Preparedness",
+    tags: [
+      "how many watts does a refrigerator use",
+      "refrigerator wattage",
+      "refrigerator starting watts",
+      "refrigerator kwh per day",
+      "what size generator to run a refrigerator",
+      "refrigerator running watts"
+    ],
+  }}
+  jsonLd={schema}
+  stickyCta={{
+    text: "See Our Top Small Generator Picks",
+    link: "/best-small-generator-for-home/",
+  }}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Power Explained
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          How Many Watts Does a <span class="text-[#38BDF8]">Refrigerator Use?</span>
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          A modern full-size refrigerator draws roughly 100 to 250 watts while the compressor runs, and several times that for a split second when it starts. That startup surge, not the running number, decides what generator or power station can carry it.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#three-numbers"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            Get the Numbers
+          </a>
+          <a
+            href="#faq"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Jump to the FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Consumer Product Testing &amp; Materials Performance Specialist</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="14.8k" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#three-numbers" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Three Wattage Numbers</a>
+          <a href="#by-type" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. Watts by Refrigerator Type</a>
+          <a href="#kwh" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. kWh per Day and Year</a>
+          <a href="#read-label" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Read Your Own Label</a>
+          <a href="#startup" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Startup Surge Explained</a>
+          <a href="#generator-size" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. What Generator Runs It</a>
+          <a href="#outage" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Running a Fridge in an Outage</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          Most people overestimate how much power a refrigerator uses while it runs and underestimate how much it needs to start. A typical modern full-size fridge pulls about 100 to 250 watts with the compressor on, averages well under 100 watts across a whole day because the compressor cycles, and briefly demands 600 to 2,000 watts or more at startup. Below are the three numbers that matter, how to find them on your own fridge, and what that means if you are shopping for the <a href="/best-small-generator-for-home/">best small generator for home</a> or a power station to keep food cold in an outage.
+        </p>
+
+        <TopPick />
+
+        <div id="three-numbers" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. A Refrigerator Has Three Wattage Numbers, Not One
+          </h2>
+
+          <p>
+            The reason answers to this question vary so wildly online is that a refrigerator does not have one wattage. It has a running wattage, the power it pulls while the compressor is actually on; a starting or surge wattage, the brief spike when the compressor motor kicks on; and an average wattage, which is what it uses across a full day once you account for the hours the compressor sits idle. Each number answers a different question, and mixing them up is how people buy a generator that is too small or a power station that is far too big.
+          </p>
+
+          <p>
+            Running watts are what most people mean. For a modern full-size refrigerator that figure usually sits somewhere between 100 and 250 watts, based on what manufacturers and the DOE's efficiency data imply for current models. A compact dorm fridge can run on 50 to 100 watts, while an older side-by-side or a fridge from the 1990s can pull 300 to 800 watts. Running watts matter when you add up everything you want a generator to carry at once.
+          </p>
+
+          <p>
+            Starting watts are the number that trips inverters and stalls small generators. An induction motor needs far more current to get moving than to keep turning, so for a fraction of a second the compressor can demand three to five times its running draw, sometimes more. That is why generator wattage charts, including our own <a href="/generator-wattage-chart/">generator wattage chart</a>, list a refrigerator at roughly 700 running watts and up to 2,200 starting watts. Those are deliberately conservative planning figures that cover older and larger units.
+          </p>
+
+          <p>
+            Average watts are what your electric bill sees. A compressor typically runs somewhere between a third and half of the time, depending on room temperature, how full the fridge is and how often the door opens. A fridge that draws 150 watts while running but only runs 40 percent of the time averages about 60 watts. Multiply average watts by 24 and you get daily energy, which is the number that decides how long a battery lasts.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-4">Typical Modern Full-Size Fridge</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+              <div>
+                <p class="text-3xl font-black text-white">100-250W</p>
+                <p class="text-gray-400 text-xs mt-1">Running, compressor on</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">600-2,000W+</p>
+                <p class="text-gray-400 text-xs mt-1">Brief startup surge</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-white">40-90W</p>
+                <p class="text-gray-400 text-xs mt-1">Average across a day</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">1-2 kWh</p>
+                <p class="text-gray-400 text-xs mt-1">Energy per day</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="by-type" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. How Many Watts Each Type of Refrigerator Uses
+          </h2>
+
+          <p>
+            Size and layout change the numbers more than brand does. A top-freezer fridge is usually the most efficient full-size design, because the freezer sits above the warm compressor and the cabinet is simple. French door and side-by-side models add through-the-door ice and water, larger freezers and more door gaskets, all of which push consumption up. Compact fridges draw less power simply because they cool less space, though per cubic foot they are often the least efficient option in the house.
+          </p>
+
+          <p>
+            The table below gives typical ranges. Running and starting figures are the sort you will see on manufacturer spec sheets, data plates and generator sizing charts; the yearly figures are the range you will see on yellow EnergyGuide labels for current models in each category. Treat them as a starting point rather than a rule: your own model can sit above or below the range, and the only number that is truly yours is on your own label.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Type</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Running watts</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Starting watts</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Typical kWh per year</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Compact / mini fridge</td>
+                    <td class="px-4 py-4 text-gray-700">50-100W</td>
+                    <td class="px-4 py-4 text-gray-700">300-600W</td>
+                    <td class="px-4 py-4 text-gray-700">200-350</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Top-freezer, full size</td>
+                    <td class="px-4 py-4 text-gray-700">100-200W</td>
+                    <td class="px-4 py-4 text-gray-700">600-1,200W</td>
+                    <td class="px-4 py-4 text-gray-700">350-550</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Bottom-freezer / French door</td>
+                    <td class="px-4 py-4 text-gray-700">120-250W</td>
+                    <td class="px-4 py-4 text-gray-700">700-1,500W</td>
+                    <td class="px-4 py-4 text-gray-700">500-800</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Side-by-side</td>
+                    <td class="px-4 py-4 text-gray-700">150-250W</td>
+                    <td class="px-4 py-4 text-gray-700">800-1,500W</td>
+                    <td class="px-4 py-4 text-gray-700">550-850</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Chest freezer</td>
+                    <td class="px-4 py-4 text-gray-700">50-150W</td>
+                    <td class="px-4 py-4 text-gray-700">400-1,000W</td>
+                    <td class="px-4 py-4 text-gray-700">200-400</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Upright freezer, frost-free</td>
+                    <td class="px-4 py-4 text-gray-700">100-250W</td>
+                    <td class="px-4 py-4 text-gray-700">600-1,500W</td>
+                    <td class="px-4 py-4 text-gray-700">400-700</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Pre-2000 full-size fridge</td>
+                    <td class="px-4 py-4 text-gray-700">300-800W</td>
+                    <td class="px-4 py-4 text-gray-700">1,500-2,200W+</td>
+                    <td class="px-4 py-4 text-gray-700">1,000-2,000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Chest freezers deserve a special mention because they surprise people. With the lid on top, cold air does not spill out every time you open it, and most chest models are manual defrost, so there is no defrost heater cycling on. That combination makes a chest freezer one of the cheapest appliances in the house to run and one of the easiest to keep going on backup power. An upright frost-free freezer of similar capacity typically uses noticeably more.
+          </p>
+
+          <p>
+            Age is the biggest variable of all. Federal efficiency standards tightened sharply in 1990, 1993, 2001 and again in 2014, so a refrigerator built before 2001 can easily use twice the energy of a comparable current model. The DOE's long-standing appliance table, which lists a 16-cubic-foot frost-free fridge at about 725 watts, reflects those older nameplate ratings. If your fridge is old enough to vote, plan around the high end of every range here.
+          </p>
+        </div>
+
+        <div id="kwh" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. Most Refrigerators Use 1 to 2 kWh per Day
+          </h2>
+
+          <p>
+            Watts tell you the rate; kilowatt-hours tell you the total. For running costs and battery sizing, kWh is the number to work with. A typical current full-size refrigerator uses roughly 400 to 800 kWh per year according to the EnergyGuide labels on new models, which works out to about 1.1 to 2.2 kWh per day. An efficient top-freezer can come in under 1 kWh a day, while a big French door model with an ice maker sits near the top of the range.
+          </p>
+
+          <p>
+            Converting between the numbers is simple arithmetic. Divide the yearly kWh by 365 to get daily kWh. Divide yearly kWh by 8,760, the hours in a year, and multiply by 1,000 to get average watts. A fridge rated at 600 kWh a year uses about 1.6 kWh per day and averages about 68 watts. That 68 watts is far below the running wattage because the compressor spends much of each hour switched off.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">What a refrigerator costs to run</h3>
+
+          <p>
+            Multiply yearly kWh by your electricity rate to get the annual cost. The EIA's figures put the US average residential rate somewhere around 16 to 18 cents per kWh recently, though it varies by more than double between states. At 17 cents, a 600 kWh fridge costs about $100 a year to run. A 1,500 kWh fridge from the late 1990s costs about $255 at the same rate, which is why replacing a very old second fridge in the garage often pays for itself faster than people expect.
+          </p>
+
+          <p>
+            Real-world use drifts from the label. The EnergyGuide figure comes from a standardized DOE test, not your kitchen, so a fridge in a hot garage, one that is opened constantly, or one with dusty condenser coils will use more. A fridge in a cool basement may use less. The label is still the best like-for-like comparison between models; just do not expect your bill to match it to the dollar.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">THE QUICK MATH</p>
+            <p class="text-xl font-bold text-white mb-3">Yearly kWh / 8,760 x 1,000 = average watts</p>
+            <p class="text-gray-300 leading-relaxed m-0">A 600 kWh per year fridge averages about 68 watts and uses about 1.6 kWh a day. Use that daily figure, not the running watts, when you work out how long a battery will keep it cold.</p>
+          </div>
+        </div>
+
+        <div id="read-label" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. How to Find Your Own Refrigerator's Wattage in Two Minutes
+          </h2>
+
+          <p>
+            Start with the yellow EnergyGuide label if you still have it, or look up your model number online, since manufacturers and retailers publish the label for current models. The big number on it is estimated yearly operating cost; the smaller line below gives estimated yearly electricity use in kWh. That kWh figure is the most useful single number you can find, because it already accounts for the compressor cycling on and off.
+          </p>
+
+          <p>
+            Next, find the data plate. On most fridges it is a sticker inside the fresh-food compartment on a side wall, under the crisper drawers, or on the back of the cabinet near the bottom. It lists the model and serial number plus electrical ratings, usually in amps at 115 volts. Multiply amps by volts to get a wattage, so a plate reading 6 amps at 115 volts implies about 690 watts. That is a maximum rating, not what the fridge pulls minute to minute.
+          </p>
+
+          <p>
+            The data-plate number runs high for a reason. It covers the worst case, often including the defrost heater, which on frost-free models can draw roughly 300 to 600 watts for 20 to 40 minutes a few times a day while it melts frost off the evaporator coil. When generator charts list 700 running watts for a fridge, they are essentially working from these plate ratings, which keeps you safe if the defrost cycle and compressor overlap with other loads.
+          </p>
+
+          <p>
+            If you want your actual numbers, a plug-in electricity usage monitor is the cheapest way to get them. Plug it into the wall, plug the fridge into it, and leave it for a few days. It will show live watts while the compressor runs and accumulate kWh over time, which gives you a real daily figure. It will not catch the startup surge, which lasts only a fraction of a second, so keep using the conservative surge figures when sizing backup power.
+          </p>
+        </div>
+
+        <div id="startup" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. The Startup Surge Is What Trips Small Generators and Inverters
+          </h2>
+
+          <p>
+            Every time the thermostat calls for cooling, the compressor motor starts from a standstill. For a fraction of a second it draws locked-rotor current, the large inrush an induction motor needs before it gets up to speed. On many fridges that spike is somewhere between three and five times running watts, and on some older units it can be higher. It is over almost instantly, but any power source that cannot deliver it will either stall, trip an overload, or shut down.
+          </p>
+
+          <p>
+            Generators and inverters handle that spike differently. A conventional open-frame generator has a heavy alternator and rotating mass that can push through a brief surge. An inverter generator or a portable power station relies on electronics, and its surge rating is a hard limit that can only be held for a moment. That is why manufacturers list both a running and a starting or peak rating, and why the starting rating matters most for anything with a compressor.
+          </p>
+
+          <p>
+            Your fridge also restarts at the worst moment: when power comes back. After an outage, a warm fridge will start immediately and run hard for a long stretch to pull the temperature down. If a freezer, a sump pump and a furnace blower all try to start at the same time, the combined surge can overwhelm a small generator. Starting loads one at a time, largest motor first, avoids that problem completely.
+          </p>
+
+          <p>
+            Newer variable-speed or inverter-compressor refrigerators soften the surge considerably. Instead of slamming on at full speed, they ramp the motor up gradually and then run at lower speed for longer. Their startup draw can be close to their running draw, which makes them much friendlier to power stations. Manufacturers usually advertise this as an inverter compressor or linear compressor; if your fridge has one, the conservative surge figures in charts will overstate what it needs.
+          </p>
+        </div>
+
+        <div id="generator-size" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. What Size Generator or Power Station Runs a Refrigerator
+          </h2>
+
+          <p>
+            For a fridge alone, a generator rated around 2,000 starting watts and 1,600 to 1,800 running watts will usually handle a modern full-size model. That is the size class of the common 2,000-watt inverter generators. Most people, though, want more than just the fridge: some lights, phone charging, a router, maybe a chest freezer or a furnace blower. Once you add those, a machine in the 3,000 to 3,500 running watt range gives you headroom. Our guide to the <a href="/best-small-generator-for-home/">best small generator for home</a> walks through the models in that band.
+          </p>
+
+          <p>
+            To size your own setup, list every appliance you want to run at once, add up their running watts, then add the single largest starting surge on top. A fridge at 700 running, lights and electronics at 400, and a chest freezer at 500 gives 1,600 running watts; add the fridge's 2,200-watt surge minus its running draw and you need roughly 3,100 watts of starting capacity. Our explainer on <a href="/how-many-watts-to-power-a-house/">how many watts to power a house</a> walks through the same arithmetic for a whole home.
+          </p>
+
+          <p>
+            Portable power stations are sized differently because they have two limits: inverter output in watts and battery capacity in watt-hours. For a refrigerator you want at least a 1,000-watt continuous inverter with a surge rating around 2,000 watts, and a pure sine wave output. Capacity then decides runtime. Our breakdown of whether <a href="/can-a-portable-power-station-run-a-refrigerator/">a portable power station can run a refrigerator</a> covers the runtime math in detail; the short version is that 1,000 Wh gets most modern fridges through a night.
+          </p>
+
+          <p>
+            If you want the fridge, the furnace and the sump pump all on backup, the numbers climb quickly, and the order you start them matters as much as the total. We cover that exact combination in <a href="/can-a-generator-power-a-furnace-refrigerator-and-sump-pump/">can a generator power a furnace, refrigerator and sump pump</a>. For anything bigger than that, you are into transfer switches and larger generators, and an electrician should be part of the plan.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What you want to run</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Generator (running / starting)</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Power station</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Fridge only</td>
+                    <td class="px-4 py-4 text-gray-700">1,600-1,800W / 2,000W+</td>
+                    <td class="px-4 py-4 text-gray-700">1,000W inverter, 1,000Wh+</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Fridge, lights, devices</td>
+                    <td class="px-4 py-4 text-gray-700">2,500-3,000W / 3,500W+</td>
+                    <td class="px-4 py-4 text-gray-700">1,500W+ inverter, 2,000Wh+</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Fridge, freezer, furnace blower</td>
+                    <td class="px-4 py-4 text-gray-700">3,500W+ / 4,500W+</td>
+                    <td class="px-4 py-4 text-gray-700">2,000W+ inverter, 3,000Wh+</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="outage" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Keeping a Refrigerator Cold in an Outage Takes Less Power Than You Think
+          </h2>
+
+          <p>
+            The USDA's food safety guidance says a closed refrigerator keeps food safe for about four hours without power, and a full freezer holds its temperature for about 48 hours, or about 24 if it is half full. That changes the strategy. You do not need to run the fridge continuously; you need to keep it cold. Running a generator or power station for an hour or two at a time, a few times a day, can be enough to keep the box below 40 degrees F.
+          </p>
+
+          <p>
+            Cycling the fridge this way stretches fuel and battery dramatically. A generator burning fuel all night to power a fridge that needs a fraction of that output wastes most of what it burns. A power station that runs the fridge for an hour every few hours uses only the energy the compressor actually consumes. Keep a cheap fridge thermometer inside, check it each time you reconnect, and keep the doors shut between checks.
+          </p>
+
+          <p>
+            Fuel and battery both need preparation before the outage, not during it. A generator that has sat for a year with untreated fuel in the carburetor is the most common reason backup plans fail, which is why the <a href="/generator-maintenance/">generator maintenance</a> routine matters as much as the wattage. A power station should be stored partly charged and topped up every few months. Keep phones going from small batteries instead, and see <a href="/how-to-charge-a-power-bank/">how to charge a power bank</a> so they are full before a storm.
+          </p>
+
+          <p>
+            Safety rules do not bend in an emergency. The CDC is clear that a gasoline generator must never run inside a home, garage, basement or crawlspace, even with doors open, and should sit well away from windows and doors. Carbon monoxide is odorless and kills people every storm season. Plug the fridge into a heavy-duty outdoor-rated extension cord, or have an electrician install a transfer switch; never backfeed a generator through a wall outlet.
+          </p>
+
+          <p>
+            Once the fridge is covered, think about what else is worth the watts. A television for news is a modest load, and our breakdown of <a href="/how-many-watts-does-a-tv-use/">how many watts a TV uses</a> shows most sets draw less than the fridge's running figure. A furnace blower or a sump pump is a bigger decision. If you are still choosing hardware, our small generator round-up and our guide to the <a href="/best-portable-power-station/">best portable power station</a> cover both routes.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            8. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Sizing backup power from running watts alone</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A fridge that runs on 150 watts can still trip a 500-watt inverter or stall a tiny generator at startup. Always check the surge or starting rating of your power source and size it to the compressor's startup demand, then add the running watts of everything else you plan to plug in at the same time.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Treating the data plate as the running draw</h3>
+              <p class="text-gray-700 text-sm m-0">
+                The amps on the data plate are a maximum rating that usually includes the defrost heater. Multiplying them by 115 volts gives a worst-case figure, not what the fridge pulls minute to minute. Use it for sizing generators, but use the EnergyGuide kWh figure for running costs and battery runtime.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Running the fridge continuously in an outage</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A closed fridge holds temperature for hours, so it does not need power around the clock. Running it for an hour or two at a time, a few times a day, keeps food safe and uses far less fuel or battery. A thermometer inside the fridge tells you when it needs power again.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Keeping an ancient second fridge in the garage</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A fridge from the 1990s can use 1,000 to 2,000 kWh a year, several times a modern model, and a hot garage makes it work even harder. At typical US electricity rates that can mean well over $150 a year for a few cases of drinks. Recycling it is often the cheapest upgrade in the house.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Starting every appliance at once when power returns</h3>
+              <p class="text-gray-700 text-sm m-0">
+                When the grid or a generator comes back, every compressor and motor tries to start together, and the combined surge can trip a breaker or overload a generator. Plug in or switch on the largest motor first, let it settle, then add the next load one at a time.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            9. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How many watts does a refrigerator use?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A modern full-size refrigerator typically draws about 100 to 250 watts while the compressor runs, and briefly several times that at startup. Averaged over a day, because the compressor cycles on and off, most use 40 to 90 watts, or about 1 to 2 kWh per day. Older fridges and large side-by-side models use more.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How many watts does a refrigerator need to start?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Startup surge is commonly three to five times running watts, so roughly 600 to 2,000 watts for a typical fridge, and generator charts plan around 2,200 watts to be safe. The surge lasts only a fraction of a second, but your generator or power station must be able to deliver it or the compressor will not start.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How many kWh does a refrigerator use per day?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Most current full-size refrigerators use about 1 to 2 kWh per day, based on EnergyGuide ratings of roughly 400 to 800 kWh per year. Divide the yearly figure on your label by 365 for your own daily number. Hot rooms, frequent door openings and dirty condenser coils all push real use above the label.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Will a 2,000-watt generator run a refrigerator?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Usually yes. A 2,000-watt inverter generator typically delivers about 1,600 to 1,800 running watts and 2,000 starting watts, which covers the startup surge of most modern full-size fridges. It will not leave much headroom for other large loads, so add lights and phone chargers but avoid space heaters or microwaves at the same time.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How do I find out how many watts my fridge uses?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Check the EnergyGuide label or look it up by model number for yearly kWh, then check the data plate inside the fridge for amps and volts. Multiply amps by volts for a maximum wattage. For your real running draw and daily kWh, plug the fridge into a plug-in electricity usage monitor for a few days.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How long can a power station run a refrigerator?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Divide the power station's usable watt-hours by your fridge's average hourly use. A modern fridge using 1.5 kWh a day averages about 60 watts, so a 1,000 Wh unit, after inverter losses, typically runs it for roughly 8 to 14 hours. Cycling the fridge on and off in an outage stretches that further.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Does a fridge use more power in summer?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes. A refrigerator works harder when the surrounding air is warmer, so a fridge in a hot kitchen or an uninsulated garage runs its compressor more often and uses more energy than its label suggests. Keeping the condenser coils clean and leaving a few inches of space around the cabinet helps it shed heat efficiently.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Backup Power Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/best-small-generator-for-home/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Small Generators for Home</h3>
+              <p class="text-gray-500 text-sm mt-2">Compact generators that carry a fridge, lights and devices through an outage.</p>
+            </a>
+            <a href="/generator-wattage-chart/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#38BDF8] font-black text-xs uppercase tracking-widest mb-2">Reference</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Generator Wattage Chart</h3>
+              <p class="text-gray-500 text-sm mt-2">Running and starting watts for the appliances people actually back up.</p>
+            </a>
+            <a href="/can-a-portable-power-station-run-a-refrigerator/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Explainer</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Can a Power Station Run a Fridge?</h3>
+              <p class="text-gray-500 text-sm mt-2">Real runtime math for keeping food cold on battery power.</p>
+            </a>
+            <a href="/how-many-watts-does-a-tv-use/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#38BDF8] font-black text-xs uppercase tracking-widest mb-2">Explainer</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">How Many Watts Does a TV Use?</h3>
+              <p class="text-gray-500 text-sm mt-2">TV power by size and panel type, plus outage runtimes.</p>
+            </a>
+            <a href="/generator-maintenance/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">How-To</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Generator Maintenance</h3>
+              <p class="text-gray-500 text-sm mt-2">The schedule that keeps a generator ready for the next outage.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            A refrigerator is one of the easier appliances to back up once you separate its three numbers. It runs on roughly 100 to 250 watts, averages well under 100 across a day, and needs a brief surge of up to a couple of thousand watts to start. Size your generator or power station to that surge, size your battery or fuel to the daily kWh, and you have the whole answer.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Find your own figures on the EnergyGuide label and data plate before the next storm, not during it. If you still need hardware, a 2,000-watt inverter generator covers the fridge alone, and a 3,000 to 3,500 running watt machine covers the fridge plus the essentials around it. Keep it maintained, keep it outside, and keep the fridge door shut.
+          </p>
+        </div>
+
+        <MoreInCategory category="Home Emergency Preparedness" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>
