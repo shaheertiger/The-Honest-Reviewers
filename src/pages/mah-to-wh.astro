@@ -1,0 +1,701 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import TopPick from "../components/TopPick.astro";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Best Solar Power Banks",
+    "url": "/best-solar-power-bank/"
+  },
+  {
+    "title": "Best Laptop Power Banks",
+    "url": "/best-laptop-power-bank/"
+  },
+  {
+    "title": "Best Power Banks for Travel",
+    "url": "/best-power-bank-for-travel/"
+  },
+  {
+    "title": "How to Charge a Power Bank",
+    "url": "/how-to-charge-a-power-bank/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-06", modified: "2026-12-06" });
+const title = "mAh to Wh: The Formula, and Why 10,000mAh Is Only 37Wh";
+const description =
+  "Multiply mAh by the cell voltage and divide by 1,000: a 10,000mAh power bank at 3.7V holds 37Wh. Here are phone charges, losses and the FAA 100Wh rule.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.thehonestreviewers.com/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.thehonestreviewers.com/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "mAh to Wh",
+          item: "https://www.thehonestreviewers.com/mah-to-wh/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "How do I convert mAh to Wh?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiply mAh by the battery's nominal voltage, then divide by 1,000. For a typical lithium-ion power bank, use 3.7 volts: 10,000mAh times 3.7 divided by 1,000 is 37Wh. For LiFePO4 use 3.2 volts, and for NiMH AA cells use 1.2 volts. If the label prints Wh, use that figure directly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many Wh is 10,000mAh?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At the 3.7-volt cell voltage most power banks use, 10,000mAh is 37Wh. At 3.6 volts it is 36Wh. After conversion losses, a phone typically receives about 24Wh of that, enough for roughly one and a half to two charges of a modern smartphone, depending on the size of the phone's battery."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many Wh is 20,000mAh?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At 3.7 volts, 20,000mAh is 74Wh. That is comfortably under the 100Wh airline carry-on limit, so a 20,000mAh bank flies without approval. After typical losses it delivers around 48Wh to a phone, which is about three charges of a 15Wh phone battery, or most of a charge for a small laptop."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many mAh is 100Wh?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At 3.7 volts, 100Wh is about 27,000mAh; at 3.6 volts it is about 27,800mAh. That is why banks marketed for flying top out around 25,000 to 26,800mAh, which keeps them just under the 100Wh limit the FAA uses for carry-on lithium batteries without airline approval."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I bring a 30,000mAh power bank on a plane?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At 3.7 volts, 30,000mAh is 111Wh, which is over the 100Wh line. Under FAA rules, banks between 100 and 160Wh need airline approval and generally only two are allowed per passenger. Some 30,000mAh banks use 3.6-volt cells, at 108Wh, which still needs approval. Check the Wh printed on the case."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many phone charges does a 10,000mAh power bank give?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually about one and a half to two. The bank holds 37Wh, and after losses roughly 24Wh reaches the phone. A phone battery of around 13Wh gets close to two charges; a large phone at 19Wh gets about one and a quarter. Magnetic wireless charging delivers less, closer to one and a half or below."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my power bank never deliver its full mAh?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because the mAh is measured at the 3.7-volt cell voltage, while USB delivers 5 volts or more, and every conversion step loses some energy as heat. A 10,000mAh bank typically delivers about 6,000 to 6,500mAh at 5 volts. That is normal, and many banks print this lower rated capacity on the back."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      description: description,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "The Honest Reviewers" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Generators & Backup Power",
+    tags: [
+      "mah to wh",
+      "wh to mah",
+      "10000mah to wh",
+      "20000mah to wh",
+      "power bank 100wh limit",
+      "how many phone charges power bank"
+    ],
+  }}
+  jsonLd={schema}
+  stickyCta={{
+    text: "See Our Top Solar Power Bank Picks",
+    link: "/best-solar-power-bank/",
+  }}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Conversion
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          mAh to Wh: <span class="text-[#38BDF8]">Battery Capacity Explained</span>
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          Watt-hours equal milliamp-hours times volts, divided by 1,000. A 10,000mAh power bank built on 3.7-volt cells holds 37Wh, which after conversion losses is about one and a half to two phone charges. Here is the formula, the voltage trap, the airline limit and the phone-charge math.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#formula"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            Get the Formula
+          </a>
+          <a
+            href="#faq"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Jump to the FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Alex Rivers</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Home Improvement Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="8.1k" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#formula" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. The Formula</a>
+          <a href="#voltage" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. Which Voltage to Use</a>
+          <a href="#losses" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Conversion Losses</a>
+          <a href="#phone-charges" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Phone Charges per Bank</a>
+          <a href="#faa-rule" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. The 100Wh Airline Rule</a>
+          <a href="#solar" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Solar Charging Math</a>
+          <a href="#beyond-phones" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Laptops, Tools, Stations</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          To convert mAh to Wh, multiply the milliamp-hours by the battery voltage and divide by 1,000. A 10,000mAh power bank built on 3.7-volt lithium cells holds 10,000 times 3.7 divided by 1,000, which is 37 watt-hours. The number most people get wrong is the voltage: power banks quote mAh at the cell's 3.6 to 3.7 volts, not the 5 volts that comes out of the USB port, and conversion losses take another bite, so a 10,000mAh bank gives a typical phone about one and a half to two charges rather than the three that the mAh figures suggest. Watt-hours are also the unit airlines use for the 100Wh carry-on limit. If you are choosing a bank to pair with a panel, our guide to the <a href="/best-solar-power-bank/">best solar power bank</a> setups matches battery size to what a panel can actually refill.
+        </p>
+
+        <TopPick />
+
+        <div id="formula" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. The Formula: Wh Equals mAh Times Volts, Divided by 1,000
+          </h2>
+
+          <p>
+            Milliamp-hours measure electric charge: how many thousandths of an amp a battery could supply for one hour. Watt-hours measure energy: how many watts it could supply for one hour. Energy is charge times voltage, so the conversion needs the voltage. Wh equals mAh times volts divided by 1,000. The division by 1,000 turns milliamps into amps. Going the other way, mAh equals Wh times 1,000 divided by volts.
+          </p>
+
+          <p>
+            Three worked examples. A 10,000mAh bank at 3.7 volts holds 10,000 times 3.7, which is 37,000, divided by 1,000: 37Wh. A 20,000mAh bank at 3.7 volts holds 74Wh. A 25,000mAh bank built on 3.6-volt cells holds 90Wh. In reverse, a 99Wh limit at 3.7 volts works out to 99 times 1,000 divided by 3.7, about 26,750mAh, which is why so many large power banks are sold at around 26,800mAh.
+          </p>
+
+          <p>
+            This is why mAh on its own can mislead. It only compares batteries that share a voltage. A 2,000mAh rechargeable AA cell at 1.2 volts holds 2.4Wh, while a 2,000mAh lithium-ion cell at 3.7 volts holds 7.4Wh, three times the energy for the same mAh. An 18-volt tool battery rated 5.0Ah, which is 5,000mAh, holds 90Wh. Watt-hours put all of them on one scale.
+          </p>
+
+          <p>
+            Watt-hours also make runtime arithmetic easy. Divide the usable watt-hours by the device's draw in watts and you have hours. A 37Wh bank powering a 5-watt LED lantern would run it for about seven hours in theory, and somewhat less after losses. The same logic scales up to power stations measured in hundreds or thousands of watt-hours, and to the amps and volts math in our <a href="/watts-to-amps/">watts to amps</a> guide.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">THE FORMULAS</p>
+            <p class="text-xl font-bold text-white mb-3">Wh = mAh x V / 1,000. mAh = Wh x 1,000 / V.</p>
+            <p class="text-gray-300 leading-relaxed m-0">Use the battery's nominal cell voltage, usually 3.6 or 3.7V for lithium-ion power banks, 3.85V for many phones, 3.2V for LiFePO4 and 1.2V for NiMH AA cells. Not the 5V USB output.</p>
+          </div>
+        </div>
+
+        <div id="voltage" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. Which Voltage to Use: 3.6 or 3.7V Cells, Not 5V USB
+          </h2>
+
+          <p>
+            Almost every power bank is built from lithium-ion cells with a nominal voltage of 3.6 or 3.7 volts, and the mAh on the box is quoted at that cell voltage. The USB port, though, puts out 5 volts or more, so the bank has to boost the voltage on the way out. Energy is conserved, so the charge at 5 volts is lower than the charge at 3.7 volts. Multiply by the wrong voltage and you overstate the capacity by more than a third.
+          </p>
+
+          <p>
+            Here is the 10,000mAh example done both ways. At the cell's 3.7 volts it holds 37Wh. At 5 volts, 37Wh is only 7,400mAh, and after the boost converter's losses the bank can usually deliver somewhere around 6,000 to 6,500mAh at 5 volts. Many banks print this on the back as rated capacity, for example a line reading roughly 6,000mAh at 5V, next to the 10,000mAh cell figure. Both are honest; they are measured at different voltages.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Battery</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Capacity</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Nominal voltage</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Watt-hours</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Small power bank</td>
+                    <td class="px-4 py-4 text-gray-700">5,000mAh</td>
+                    <td class="px-4 py-4 text-gray-700">3.7V</td>
+                    <td class="px-4 py-4 text-gray-700">18.5Wh</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Standard power bank</td>
+                    <td class="px-4 py-4 text-gray-700">10,000mAh</td>
+                    <td class="px-4 py-4 text-gray-700">3.7V</td>
+                    <td class="px-4 py-4 text-gray-700">37Wh</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Large power bank</td>
+                    <td class="px-4 py-4 text-gray-700">20,000mAh</td>
+                    <td class="px-4 py-4 text-gray-700">3.7V</td>
+                    <td class="px-4 py-4 text-gray-700">74Wh</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Laptop power bank</td>
+                    <td class="px-4 py-4 text-gray-700">25,000mAh</td>
+                    <td class="px-4 py-4 text-gray-700">3.6V</td>
+                    <td class="px-4 py-4 text-gray-700">90Wh</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Phone battery</td>
+                    <td class="px-4 py-4 text-gray-700">4,000-5,000mAh</td>
+                    <td class="px-4 py-4 text-gray-700">3.85V</td>
+                    <td class="px-4 py-4 text-gray-700">15.4-19.3Wh</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">NiMH AA cell</td>
+                    <td class="px-4 py-4 text-gray-700">2,000mAh</td>
+                    <td class="px-4 py-4 text-gray-700">1.2V</td>
+                    <td class="px-4 py-4 text-gray-700">2.4Wh</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">18V tool battery</td>
+                    <td class="px-4 py-4 text-gray-700">5.0Ah</td>
+                    <td class="px-4 py-4 text-gray-700">18V</td>
+                    <td class="px-4 py-4 text-gray-700">90Wh</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">LiFePO4 battery</td>
+                    <td class="px-4 py-4 text-gray-700">100Ah</td>
+                    <td class="px-4 py-4 text-gray-700">12.8V</td>
+                    <td class="px-4 py-4 text-gray-700">1,280Wh</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Phones are their own case. Many current phone batteries use cells with a nominal 3.85 volts or so, slightly higher than power bank cells, and phone makers increasingly print watt-hours on the battery or in the spec sheet. A 5,000mAh phone battery at 3.85 volts holds about 19.3Wh; a 4,000mAh one holds about 15.4Wh. Most current phones land in the 13 to 19Wh range, which is the number that matters for counting charges.
+          </p>
+
+          <p>
+            When a label gives watt-hours directly, use that number and skip the conversion. Reputable power bank brands print Wh on the case because airlines ask for it. If a bank lists only mAh and no voltage, assume 3.6 to 3.7 volts for a lithium-ion bank and 3.2 volts for a LiFePO4 bank. If a listing claims a huge mAh figure for a small, cheap bank from an unknown brand, be skeptical: inflated capacity claims are common at the bottom of the market.
+          </p>
+        </div>
+
+        <div id="losses" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. Conversion Losses: Why You Get 60 to 85 Percent of the Label
+          </h2>
+
+          <p>
+            No power bank delivers every watt-hour it stores. Energy is lost at each step: boosting cell voltage up to 5, 9 or 20 volts, resistance in the cable, and then the phone's own charging circuit stepping it back down to its battery voltage. Each step turns a little energy into heat. Cold batteries also deliver less, and fast charging at higher currents tends to waste a bit more than slow charging.
+          </p>
+
+          <p>
+            Across those steps, a cabled power bank typically gets roughly 60 to 70 percent of its rated energy into a phone battery, and somewhat more, around 70 to 85 percent, into a laptop over USB-C, where higher voltages mean lower currents and smaller losses. Wireless and magnetic charging loses more again, because induction turns extra energy into heat; a 10,000mAh magnetic bank often gives closer to one and a half phone charges than two.
+          </p>
+
+          <p>
+            So the practical formula is usable Wh equals rated Wh times an efficiency factor. For phones, 0.65 is a reasonable planning figure. For laptops on USB-C, use about 0.8, which is the figure our laptop power bank guide uses for runtime math. For AC outlets on a power station, where the inverter converts battery DC to 120-volt AC and the device's charger converts it back, expect around 0.8 to 0.85 of the battery's rating before the charger's own losses.
+          </p>
+
+          <p>
+            Batteries also lose capacity with age. Lithium-ion banks typically keep most of their capacity for a few hundred full cycles and fade gradually after that, faster if stored hot or left at full charge for months. A two-year-old bank that once gave two phone charges might give one and three-quarters. Keeping a bank at a moderate charge in a cool place, and topping it up every few months if it sits in a drawer, slows the fade.
+          </p>
+
+          <p>
+            How you charge the bank matters less for capacity than for convenience. Our guide to <a href="/how-to-charge-a-power-bank/">how to charge a power bank</a> covers wall chargers, input wattage and why a bank that accepts faster input refills in a couple of hours instead of an evening. The input watts tell you charging speed; the watt-hours tell you how much you can store.
+          </p>
+        </div>
+
+        <div id="phone-charges" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. How Many Phone Charges a Power Bank Really Gives
+          </h2>
+
+          <p>
+            The formula for phone charges is: bank Wh times efficiency, divided by phone battery Wh. Using 0.65 for efficiency and 15Wh as a middle figure for a modern phone, a 10,000mAh bank gives 37 times 0.65, about 24Wh usable, divided by 15, which is roughly 1.6 charges. A smaller phone at 13Wh gets closer to two; a large phone at 19Wh gets about one and a quarter.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Power bank</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Rated Wh (3.7V)</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Usable Wh (x0.65)</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Charges of a 15Wh phone</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">5,000mAh</td>
+                    <td class="px-4 py-4 text-gray-700">18.5Wh</td>
+                    <td class="px-4 py-4 text-gray-700">About 12Wh</td>
+                    <td class="px-4 py-4 text-gray-700">About 0.8</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">10,000mAh</td>
+                    <td class="px-4 py-4 text-gray-700">37Wh</td>
+                    <td class="px-4 py-4 text-gray-700">About 24Wh</td>
+                    <td class="px-4 py-4 text-gray-700">About 1.6</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">20,000mAh</td>
+                    <td class="px-4 py-4 text-gray-700">74Wh</td>
+                    <td class="px-4 py-4 text-gray-700">About 48Wh</td>
+                    <td class="px-4 py-4 text-gray-700">About 3.2</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">26,800mAh</td>
+                    <td class="px-4 py-4 text-gray-700">About 99Wh</td>
+                    <td class="px-4 py-4 text-gray-700">About 64Wh</td>
+                    <td class="px-4 py-4 text-gray-700">About 4.3</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            That table explains the most common power bank complaint. People divide a 10,000mAh bank by a 5,000mAh phone battery and expect two full charges, then get one and a half. The mAh comparison ignores both the voltage difference between bank cells and phone cells and the losses. Watt-hours times efficiency gets you within a fraction of a charge of what owners commonly report.
+          </p>
+
+          <p>
+            For outage planning, the same arithmetic scales to a household. If each person needs one phone charge a day, a family of four needs about 60Wh of usable energy daily, or roughly 92Wh of rated capacity at 0.65. Three days is about 280Wh, which is four 20,000mAh banks at 74Wh each, or one small power station of around 300Wh. That is the real argument for buying in watt-hours.
+          </p>
+
+          <p>
+            Tablets and earbuds fit the same formula. A tablet battery typically holds around 25 to 40Wh, so a 20,000mAh bank refills most tablets about once, with change left over. Earbud cases hold well under 2Wh, so even a small bank charges them many times. Laptops are the big step up, at 50 to 100Wh, which is why they need their own conversation and their own class of bank.
+          </p>
+        </div>
+
+        <div id="faa-rule" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. The FAA 100Wh Rule: The Carry-On Limit Is in Watt-Hours
+          </h2>
+
+          <p>
+            Airlines do not care about mAh; the rules are written in watt-hours. Under FAA guidance, which the TSA enforces at checkpoints, power banks count as spare lithium batteries. They must travel in carry-on bags, never in checked luggage. Banks of 100Wh or less are allowed without airline approval. Banks from over 100Wh up to 160Wh need the airline's approval, and passengers are generally limited to two of them. Anything over 160Wh is not allowed on passenger aircraft.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Rated energy</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Approx. mAh at 3.7V</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Carry-on rule</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Up to 100Wh</td>
+                    <td class="px-4 py-4 text-gray-700">Up to about 27,000mAh</td>
+                    <td class="px-4 py-4 text-gray-700">Allowed, no approval needed</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Over 100Wh to 160Wh</td>
+                    <td class="px-4 py-4 text-gray-700">About 27,000 to 43,200mAh</td>
+                    <td class="px-4 py-4 text-gray-700">Airline approval, generally two spares max</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Over 160Wh</td>
+                    <td class="px-4 py-4 text-gray-700">Over about 43,200mAh</td>
+                    <td class="px-4 py-4 text-gray-700">Not allowed on passenger aircraft</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Any power bank</td>
+                    <td class="px-4 py-4 text-gray-700">Any</td>
+                    <td class="px-4 py-4 text-gray-700">Never in checked bags</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Converting the limit to mAh: 100Wh times 1,000 divided by 3.7 volts is about 27,000mAh, and at 3.6 volts about 27,800mAh. That is the source of the rule of thumb that anything under about 27,000mAh is fine. A 20,000mAh bank, at 74Wh, is comfortably inside. A 25,000mAh bank at 3.6 volts is 90Wh, also fine. A 40,000mAh bank at 3.7 volts is 148Wh and needs approval.
+          </p>
+
+          <p>
+            Security staff look for a watt-hour marking on the case. If your bank shows only mAh and voltage, they may do the conversion, or they may not, so a bank with Wh printed clearly saves an argument at the checkpoint. Separately, a number of airlines have added their own rules about using or charging power banks in flight since 2025, so check your carrier's page before you fly; the FAA limits are the minimum, not the whole story.
+          </p>
+
+          <p>
+            For frequent travelers, the practical answer is to stay under 100Wh and carry two banks if you need more energy, rather than one large bank that needs approval. Our roundup of the <a href="/best-power-bank-for-travel/">best power bank for travel</a> sticks to banks under the line, from pocket phone banks to 99Wh laptop banks, for exactly that reason.
+          </p>
+        </div>
+
+        <div id="solar" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Solar Power Banks: What the mAh Means for Solar Charging
+          </h2>
+
+          <p>
+            Watt-hours are the only sensible way to think about solar charging, because panels are rated in watts. Divide the bank's watt-hours by the panel's real output and you have hours of sun. A 37Wh bank fed 12 watts would need a little over three hours in theory, plus some extra for charging losses. A 74Wh bank on the same panel needs most of a sunny day.
+          </p>
+
+          <p>
+            The trouble with power banks that have a panel built into the case is that the panel is tiny, about the size of a playing card. In typical use it adds only a few percent of a 10,000mAh bank per day, and filling a 20,000mAh or 25,000mAh solar bank from its own panel can take many days of sun. That is not a defect in any one product; it is the physics of a small panel. Charge those banks from the wall and treat the panel as a slow emergency trickle.
+          </p>
+
+          <p>
+            A folding panel is the setup that works. A 28 to 30-watt folding panel typically delivers 10 to 15 watts to a bank in strong sun, and across five or six good hours that is roughly 50 to 80Wh, minus charging losses. That matches a 20,000 to 24,000mAh bank, which is why a panel and a bank of that size are the pairing most often recommended for camping and outage kits, and why the <a href="/best-solar-power-bank/">solar power bank picks</a> we recommend pair folding panels with separate batteries.
+          </p>
+
+          <p>
+            If you need to run more than phones and lights, the same math moves up a size. A 100-watt panel delivering 60 to 70 watts in good sun can refill a 256Wh station in roughly four to six hours, and that combination of battery station and panels is what is sold as a <a href="/what-is-a-solar-generator/">solar generator</a>. The watt-hour arithmetic does not change; only the numbers get bigger.
+          </p>
+        </div>
+
+        <div id="beyond-phones" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Beyond Phones: Laptops, Tool Batteries and Power Stations
+          </h2>
+
+          <p>
+            Laptop batteries are already labeled in watt-hours, typically 50 to 100Wh, and every battery sold for a laptop in the US carries the rating. That makes laptop math simple: bank Wh times about 0.8, divided by laptop battery Wh, gives the number of full charges. A 90Wh bank delivers about 72Wh, roughly one full charge of a 70Wh laptop. Runtime depends on how many watts the laptop actually uses, which our article on <a href="/how-many-watts-does-a-laptop-use/">how many watts a laptop uses</a> covers by class and task.
+          </p>
+
+          <p>
+            Cordless tool batteries are rated in amp-hours at their nominal voltage, so watt-hours are just amp-hours times volts. An 18-volt, 5.0Ah pack holds 90Wh; a 12-volt, 2.0Ah pack holds 24Wh. Brands that sell 20-volt max packs are using the peak voltage of an 18-volt nominal pack, so use 18 for the conversion. This matters if you use tool batteries to power USB adapters or small fans in an outage.
+          </p>
+
+          <p>
+            Portable power stations are rated in watt-hours on the box, and that is the number to use. Some listings also quote an enormous mAh figure, such as 80,000mAh for a 256Wh unit, by dividing by a 3.2-volt LiFePO4 cell voltage. It is the same energy expressed in a less useful unit. Compare stations by watt-hours, usable capacity after inverter losses, and output watts, never by mAh.
+          </p>
+
+          <p>
+            Lead-acid and LiFePO4 12-volt batteries round out the picture. A 100Ah, 12.8-volt LiFePO4 battery holds about 1,280Wh, and most of it is usable. A 100Ah lead-acid battery at 12 volts holds 1,200Wh on paper, but you should only use about half of that to avoid shortening its life, so its practical capacity is closer to 600Wh. Same amp-hours, very different usable watt-hours, which is the whole lesson of this conversion.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            8. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Converting with 5 volts instead of 3.7</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Power bank mAh is quoted at the cell voltage, about 3.6 to 3.7 volts. Multiplying 10,000mAh by 5 gives 50Wh instead of 37Wh, overstating capacity by more than a third and setting up disappointment when the bank runs out early.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Comparing mAh across different voltages</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A 2,000mAh AA cell at 1.2 volts and a 2,000mAh lithium cell at 3.7 volts differ threefold in energy. Comparing a bank's mAh with a phone's mAh also ignores their voltage difference. Convert everything to watt-hours before you compare.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Expecting the full rated capacity</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Boost conversion, cables and the phone's charging circuit typically leave 60 to 70 percent of a bank's rated energy in a phone. Plan with usable watt-hours, roughly 0.65 of the label for phones and 0.8 for laptops over USB-C.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Trusting giant mAh claims from unknown brands</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A small, cheap bank advertising 50,000mAh is a red flag. Inflated capacity is common among no-name sellers. Weight is a rough sanity check: lithium-ion stores roughly a fixed amount per gram, so a bank much lighter than reputable rivals of the same claim probably overstates it.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Packing a power bank in checked luggage</h3>
+              <p class="text-gray-700 text-sm m-0">
+                FAA rules require power banks to travel in carry-on bags only, whatever their size. Banks over 100Wh also need airline approval, and banks over 160Wh are not allowed at all. Check the Wh marking before you pack.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            9. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How do I convert mAh to Wh?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Multiply mAh by the battery's nominal voltage, then divide by 1,000. For a typical lithium-ion power bank, use 3.7 volts: 10,000mAh times 3.7 divided by 1,000 is 37Wh. For LiFePO4 use 3.2 volts, and for NiMH AA cells use 1.2 volts. If the label prints Wh, use that figure directly.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How many Wh is 10,000mAh?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                At the 3.7-volt cell voltage most power banks use, 10,000mAh is 37Wh. At 3.6 volts it is 36Wh. After conversion losses, a phone typically receives about 24Wh of that, enough for roughly one and a half to two charges of a modern smartphone, depending on the size of the phone's battery.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How many Wh is 20,000mAh?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                At 3.7 volts, 20,000mAh is 74Wh. That is comfortably under the 100Wh airline carry-on limit, so a 20,000mAh bank flies without approval. After typical losses it delivers around 48Wh to a phone, which is about three charges of a 15Wh phone battery, or most of a charge for a small laptop.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How many mAh is 100Wh?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                At 3.7 volts, 100Wh is about 27,000mAh; at 3.6 volts it is about 27,800mAh. That is why banks marketed for flying top out around 25,000 to 26,800mAh, which keeps them just under the 100Wh limit the FAA uses for carry-on lithium batteries without airline approval.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can I bring a 30,000mAh power bank on a plane?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                At 3.7 volts, 30,000mAh is 111Wh, which is over the 100Wh line. Under FAA rules, banks between 100 and 160Wh need airline approval and generally only two are allowed per passenger. Some 30,000mAh banks use 3.6-volt cells, at 108Wh, which still needs approval. Check the Wh printed on the case.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How many phone charges does a 10,000mAh power bank give?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Usually about one and a half to two. The bank holds 37Wh, and after losses roughly 24Wh reaches the phone. A phone battery of around 13Wh gets close to two charges; a large phone at 19Wh gets about one and a quarter. Magnetic wireless charging delivers less, closer to one and a half or below.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Why does my power bank never deliver its full mAh?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Because the mAh is measured at the 3.7-volt cell voltage, while USB delivers 5 volts or more, and every conversion step loses some energy as heat. A 10,000mAh bank typically delivers about 6,000 to 6,500mAh at 5 volts. That is normal, and many banks print this lower rated capacity on the back.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Power Bank Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/best-solar-power-bank/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Solar Power Banks</h3>
+              <p class="text-gray-500 text-sm mt-2">Folding panels plus batteries, and the one built-in bank worth having.</p>
+            </a>
+            <a href="/best-power-bank-for-travel/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#38BDF8] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Power Banks for Travel</h3>
+              <p class="text-gray-500 text-sm mt-2">Pocket and laptop banks under the 100Wh airline line.</p>
+            </a>
+            <a href="/how-to-charge-a-power-bank/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">How-To</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">How to Charge a Power Bank</h3>
+              <p class="text-gray-500 text-sm mt-2">Wall chargers, input watts and recharge times.</p>
+            </a>
+            <a href="/how-many-watts-does-a-laptop-use/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Question</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">How Many Watts Does a Laptop Use?</h3>
+              <p class="text-gray-500 text-sm mt-2">Charger rating versus real draw, by laptop class.</p>
+            </a>
+            <a href="/what-is-a-solar-generator/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#38BDF8] font-black text-xs uppercase tracking-widest mb-2">Explainer</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">What Is a Solar Generator?</h3>
+              <p class="text-gray-500 text-sm mt-2">A battery station plus panels, and how to size one.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            mAh to Wh is one line of arithmetic: mAh times volts, divided by 1,000. Use the cell voltage, 3.6 to 3.7 volts for nearly every lithium-ion power bank, and you get 37Wh for 10,000mAh, 74Wh for 20,000mAh and about 99Wh for 26,800mAh. Going the other way, the FAA's 100Wh carry-on limit works out to roughly 27,000mAh.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Then apply losses. A phone gets roughly 60 to 70 percent of a bank's rated energy and a laptop on USB-C about 80 percent, so divide usable watt-hours by the device's battery watt-hours to count charges. Shop and compare in watt-hours, keep banks under 100Wh for flying, and size any solar panel to refill the watt-hours you actually use.
+          </p>
+        </div>
+
+        <MoreInCategory category="Generators & Backup Power" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>
