@@ -16,3 +16,11 @@ A further ~275 candidates next to click-earning guides were checked with `vol.mj
 roundup intents, which were skipped). The site's own Bing query report for the same day is
 `../bing-queries-2026-12-06.csv` / `../bing-summary-2026-12-06.json`; its gap queries were
 mostly already covered by existing pages.
+
+## Batch 5 (30 more articles)
+
+~130 more candidates around the guides with the most Bing clicks: `keyword-volumes-batch5.csv`.
+Candidates already covered by an existing page (tankless water heater cost, how portable
+generators work, cord of wood, dehumidifier sizing, laying pavers, line vs rotary laser, patio
+pressure washing) were dropped, as were topics whose nearest guide earns no Bing clicks
+(car batteries).
