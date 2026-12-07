@@ -1,0 +1,607 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import TopPick from "../components/TopPick.astro";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Power Outage",
+    "url": "/power-outage/"
+  },
+  {
+    "title": "Emergency Kit",
+    "url": "/emergency-kit/"
+  },
+  {
+    "title": "How to Prepare for an Ice Storm",
+    "url": "/how-to-prepare-for-an-ice-storm/"
+  },
+  {
+    "title": "Heat Wave",
+    "url": "/heat-wave/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-07", modified: "2026-12-07" });
+const title = "Winter Storm: The Prep List Before, During and After";
+const description =
+  "A Winter Storm Watch is your prep window; by the warning it is too late to shop. What to do before, during and after a winter storm or snow storm.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.thehonestreviewers.com/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.thehonestreviewers.com/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Winter Storm",
+          item: "https://www.thehonestreviewers.com/winter-storm/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "What is the difference between a winter storm watch and a winter storm warning?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Winter Storm Watch means a significant storm is possible, usually a day or two ahead, while the track is still uncertain. A Winter Storm Warning means heavy snow, sleet or ice is happening or imminent and travel will be dangerous. Use the watch to prepare; once the warning is issued, plan to stay home."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should I buy before a winter storm?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Water at about a gallon per person per day for several days, food that needs no cooking, batteries, a radio, medicines, ice melt or sand, and fuel for the car and any generator. Charge power banks and devices, test battery CO alarms, and get some cash, since card readers fail in outages."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I keep warm if the power goes out in a winter storm?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Close off one interior room, cover windows and doorways with blankets, dress in layers with hats and socks, and share the room. Use only heaters rated for indoor use, with a battery carbon monoxide alarm running nearby. Never use an oven, grill or camp stove for heat. Go to a warming center if the house gets too cold."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it safe to run a generator during a snow storm?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, if it is outdoors, at least 20 feet from the house with the exhaust pointed away from openings, per CDC guidance. Keep the exhaust and intake clear of drifting snow, shelter it with an open-sided canopy rather than a tarp or garage, and shut it down and let it cool before refueling."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much snow can a roof hold?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the roof's design load, pitch and condition, and on how wet the snow is. Commonly cited figures put about a foot of fresh snow, a few inches of packed snow or an inch of ice at roughly 5 pounds per square foot. Sagging, cracking or creaking are signs to get people out and call a professional."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should I do if I get stuck in my car in a snow storm?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Stay with the vehicle, call for help and make the car visible with a bright cloth on the antenna. Run the engine and heater about 10 minutes each hour with a downwind window cracked, and keep the exhaust pipe clear of snow to avoid carbon monoxide. Move your arms and legs to stay warm."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long do power outages last after a winter storm?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most are restored within hours, but heavy wet snow and ice damage many lines at once, and crews need passable roads. Widespread storms can leave some homes without power for several days. Plan water, food, heat, medicines and fuel for three to five days, and arrange somewhere warm to go if needed."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      description: description,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "The Honest Reviewers" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Home Emergency Preparedness",
+    tags: [
+      "winter storm",
+      "snow storm",
+      "winter storm preparation",
+      "winter storm watch vs warning",
+      "winter storm power outage",
+      "snow storm safety"
+    ],
+  }}
+  jsonLd={schema}
+  stickyCta={{
+    text: "See Our Top Home Generator Picks",
+    link: "/best-home-generator-for-power-outages/",
+  }}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Storm Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          Winter Storm: <span class="text-[#38BDF8]">Before, During and After</span>
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          The watch is your shopping window and the warning is your stay-home signal. Most winter storm harm comes later, from cold houses, frozen pipes, carbon monoxide and roofs or roads pushed past their limits.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#watch-vs-warning"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            Start With the Alerts
+          </a>
+          <a
+            href="#faq"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Jump to the FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Alex Rivers</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Home Improvement Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="11.6k" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#watch-vs-warning" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Watch vs Warning</a>
+          <a href="#before" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. Before the Storm</a>
+          <a href="#heat" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Heat Without Power</a>
+          <a href="#pipes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Frozen Pipes</a>
+          <a href="#generator" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Generator Safety in Snow</a>
+          <a href="#snow-load" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Snow Load and Shoveling</a>
+          <a href="#driving-after" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Driving and Cleanup</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          A Winter Storm Watch is the signal to prepare, not a forecast to wait out: by the time a warning is issued, stores are crowded and roads are getting worse. Most of the harm from a winter storm or a big snow storm comes after the snow starts, from a house that loses power and heat, pipes that freeze, carbon monoxide from improvised heat or a badly placed generator, roofs and hearts pushed past their limits, and cars that get stuck. This prep list runs from the first alert to the cleanup. If outages where you live last more than a few hours, our <a href="/best-home-generator-for-power-outages/">best home generators for power outages</a> show what it takes to keep heat, water and the fridge running.
+        </p>
+
+        <TopPick />
+
+        <div id="watch-vs-warning" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. 1. Winter Storm Watch vs Warning: Watch Means Prepare, Warning Means Stay Put
+          </h2>
+
+          <p>
+            The National Weather Service uses a simple ladder. A Winter Storm Watch means conditions are favorable for a significant storm, usually a day or two out, and the exact track is still uncertain. A Winter Storm Warning means heavy snow, sleet or freezing rain is occurring or expected soon, and travel will be dangerous or impossible. A Winter Weather Advisory covers lighter events that are still a nuisance and a hazard, such as a few inches of snow or a light glaze on roads during a commute.
+          </p>
+
+          <p>
+            The amounts that trigger each product vary by region, because a storm that a northern city clears in an afternoon can shut down a southern one for days. Your local NWS office sets its own criteria, so read the text of the alert rather than the headline: it gives expected totals, timing, ice amounts and wind. Blizzard Warnings are about wind and visibility rather than total snow, and an Ice Storm Warning means enough ice to bring down limbs and lines, which our guide on <a href="/how-to-prepare-for-an-ice-storm/">how to prepare for an ice storm</a> covers in detail.
+          </p>
+
+          <p>
+            Cold is its own alert. The NWS issues extreme cold and wind chill products when the air or the wind chill reaches levels that cause frostbite quickly on exposed skin. Those often arrive behind the snow, on clear nights after the storm has passed, which is exactly when a house without power cools fastest. A storm that knocks out power and is followed by an arctic night is the combination that turns an inconvenience into an emergency.
+          </p>
+
+          <p>
+            Get alerts in more than one way. Phone alerts are useful until the cell network slows or the battery dies, so a NOAA Weather Radio with tone alert, or a battery or hand-crank radio, is the reliable backup. Note when the watch was issued and plan to finish your preparations before the warning arrives. In practice, the watch is your shopping and fueling window, and the warning is when you stop going out.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Alert</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What it means</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What to do</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Winter Weather Advisory</td>
+                    <td class="px-4 py-4 text-gray-700">Snow, sleet or ice that is hazardous but below warning levels</td>
+                    <td class="px-4 py-4 text-gray-700">Allow extra travel time; check the kit</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Winter Storm Watch</td>
+                    <td class="px-4 py-4 text-gray-700">A significant storm is possible, usually a day or two out</td>
+                    <td class="px-4 py-4 text-gray-700">Shop, fuel, charge, test the generator</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Winter Storm Warning</td>
+                    <td class="px-4 py-4 text-gray-700">Heavy snow, sleet or ice is occurring or imminent</td>
+                    <td class="px-4 py-4 text-gray-700">Stay home; switch to outage mode</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Blizzard Warning</td>
+                    <td class="px-4 py-4 text-gray-700">Strong wind with blowing snow and very low visibility</td>
+                    <td class="px-4 py-4 text-gray-700">Do not travel; secure the house</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Ice Storm Warning</td>
+                    <td class="px-4 py-4 text-gray-700">Enough ice to damage trees and power lines</td>
+                    <td class="px-4 py-4 text-gray-700">Expect a multi-day outage</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="before" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. 2. Before a Winter Storm: The 48-Hour Outage Prep List
+          </h2>
+
+          <p>
+            Prepare for the outage, not just the snow. Heavy wet snow and ice bring down limbs and lines, and crews cannot repair them until roads are passable, so a winter storm outage can last days. Work through the household kit first: Ready.gov's figure is one gallon of water per person per day for several days, food that needs no cooking, flashlights or lanterns rather than candles, a radio, a first aid kit and spare batteries. Our <a href="/emergency-kit/">emergency kit checklist</a> has the full list and the quantities for a family.
+          </p>
+
+          <p>
+            Then work through the things that cannot be bought once the snow starts. Refill prescriptions, get some cash, fill the car's tank and any approved fuel cans, and buy ice melt and sand before shelves empty. Charge every phone, laptop, power bank, lantern and medical device battery. If anyone in the house depends on a CPAP, oxygen concentrator or other powered device, confirm how long its battery lasts and where you would go if the outage runs long.
+          </p>
+
+          <p>
+            Set the house up to ride out a cold outage. Turn the refrigerator and freezer to their coldest settings, and put jugs of water in the freezer to fill empty space. Find your water main shutoff and make sure the tool for it is somewhere you can reach in the dark. Test battery-powered carbon monoxide alarms on every level, because a plug-in alarm goes silent in exactly the outage that makes carbon monoxide likely. Put a shovel and ice melt inside, not in a shed you may not be able to open.
+          </p>
+
+          <p>
+            If you own a generator, start it now, not during the storm. Run it under load for 20 to 30 minutes, check the oil, add stabilized fuel and decide where it will sit, at least 20 feet from the house with the exhaust pointed away from doors and windows. If you are thinking about buying one, a watch is usually too late, because stores sell out and transfer switch appointments disappear once a storm is announced. Ask the people who check on you to do so, and agree a time to call each day.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">THE WATCH-DAY CHECKLIST</p>
+            <p class="text-xl font-bold text-white mb-3">Water, food, light, radio, medicines, cash, fuel, charged batteries, CO alarms tested.</p>
+            <p class="text-gray-300 leading-relaxed m-0">Every item on that line is easy to get the day a watch is issued and hard or impossible to get two days later, when roads are closed and the power is out.</p>
+          </div>
+        </div>
+
+        <div id="heat" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. 3. Staying Warm Without Power: One Room, Layers and No Improvised Heat
+          </h2>
+
+          <p>
+            Most furnaces stop in a power outage, gas furnaces included, because the blower, igniter and controls need electricity. A well-insulated house loses heat slowly at first, so the job is to keep what you have. Pick one interior room with few windows, close its doors, hang blankets over the doorway and cover windows with heavy curtains. Gather sleeping bags and extra blankets there. Several people sharing a small room keep it noticeably warmer than the same people spread through the house.
+          </p>
+
+          <p>
+            Dress in layers, with hats and wool socks, and keep clothing dry, since damp clothes lose most of their insulation. Eat regular meals and drink water; the body needs fuel to make heat. The CDC lists the warning signs of hypothermia in adults as shivering, exhaustion, confusion, fumbling hands, memory loss, slurred speech and drowsiness, and in infants as bright red, cold skin and very low energy. A body temperature below 95 degrees Fahrenheit is a medical emergency. Frostbite shows up as numbness and white or grayish-yellow skin that feels firm or waxy.
+          </p>
+
+          <p>
+            For active heat, use only equipment made for indoor use, with a battery CO alarm running beside it. An indoor-rated propane heater with an oxygen depletion sensor is one option. A wick kerosene heater is the other common choice in storm country, and our <a href="/best-kerosene-heater/">best kerosene heaters for indoor use</a> guide sets out the rules that make one reasonable indoors: a tip-over shut-off, 1-K kerosene only, a window cracked for fresh air, refueling outdoors once it has cooled, and running it only while someone is awake. Check local rules first, because some places restrict unvented heaters.
+          </p>
+
+          <p>
+            The CDC is blunt about what not to do. Never heat the home with a gas oven or range, and never bring a grill, camp stove, patio heater or generator indoors. Carbon monoxide poisonings rise during winter outages for exactly this reason, and the early symptoms, headache, dizziness, nausea and confusion, feel like the fatigue of a long cold night. If anyone feels that way while something is burning, get everyone into fresh air and call 911. If the house cannot be kept safely warm, local officials usually open warming centers; going to one, or to family, is a sound decision rather than a failure.
+          </p>
+        </div>
+
+        <div id="pipes" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. 4. Frozen Pipes: Keep Water Moving, and Drain the House Before It Freezes
+          </h2>
+
+          <p>
+            Burst pipes are often the most expensive damage a winter storm causes, and the leak usually appears after the storm, when ice inside a split pipe thaws. Pipes in exterior walls, crawlspaces, attics, garages and under sinks on outside walls are the ones at risk. Insulating exposed runs before winter is cheap insurance. Heat cable helps when there is power, but it stops working in exactly the outage you are preparing for, so it cannot be the whole plan.
+          </p>
+
+          <p>
+            The American Red Cross advises keeping the thermostat at the same temperature day and night during a cold snap, and no lower than 55 degrees Fahrenheit if you leave the house. When it is very cold, let faucets on outside walls drip, since moving water is slower to freeze and a dripping tap relieves pressure if ice does form. Open cabinet doors under kitchen and bathroom sinks so room air reaches the pipes, and keep the garage door closed if water lines run through it.
+          </p>
+
+          <p>
+            If the power is out, the house is cooling toward freezing and restoration is days away, draining the plumbing is safer than hoping. Shut off the main water valve, open the highest and lowest faucets to let the lines empty, and flush toilets to empty their tanks. Turn a gas water heater to pilot or vacation mode, or switch off an electric heater's breaker, as its manual describes. Homes with boilers or complicated systems are worth a call to a plumber before the storm rather than during it.
+          </p>
+
+          <p>
+            If a pipe does freeze, keep the faucet open and warm the pipe gently with warm towels or, once power is back, a hair dryer, working from the faucet back toward the frozen section. Never use an open flame, a torch or a fuel-burning heater on a pipe. If one bursts, shut the main valve at once, cut power to any area where water is reaching outlets or appliances if you can do so safely, and call a plumber. Photograph the damage before cleanup for your insurer.
+          </p>
+        </div>
+
+        <div id="generator" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. 5. Running a Generator in a Snow Storm: 20 Feet Out, Exhaust Clear, Never in the Garage
+          </h2>
+
+          <p>
+            A generator turns a multi-day winter outage from an ordeal into a nuisance, because it can keep the furnace blower, refrigerator, freezer, sump pump and some lights running. Our <a href="/best-home-generator-for-power-outages/">home generator guide for power outages</a> puts those essentials at roughly 3,000 to 5,000 watts, and a transfer switch or interlock kit installed by an electrician lets the generator feed hardwired circuits like the furnace safely. Never backfeed through a dryer outlet with a double-ended cord; it can kill line workers restoring your power.
+          </p>
+
+          <p>
+            Snow is when people break the placement rules, because the instinct to keep the machine dry pulls it into the garage or under the porch. The CDC rule does not change with the weather: outdoors only, at least 20 feet from the house, exhaust pointed away from windows, doors and vents, and never in a garage, basement, carport or shed, even with the door open. Our guide to <a href="/where-to-place-a-generator-outside/">where to place a generator outside</a> adds the winter details: choose an exposed spot rather than the lee of a fence where snow drifts, and set the machine on a firm, level base.
+          </p>
+
+          <p>
+            Keep the exhaust and the air intake clear. A running generator can be buried by drifting snow overnight, and a blocked exhaust or intake can stall it or push fumes where they should not go. Shelter it with a purpose-made, open-sided generator canopy, never a tarp draped over a hot machine. Check it in daylight, clear snow around it with the engine off where possible, and keep a path to it shoveled so refueling does not mean wading through drifts in the dark.
+          </p>
+
+          <p>
+            Plan fuel for the long version of the outage. A gasoline portable typically runs about 8 to 12 hours per tank at moderate load, so a three-day storm means several refueling trips, each one with the engine shut down and cooled first. Store fuel in approved cans away from the house, with stabilizer added. Cold mornings are hard on small engines, so check the oil grade against the temperature chart in the manual. Households that face this every winter often move to a standby unit on a utility gas line, which runs for days without anyone going outside.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">THE GENERATOR RULE</p>
+            <p class="text-xl font-bold text-white mb-3">Outdoors, at least 20 feet from the house, exhaust and intake clear of snow, CO alarms running inside.</p>
+            <p class="text-gray-300 leading-relaxed m-0">A garage, carport, porch or shed is never outdoors, whatever the door is doing. If anyone feels sick while the generator runs, get everyone into fresh air first and call 911.</p>
+          </div>
+        </div>
+
+        <div id="snow-load" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. 6. Snow Load, Vents and Shoveling: The Hazards People Forget
+          </h2>
+
+          <p>
+            Snow is heavier than it looks, and wet snow far heavier than powder. Commonly cited figures from FEMA and building-safety groups put roughly 10 to 12 inches of fresh snow, 3 to 5 inches of old packed snow, or about an inch of ice at around 5 pounds per square foot each. Most homes built to modern codes handle ordinary storms, but deep, wet accumulations, drifts against a higher wall, and rain falling onto existing snow can push older roofs, porches, carports and flat or low-slope roofs toward their limits.
+          </p>
+
+          <p>
+            Watch for the warning signs: sagging roof lines or ceilings, new cracks in drywall, creaking or popping sounds, and interior doors or windows that suddenly stick. If you see them, get people out of that part of the house and call a contractor or your local building department. A long-handled roof rake used from the ground can pull snow off the lower edge of a roof, but do not climb onto a snowy roof, and keep the rake away from power lines. Ice dams along the eaves are a sign to have insulation and ventilation checked once the season is over.
+          </p>
+
+          <p>
+            Clear the vents nobody thinks about. High-efficiency furnaces and many water heaters vent through plastic pipes in an outside wall, often close to the ground, and snow drifting over them can shut the appliance down or push combustion gases back into the house. Dryer vents and the gas meter need clearing too; utilities ask customers to brush snow off meters gently rather than kicking or chipping at them. Keep fire hydrants and the path to your door clear for emergency crews.
+          </p>
+
+          <p>
+            Shoveling is real exercise in cold air, and the American Heart Association warns that it can strain the heart, especially for people who are not usually active or who have heart disease. Take breaks, push snow rather than lifting it where you can, lift with the legs and small loads when you must, and stop at any chest pain, shortness of breath or dizziness. A snow blower saves the heart but brings its own rule: never clear a jammed chute or auger by hand, even with the engine off; shut it down and use the clearing tool. And never run one in a closed garage.
+          </p>
+        </div>
+
+        <div id="driving-after" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. 7. Driving in a Winter Storm, and the Cleanup After It
+          </h2>
+
+          <p>
+            The safest winter storm drive is the one you do not take. Once a warning is in effect, most travel can wait, and roads clear faster when they are empty. If you must go, tell someone your route and arrival time, keep the tank at least half full, and carry a winter car kit: blankets, a phone charger, water and snacks, a flashlight, an ice scraper and brush, a small shovel, sand or cat litter for traction, and jumper cables. Clear all the snow off the car, including the roof, before you leave.
+          </p>
+
+          <p>
+            If you get stuck, the NWS and Ready.gov advice is to stay with the vehicle unless help is visible close by, because a car is easier for rescuers to find than a person walking in a whiteout. Run the engine and heater about 10 minutes each hour, crack a downwind window slightly, and keep the exhaust pipe clear of snow, since a buried tailpipe can fill the cabin with carbon monoxide. Tie a bright cloth to the antenna, turn on the dome light at night when the engine runs, and move your arms and legs to stay warm.
+          </p>
+
+          <p>
+            After the storm, work through the house in order. When power returns, wait a few minutes, restore heat first and other loads one at a time, and look along every pipe and ceiling you can see for leaks as the house warms. Check refrigerator and freezer thermometers before eating anything; our guide on <a href="/how-long-is-food-good-in-fridge-without-power/">how long food is good in a fridge without power</a> gives the USDA rules for what to keep and what to toss. Make sure the sump pump is running, because snowmelt is how basements flood a day late.
+          </p>
+
+          <p>
+            Then look outside from a distance. Treat every downed wire as live and stay at least 30 feet away, as many utilities advise, and leave limbs bent or pinned under snow and ice to a licensed tree service, since they can spring back violently when cut. Photograph damage for your insurer before clearing it. Restock water, fuel, batteries and ice melt while the lessons are fresh, and note what ran short. Our <a href="/power-outage/">power outage guide</a> covers the first hour, day and week if the lights go out again.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            8. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Waiting for the warning to shop</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A watch is the time to buy fuel, ice melt, medicines and batteries, fill water containers and test the generator. By the time a warning is issued, shelves are emptying, lines are long and roads are getting worse, and some things, such as a transfer switch installation, cannot happen at all.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Heating the house with the oven or a grill</h3>
+              <p class="text-gray-700 text-sm m-0">
+                The CDC warns never to heat a home with a gas oven or range, or to bring a grill, camp stove or generator indoors. All of them produce carbon monoxide. Use one closed-off room, layers, and only heaters rated for indoor use, with a battery CO alarm running beside them.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Running the generator in the garage to keep it out of the snow</h3>
+              <p class="text-gray-700 text-sm m-0">
+                An open garage door is not ventilation. Exhaust pools at the ceiling and moves into the house through the connecting door and shared framing. The rule is outdoors, at least 20 feet from the house, exhaust away from openings, under an open-sided canopy if it needs shelter.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Letting snow bury furnace and dryer vents</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Plastic vent pipes for high-efficiency furnaces and water heaters often exit low on an outside wall, where drifts cover them. A blocked vent can shut the appliance down or push combustion gases indoors. Clear vents, the dryer outlet and the gas meter gently after every heavy snowfall.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Shoveling heavy snow without a break</h3>
+              <p class="text-gray-700 text-sm m-0">
+                The American Heart Association warns that shoveling can strain the heart, especially for inactive people and anyone with heart disease. Push rather than lift, take small loads and frequent rests, and stop at any chest pain, shortness of breath or dizziness. Hiring help is a reasonable choice.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            9. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the difference between a winter storm watch and a winter storm warning?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A Winter Storm Watch means a significant storm is possible, usually a day or two ahead, while the track is still uncertain. A Winter Storm Warning means heavy snow, sleet or ice is happening or imminent and travel will be dangerous. Use the watch to prepare; once the warning is issued, plan to stay home.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What should I buy before a winter storm?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Water at about a gallon per person per day for several days, food that needs no cooking, batteries, a radio, medicines, ice melt or sand, and fuel for the car and any generator. Charge power banks and devices, test battery CO alarms, and get some cash, since card readers fail in outages.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How do I keep warm if the power goes out in a winter storm?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Close off one interior room, cover windows and doorways with blankets, dress in layers with hats and socks, and share the room. Use only heaters rated for indoor use, with a battery carbon monoxide alarm running nearby. Never use an oven, grill or camp stove for heat. Go to a warming center if the house gets too cold.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is it safe to run a generator during a snow storm?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes, if it is outdoors, at least 20 feet from the house with the exhaust pointed away from openings, per CDC guidance. Keep the exhaust and intake clear of drifting snow, shelter it with an open-sided canopy rather than a tarp or garage, and shut it down and let it cool before refueling.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How much snow can a roof hold?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                It depends on the roof's design load, pitch and condition, and on how wet the snow is. Commonly cited figures put about a foot of fresh snow, a few inches of packed snow or an inch of ice at roughly 5 pounds per square foot. Sagging, cracking or creaking are signs to get people out and call a professional.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What should I do if I get stuck in my car in a snow storm?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Stay with the vehicle, call for help and make the car visible with a bright cloth on the antenna. Run the engine and heater about 10 minutes each hour with a downwind window cracked, and keep the exhaust pipe clear of snow to avoid carbon monoxide. Move your arms and legs to stay warm.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How long do power outages last after a winter storm?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Most are restored within hours, but heavy wet snow and ice damage many lines at once, and crews need passable roads. Widespread storms can leave some homes without power for several days. Plan water, food, heat, medicines and fuel for three to five days, and arrange somewhere warm to go if needed.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Winter Storm Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/best-home-generator-for-power-outages/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Home Generators for Power Outages</h3>
+              <p class="text-gray-500 text-sm mt-2">Standby, portable, inverter and battery backup, sized for real outages.</p>
+            </a>
+            <a href="/best-kerosene-heater/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Kerosene Heaters for Indoor Use</h3>
+              <p class="text-gray-500 text-sm mt-2">Wick heaters for outage heat, with the safety rules that come first.</p>
+            </a>
+            <a href="/how-to-prepare-for-an-ice-storm/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#38BDF8] font-black text-xs uppercase tracking-widest mb-2">How-To</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">How to Prepare for an Ice Storm</h3>
+              <p class="text-gray-500 text-sm mt-2">Trees, pipes, heat and power before the freezing rain.</p>
+            </a>
+            <a href="/heat-wave/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Storm Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Heat Wave</h3>
+              <p class="text-gray-500 text-sm mt-2">The summer version: heat illness, cooling a home and summer outages.</p>
+            </a>
+            <a href="/how-long-is-food-good-in-fridge-without-power/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Food Safety</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">How Long Is Food Good Without Power?</h3>
+              <p class="text-gray-500 text-sm mt-2">The USDA 4-hour and 48-hour rules, and what to toss.</p>
+            </a>
+            <a href="/where-to-place-a-generator-outside/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#38BDF8] font-black text-xs uppercase tracking-widest mb-2">Safety</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Where to Place a Generator Outside</h3>
+              <p class="text-gray-500 text-sm mt-2">Twenty feet out, exhaust away, never under anything attached.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            A winter storm is mostly a power outage in the cold with bad roads attached. Use the watch to shop, fuel, charge and test; use the warning to stay home. Keep warm in one room with layers and indoor-rated heat, keep water moving in the pipes or drain them, clear the vents and the generator exhaust, and keep every engine and flame where the CDC says it belongs. Plan for three to five days and most storms become manageable.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            The single biggest upgrade for snow and ice country is reliable backup power, because heat, water, food and pipes all depend on it. Our picks for the <a href="/best-home-generator-for-power-outages/">best generator for a power outage</a> compare standby, portable, inverter and battery options by what each can run, and the right one for a winter storm is the one you can run safely for days. When the season turns, our <a href="/heat-wave/">heat wave guide</a> covers the summer version of the same plan.
+          </p>
+        </div>
+
+        <MoreInCategory category="Home Emergency Preparedness" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

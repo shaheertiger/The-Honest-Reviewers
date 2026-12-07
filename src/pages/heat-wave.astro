@@ -1,0 +1,601 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import TopPick from "../components/TopPick.astro";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Power Outage",
+    "url": "/power-outage/"
+  },
+  {
+    "title": "Blackout vs Brownout",
+    "url": "/blackout-vs-brownout/"
+  },
+  {
+    "title": "Emergency Kit",
+    "url": "/emergency-kit/"
+  },
+  {
+    "title": "Winter Storm",
+    "url": "/winter-storm/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-07", modified: "2026-12-07" });
+const title = "Heat Wave: Staying Safe and Cool When the Grid Is Strained";
+const description =
+  "The CDC says fans alone will not prevent heat illness in very high heat. How to spot heat stroke, keep a home cool and get through a summer outage.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.thehonestreviewers.com/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.thehonestreviewers.com/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Heat Wave",
+          item: "https://www.thehonestreviewers.com/heat-wave/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "What temperature is considered a heat wave?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no single number. The National Weather Service judges heat by the heat index, which combines temperature and humidity, and local offices set criteria for their own climates. In general, a heat wave is a stretch of unusually hot days for your area, made worse by warm nights that do not let the body recover."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the signs of heat stroke?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The CDC lists a body temperature of 103 degrees Fahrenheit or higher; hot, red, dry or damp skin; a fast, strong pulse; headache, dizziness and nausea; confusion; and losing consciousness. Call 911 immediately, move the person somewhere cooler and lower their temperature with cool cloths or a bath. Do not give them anything to drink."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I keep my house cool without air conditioning?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Close blinds and curtains on the sunny side during the day, open windows at night only if it cools down outside, avoid the oven and dryer, and use fans to cool people rather than rooms. Stay on the lowest floor. If the house still gets hot, spend part of the day somewhere air-conditioned."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do heat waves cause power outages?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They can. Air conditioning drives demand to peak levels, and heat makes transformers run hot and lines sag. Grid operators may ask customers to conserve and, if supply runs short, order rotating outages. Local equipment failures on hot evenings are also common, and some wildfire-prone areas see planned safety shutoffs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a portable generator run an air conditioner?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A window unit, usually yes: about 1,000 to 1,200 running watts and 2,200 to 3,000 starting watts fit a 3,000-watt-class generator. Central air is harder, with a three-ton unit needing 9,000 to 12,000 watts to start, which usually means a standby generator or a soft starter fitted to the condenser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What temperature should I set my thermostat during a heat wave?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ENERGY STAR and the DOE suggest 78 degrees Fahrenheit when you are home and need cooling, with fans to make it feel cooler. During grid peaks, pre-cool the house earlier in the day and raise the setting a few degrees through the late afternoon. Health comes first: set it lower for vulnerable people."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who is most at risk in a heat wave?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The CDC names adults 65 and older, infants and young children, people with chronic conditions such as heart disease, people who work or exercise outdoors, and people who are low-income or live alone. Some medicines also affect heat tolerance. Check on at-risk neighbors and relatives at least twice a day."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      description: description,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "The Honest Reviewers" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Home Emergency Preparedness",
+    tags: [
+      "heat wave",
+      "heat wave safety",
+      "heat stroke symptoms",
+      "how to keep your house cool",
+      "summer power outage",
+      "extreme heat warning"
+    ],
+  }}
+  jsonLd={schema}
+  stickyCta={{
+    text: "See Our Top Home Generator Picks",
+    link: "/best-home-generator-for-power-outages/",
+  }}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Storm Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          Heat Wave: <span class="text-[#38BDF8]">Stay Safe, Stay Cool, Stay Powered</span>
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          A fan moves hot air; it does not cool a body in extreme heat. Know the signs of heat stroke, cool one room well, check on the people at risk, and plan for the outage a heat wave can bring.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#alerts"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            Spot Heat Illness
+          </a>
+          <a
+            href="#faq"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Jump to the FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Alex Rivers</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Home Improvement Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="8.9k" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#alerts" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Heat Alerts</a>
+          <a href="#illness" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. Heat Illness Signs</a>
+          <a href="#cool-home" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Keeping a Home Cool</a>
+          <a href="#grid" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Heat and the Grid</a>
+          <a href="#summer-outage" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Summer Outages</a>
+          <a href="#generator" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. AC on a Generator</a>
+          <a href="#neighbors" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Neighbors, Kids, Pets</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          The CDC is clear that an electric fan will not prevent heat-related illness once temperatures climb into the high 90s; what protects people in a heat wave is air conditioning, or time spent somewhere that has it. That makes the grid part of the danger, because heat waves are when demand peaks and summer outages happen. This guide covers the CDC warning signs of heat exhaustion and heat stroke, how to keep a home cool, what to do if the power fails, how to run fans and air conditioning on backup power, and who to check on. For outages that last more than a few hours, our <a href="/best-home-generator-for-power-outages/">best home generators for power outages</a> compare what each type of backup can actually run.
+        </p>
+
+        <TopPick />
+
+        <div id="alerts" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. 1. What Counts as a Heat Wave, and the Alerts That Matter
+          </h2>
+
+          <p>
+            There is no single national temperature that makes a heat wave. The National Weather Service judges heat by the heat index, which combines air temperature and humidity into how hot it feels, and its local offices set criteria that suit their climate. A run of days that would be ordinary in Phoenix can be dangerous in Seattle, where fewer homes have air conditioning and bodies are not used to it. What matters is heat that is unusual for where you live and lasts several days.
+          </p>
+
+          <p>
+            The NWS ladder works like its winter one. A Heat Advisory covers heat that is dangerous for sensitive groups and anyone working outdoors. An Extreme Heat Watch, the product formerly called an Excessive Heat Watch, means dangerous heat is possible in the next few days. An Extreme Heat Warning means it is happening or imminent. Many offices also publish a HeatRisk forecast, a color-coded scale that shows how much risk the coming days pose to the general public and to sensitive groups.
+          </p>
+
+          <p>
+            Two details in the forecast matter more than the headline high. The first is the overnight low. Bodies recover from daytime heat at night, and a heat wave with nights in the high 70s or 80s, common in cities where pavement and buildings hold heat, is far more dangerous than one with cool nights. The second is the sun. The NWS notes that heat index values are calculated for shade, and that full sunshine can raise the heat index by up to 15 degrees Fahrenheit.
+          </p>
+
+          <p>
+            Use the watch as a planning window, as you would before a storm. Confirm that the air conditioning works and that filters are clean, find out where your local cooling centers are, refill prescriptions, stock water and charge power banks. Make a list of the people you will check on, and decide in advance where you will go if the house gets too hot or the power fails. Those decisions are much harder to make on the third hot night with no sleep.
+          </p>
+        </div>
+
+        <div id="illness" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. 2. Heat Exhaustion vs Heat Stroke: The CDC Warning Signs
+          </h2>
+
+          <p>
+            Heat illness runs on a spectrum. Heat cramps, painful muscle spasms during heavy sweating, are the early warning: stop, move somewhere cooler, drink water and wait for the cramps to pass before going back to work. Heat exhaustion is the next stage. The CDC lists heavy sweating, cold, pale and clammy skin, a fast and weak pulse, nausea or vomiting, muscle cramps, tiredness or weakness, dizziness, headache and fainting. Move to a cool place, loosen clothing, apply cool wet cloths and sip water.
+          </p>
+
+          <p>
+            Heat exhaustion can usually be handled at home, but the CDC says to get medical help if the person is vomiting, if symptoms get worse, or if they last longer than an hour. Untreated, it can progress to heat stroke, which is a medical emergency. The CDC's signs of heat stroke are a high body temperature of 103 degrees Fahrenheit or higher; hot, red, dry or damp skin; a fast, strong pulse; headache, dizziness and nausea; confusion; and losing consciousness.
+          </p>
+
+          <p>
+            If you suspect heat stroke, call 911 first. Then move the person somewhere cooler and lower their temperature with cool cloths or a cool bath. The CDC advises not giving someone with heat stroke anything to drink, because confusion and reduced consciousness make choking a risk. Confusion is the sign that separates the two conditions most clearly for a bystander: a person who is suddenly muddled, slurring or acting strangely in the heat needs emergency care, whatever else is going on.
+          </p>
+
+          <p>
+            Some people are far more vulnerable than others. The CDC names adults 65 and older, infants and young children, people with chronic conditions such as heart disease or high blood pressure, people who work or exercise outdoors, and people who are low-income or live alone. Some common medicines, including certain drugs for blood pressure, mood and allergies, affect how the body handles heat. Anyone on regular medication should ask a doctor or pharmacist before a heat wave rather than stopping anything on their own.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Sign</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Heat exhaustion</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Heat stroke</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Skin</td>
+                    <td class="px-4 py-4 text-gray-700">Cold, pale, clammy</td>
+                    <td class="px-4 py-4 text-gray-700">Hot, red, dry or damp</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Pulse</td>
+                    <td class="px-4 py-4 text-gray-700">Fast and weak</td>
+                    <td class="px-4 py-4 text-gray-700">Fast and strong</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Body temperature</td>
+                    <td class="px-4 py-4 text-gray-700">Often normal or slightly raised</td>
+                    <td class="px-4 py-4 text-gray-700">103 degrees F or higher</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Mental state</td>
+                    <td class="px-4 py-4 text-gray-700">Tired, dizzy, may faint</td>
+                    <td class="px-4 py-4 text-gray-700">Confused, may lose consciousness</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">What to do</td>
+                    <td class="px-4 py-4 text-gray-700">Cool down, sip water, get help if worse after an hour</td>
+                    <td class="px-4 py-4 text-gray-700">Call 911, cool the person, no drinks</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="cool-home" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. 3. How to Keep Your House Cool in a Heat Wave
+          </h2>
+
+          <p>
+            Start with the windows, because sunlight through glass is the largest heat gain in most homes. Close blinds, curtains and shades on the sunny side during the day, especially east windows in the morning and west windows in the afternoon. The DOE's Energy Saver guidance notes that window coverings and exterior shading reduce how much heat gets in, and light-colored or reflective backings help more than dark fabric. If you have outside awnings or shade screens, use them; blocking the sun before it hits the glass works best.
+          </p>
+
+          <p>
+            Then manage the air. If nights cool down, open windows at night and early morning and use a box fan in a window to pull cooler air in, then close up the house before the outdoor temperature rises. If nights stay hot and humid, keep the house closed and let the air conditioning work. Avoid the oven and dryer during the day, cook outside or with a microwave, and switch off lights and electronics you are not using, since all of them add heat.
+          </p>
+
+          <p>
+            Use fans for what they are good at. A ceiling fan or box fan makes a person feel several degrees cooler by speeding evaporation from the skin, so you can set the thermostat a little higher. ENERGY STAR and the DOE suggest 78 degrees Fahrenheit when you are home and need cooling. But fans cool people, not rooms, and the CDC warns that in very high temperatures they will not prevent heat illness. A cool shower or bath, damp cloths on the neck and wrists, and drinking water steadily do more.
+          </p>
+
+          <p>
+            If the whole house cannot be kept cool, keep one room cool. A window air conditioner in a bedroom, the lowest floor of the house and a basement are all cooler than an upstairs room under a hot roof. Sleep there. If nowhere at home stays comfortable, go to a cooling center, a library, a mall or a relative with air conditioning for at least part of the day; the CDC notes that even a few hours in air conditioning helps the body cope when you return to the heat.
+          </p>
+        </div>
+
+        <div id="grid" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. 4. Air Conditioning and the Grid: Why Heat Waves Cause Outages
+          </h2>
+
+          <p>
+            Air conditioning is the reason summer, not winter, is peak season for many grids. On the hottest afternoons, millions of compressors run at once, and demand climbs to levels the system sees only a few days a year. Grid operators respond with conservation appeals, asking customers to raise thermostats and delay laundry and dishwashing until evening. If supply still falls short, they can order rotating outages, cutting power to neighborhoods in turns to protect the rest of the system. Our explainer on <a href="/blackout-vs-brownout/">blackout vs brownout</a> covers how rolling blackouts and voltage sags differ.
+          </p>
+
+          <p>
+            Heat also stresses the equipment itself. Utilities note that transformers run hotter and age faster under heavy load in high temperatures, and power lines expand and sag as they heat up. A transformer failing on a hot evening is a common cause of a local summer outage that has nothing to do with the wider grid. In wildfire-prone regions, some utilities also cut power on purpose during hot, dry, windy weather, in what are called public safety power shutoffs, which can last a day or more.
+          </p>
+
+          <p>
+            You can help yourself and the grid at the same time. Pre-cool the house in the late morning or early afternoon, then raise the thermostat a few degrees during the late-afternoon and early-evening peak, letting the cool mass of the house carry you through. Many utilities run demand-response programs that pay customers or give bill credits for allowing a smart thermostat to do this automatically. Run the dishwasher, washer and dryer after the peak, and keep blinds closed so the AC does not fight the sun.
+          </p>
+
+          <p>
+            Treat a conservation alert as a warning, not just an appeal. If the grid operator is asking for help, the chance of an outage that evening is higher than usual. Charge phones and power banks, freeze jugs of water, fill a few containers with drinking water and make sure you know where the nearest cooling center is. Our <a href="/power-outage/">power outage guide</a> walks through the first hour, day and week if the lights do go out.
+          </p>
+        </div>
+
+        <div id="summer-outage" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. 5. A Power Outage in a Heat Wave: What to Do First
+          </h2>
+
+          <p>
+            A summer outage is more dangerous than it feels at first, because the house heats slowly and people stay put too long. In the first hour, check whether it is your breaker or the grid, report it, and unplug electronics and switch the thermostat to off so the AC compressor does not restart against an unstable supply when power returns. Close blinds and doors to hold in whatever cool air is left, and move everyone to the lowest, shadiest room.
+          </p>
+
+          <p>
+            Food goes bad faster in a hot house. The USDA's guidance that a closed refrigerator keeps food safe for about 4 hours, and a full freezer for about 48, assumes the doors stay shut, and a hot kitchen makes the appliance work against a bigger temperature difference. Keep the doors closed, put a thermometer in the fridge, and move the most important perishables into a cooler with ice once the outage passes a few hours. Our guide on <a href="/how-long-is-food-good-in-fridge-without-power/">how long food is good in the fridge without power</a> lists what to keep and what to toss.
+          </p>
+
+          <p>
+            Medicines and medical devices need a plan. The FDA's emergency guidance says many insulin products can be kept unrefrigerated between 59 and 86 degrees Fahrenheit for a limited time, often up to 28 days, but products differ, and a closed house in a heat wave can climb past that range. Check labels or ask a pharmacist. CPAP machines, oxygen concentrators and other powered devices need backup power or a place to go, and some medicines make people more sensitive to heat, which raises the stakes.
+          </p>
+
+          <p>
+            Drink water regularly, before you feel thirsty, and avoid alcohol and very sugary drinks. If you are on a private well, the pump stops with the power, so stored water matters more in summer than at any other time. Decide early rather than late to leave: a cooling center, a relative with power, or a hotel is a sound choice for older adults, infants and anyone with heart or lung conditions once the house passes the mid-80s and restoration is hours away.
+          </p>
+        </div>
+
+        <div id="generator" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. 6. Running Fans and Air Conditioning on a Generator
+          </h2>
+
+          <p>
+            Backup cooling is a sizing problem, and the numbers vary enormously by appliance. Box and ceiling fans draw roughly 50 to 200 watts, so even a small inverter generator or a portable power station can keep fans running in a bedroom all night. A window air conditioner typically needs about 1,000 to 1,200 running watts and 2,200 to 3,000 to start, which a 3,000-watt-class generator can handle alongside a refrigerator and lights. Cooling one room is the realistic target for most portable setups.
+          </p>
+
+          <p>
+            Central air is a different class of load. Our guide to <a href="/what-size-generator-runs-central-air-conditioning/">what size generator runs central air conditioning</a> puts a typical three-ton unit at about 3,000 to 3,800 running watts but 9,000 to 12,000 watts at startup, which pushes most households toward a standby generator unless an HVAC technician fits a soft starter to cut that surge. Standby units on a utility gas line are the usual answer in hot climates, and our <a href="/best-natural-gas-generator/">best natural gas generators</a> guide compares them by output and fuel use.
+          </p>
+
+          <p>
+            Choose the machine around the nights. A heat wave outage often means running a generator for many hours in a row near bedroom windows, and noise becomes a real issue for you and your neighbors. Inverter generators throttle down at light loads, burn less fuel and run much quieter, which is why many households pair an inverter with a window unit and fans. Our look at <a href="/honda-generators/">Honda generators</a> covers the quiet EU inverter line that set the benchmark for this kind of overnight use, and our <a href="/best-home-generator-for-power-outages/">generator picks for outages</a> cover the full range from small inverters to standby.
+          </p>
+
+          <p>
+            Summer does not relax the safety rules. The CDC rule still applies: outdoors only, at least 20 feet from the house, exhaust pointed away from windows, doors and vents, and never in a garage or under a porch. A closed-up, air-conditioned house can pull exhaust in through any opening on the generator side, so keep those windows shut. Refuel only after the engine has cooled, because gasoline on a hot engine in summer heat is a real fire risk, and keep battery CO alarms running inside.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">THE COOLING TARGET</p>
+            <p class="text-xl font-bold text-white mb-3">One cool room, not a cool house: fans plus a window unit fit a mid-size portable.</p>
+            <p class="text-gray-300 leading-relaxed m-0">A window AC at about 1,000 to 1,200 running watts and fans at 50 to 200 watts each keep a bedroom livable. Central air at 9,000 to 12,000 starting watts needs a standby unit or a soft starter.</p>
+          </div>
+        </div>
+
+        <div id="neighbors" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. 7. Check on Neighbors, Never Leave Kids or Pets in a Car
+          </h2>
+
+          <p>
+            Heat waves kill quietly, often among people who live alone and do not call for help. The CDC recommends that adults at risk be visited at least twice a day and watched closely for signs of heat exhaustion or heat stroke. Make a short list of older neighbors, relatives and anyone with a health condition, and agree who will check on whom, by phone and in person. Ask whether their air conditioning works, whether they are drinking water, and whether they need a ride to a cooling center.
+          </p>
+
+          <p>
+            Never leave a child, an older adult or a pet in a parked car, even with the windows cracked. NHTSA notes that a car's interior can heat up by about 20 degrees Fahrenheit in 10 minutes, and children's bodies heat several times faster than adults'. Build a habit of checking the back seat every time you park, and if you see a child or pet alone in a hot car, call 911. Lock cars in the driveway so children cannot climb in to play.
+          </p>
+
+          <p>
+            Pets need shade, fresh water and time indoors during the hottest hours. Pavement in full sun can burn paw pads; if it is too hot for the back of your hand for several seconds, it is too hot for a dog's feet. Walk dogs early in the morning or late in the evening, and watch short-nosed breeds, older animals and heavy-coated dogs most closely, since they overheat fastest. Heavy panting, drooling, weakness or collapse need a vet urgently.
+          </p>
+
+          <p>
+            Schedule outdoor work for early morning, wear light loose clothing and a hat, take breaks in the shade, and drink water every 15 to 20 minutes during heavy work rather than waiting for thirst. Employers and coaches should ease new workers and athletes into the heat over several days. And when the heat breaks, restock: water, batteries, power bank charges and fuel. The cold-weather mirror of this plan is our <a href="/winter-storm/">winter storm prep list</a>, because the same household kit carries you through both seasons.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            8. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Relying on a fan in extreme heat</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Fans make people feel cooler by speeding evaporation, but the CDC warns that once temperatures reach the high 90s, fans will not prevent heat-related illness. Use air conditioning, even for a few hours a day at a cooling center or library, plus cool showers and steady water intake.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Ignoring confusion as a symptom</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A person who becomes confused, slurs words or acts strangely in the heat may have heat stroke, which the CDC treats as a medical emergency. Call 911, move them somewhere cooler and cool them with wet cloths or a cool bath. Do not give them anything to drink.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Waiting too long to leave a hot house</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A house without power heats slowly, so people stay too long. Older adults, infants and anyone with heart or lung disease should move to a cooling center, a relative or a hotel once the house is clearly getting hot and restoration is hours away.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Sizing a generator for the AC's running watts</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A three-ton central air conditioner runs on 3,000 to 3,800 watts but can need 9,000 to 12,000 to start. Size for the surge, fit a soft starter, or plan on cooling one room with a window unit instead of the whole house.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Leaving a child or pet in the car for a minute</h3>
+              <p class="text-gray-700 text-sm m-0">
+                NHTSA notes a car can heat about 20 degrees in 10 minutes, and cracking the windows makes little difference. Never leave children, older adults or pets in a parked car, check the back seat every time, and call 911 if you see someone left inside.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            9. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What temperature is considered a heat wave?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                There is no single number. The National Weather Service judges heat by the heat index, which combines temperature and humidity, and local offices set criteria for their own climates. In general, a heat wave is a stretch of unusually hot days for your area, made worse by warm nights that do not let the body recover.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What are the signs of heat stroke?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                The CDC lists a body temperature of 103 degrees Fahrenheit or higher; hot, red, dry or damp skin; a fast, strong pulse; headache, dizziness and nausea; confusion; and losing consciousness. Call 911 immediately, move the person somewhere cooler and lower their temperature with cool cloths or a bath. Do not give them anything to drink.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How can I keep my house cool without air conditioning?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Close blinds and curtains on the sunny side during the day, open windows at night only if it cools down outside, avoid the oven and dryer, and use fans to cool people rather than rooms. Stay on the lowest floor. If the house still gets hot, spend part of the day somewhere air-conditioned.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Do heat waves cause power outages?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                They can. Air conditioning drives demand to peak levels, and heat makes transformers run hot and lines sag. Grid operators may ask customers to conserve and, if supply runs short, order rotating outages. Local equipment failures on hot evenings are also common, and some wildfire-prone areas see planned safety shutoffs.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can a portable generator run an air conditioner?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A window unit, usually yes: about 1,000 to 1,200 running watts and 2,200 to 3,000 starting watts fit a 3,000-watt-class generator. Central air is harder, with a three-ton unit needing 9,000 to 12,000 watts to start, which usually means a standby generator or a soft starter fitted to the condenser.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What temperature should I set my thermostat during a heat wave?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                ENERGY STAR and the DOE suggest 78 degrees Fahrenheit when you are home and need cooling, with fans to make it feel cooler. During grid peaks, pre-cool the house earlier in the day and raise the setting a few degrees through the late afternoon. Health comes first: set it lower for vulnerable people.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Who is most at risk in a heat wave?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                The CDC names adults 65 and older, infants and young children, people with chronic conditions such as heart disease, people who work or exercise outdoors, and people who are low-income or live alone. Some medicines also affect heat tolerance. Check on at-risk neighbors and relatives at least twice a day.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Heat and Outage Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/best-home-generator-for-power-outages/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Home Generators for Power Outages</h3>
+              <p class="text-gray-500 text-sm mt-2">Standby, portable, inverter and battery backup, sized for real outages.</p>
+            </a>
+            <a href="/best-natural-gas-generator/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Natural Gas Generators</h3>
+              <p class="text-gray-500 text-sm mt-2">Standby units on your gas line, sized for central air and long outages.</p>
+            </a>
+            <a href="/what-size-generator-runs-central-air-conditioning/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#38BDF8] font-black text-xs uppercase tracking-widest mb-2">Sizing Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">What Size Generator Runs Central Air?</h3>
+              <p class="text-gray-500 text-sm mt-2">Why the startup surge, not the running draw, decides the generator.</p>
+            </a>
+            <a href="/winter-storm/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Storm Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Winter Storm</h3>
+              <p class="text-gray-500 text-sm mt-2">The cold-weather prep list: alerts, heat, pipes and generator safety.</p>
+            </a>
+            <a href="/how-long-is-food-good-in-fridge-without-power/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Food Safety</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">How Long Is Food Good Without Power?</h3>
+              <p class="text-gray-500 text-sm mt-2">The USDA 4-hour and 48-hour rules, and what to toss.</p>
+            </a>
+            <a href="/honda-generators/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#38BDF8] font-black text-xs uppercase tracking-widest mb-2">Brand Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Honda Generators</h3>
+              <p class="text-gray-500 text-sm mt-2">Where the quiet EU inverters fit for outages, and where they do not.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            A heat wave is dangerous because it is gradual. Know the CDC signs, especially the confusion that marks heat stroke, keep one room cool rather than fighting for the whole house, drink water steadily, and check on the people most at risk at least twice a day. Treat a grid conservation alert as a sign that an outage is more likely that evening, and decide in advance where you will go if the house gets too hot.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            If outages and heat waves overlap where you live, backup power stops being a luxury. A window unit and fans fit a mid-size portable, while central air usually needs standby capacity or a soft starter. Our picks for the <a href="/best-home-generator-for-power-outages/">best home generator for power outages</a> compare portable, inverter, standby and battery options by what each can actually keep running, so the next heat wave outage is a nuisance rather than an emergency.
+          </p>
+        </div>
+
+        <MoreInCategory category="Home Emergency Preparedness" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>
