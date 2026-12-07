@@ -24,3 +24,11 @@ Candidates already covered by an existing page (tankless water heater cost, how 
 generators work, cord of wood, dehumidifier sizing, laying pavers, line vs rotary laser, patio
 pressure washing) were dropped, as were topics whose nearest guide earns no Bing clicks
 (car batteries).
+
+## Batch 6 (30 articles, Dec 7): heavy support for seven dipping guides
+
+Vercel showed weekend dips on best-home-generator-for-power-outages, best-gas-water-heater,
+best-exterior-caulk, best-mold-remover, best-caulk-for-windows, best-kerosene-heater and
+best-natural-gas-generator. ~215 candidates around those seven were checked:
+`keyword-volumes-batch6.csv`. Each new article links its guide at least three times in the body
+and at least one other of the seven where it fits.
