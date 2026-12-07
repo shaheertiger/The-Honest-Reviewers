@@ -1,0 +1,627 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import TopPick from "../components/TopPick.astro";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Power Outage: What to Do",
+    "url": "/power-outage/"
+  },
+  {
+    "title": "Power Surge",
+    "url": "/power-surge/"
+  },
+  {
+    "title": "Emergency Kit",
+    "url": "/emergency-kit/"
+  },
+  {
+    "title": "Best UPS Battery Backup",
+    "url": "/best-ups-battery-backup/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-07", modified: "2026-12-07" });
+const title = "Blackout vs Brownout in 2026: Which One Hurts Your Appliances?";
+const description =
+  "A brownout can be harder on a fridge or AC than a blackout, because low voltage makes motors draw more current and run hot. Here is how to tell them apart.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.thehonestreviewers.com/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.thehonestreviewers.com/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Blackout vs Brownout",
+          item: "https://www.thehonestreviewers.com/blackout-vs-brownout/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "What is the difference between a blackout and a brownout?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A blackout is a complete loss of power. A brownout is a drop in voltage below normal that keeps lights and appliances running at reduced performance. Blackouts stop everything; brownouts make motors strain and electronics misbehave. Brownouts can be deliberate grid measures or caused by local overloads and faulty connections."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a brownout worse than a blackout?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For motors, often yes. During a brownout, refrigerator, air conditioner and pump motors draw more current to keep working and run hotter, and compressors can stall on restart. During a blackout they simply stop. Electronics generally tolerate brownouts, but the voltage recovery at the end of either event can bring surges."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are rolling blackouts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rolling blackouts are controlled outages ordered when demand exceeds supply. Utilities rotate outages through blocks of customers, often for an hour or two at a time, to avoid an uncontrolled grid collapse. Critical facilities are typically excluded. In severe shortages, rotation can break down and outages can last much longer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I unplug my refrigerator during a brownout?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For a brief dip, no. For a sustained brownout with dim lights and a struggling compressor, unplugging it or switching off its circuit protects the compressor. Keep the doors closed, and plug it back in once voltage has been normal for a few minutes. A voltage protector relay does this automatically."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a surge protector protect against brownouts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A surge protector limits voltage spikes; it cannot raise low voltage. For brownouts, use a voltage protector that disconnects motors when voltage falls out of range, or a line-interactive UPS with automatic voltage regulation for computers. Surge protection still helps with the spike when power returns."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I know if a brownout is coming?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Grid-driven brownouts and rolling blackouts often follow public conservation appeals from the grid operator and alerts from your utility, especially during heat waves and extreme cold. Sign up for your utility's text or app alerts. Local brownouts give no warning beyond dimming lights and sluggish appliances."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a generator protect against rolling blackouts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A standby generator with an automatic transfer switch starts within seconds of the outage, and a portable generator with a transfer switch or interlock can run essentials until power rotates back. Both must run outdoors, at least 20 feet from the house per CDC guidance, with exhaust pointed away."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      description: description,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "The Honest Reviewers" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Home Emergency Preparedness",
+    tags: [
+      "blackout",
+      "brownout",
+      "rolling blackouts",
+      "blackout vs brownout",
+      "what is a brownout",
+      "planned power outage"
+    ],
+  }}
+  jsonLd={schema}
+  stickyCta={{
+    text: "See Our Top Home Generator Picks",
+    link: "/best-home-generator-for-power-outages/",
+  }}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Explainer
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          Blackout vs Brownout: <span class="text-[#38BDF8]">What Each Does to Your Home</span>
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          A blackout is a total loss of power. A brownout is a sag in voltage that keeps the lights on, dimly, while refrigerator and air conditioner motors strain and heat up. The second one is the one that quietly damages things.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#definitions"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See the Difference
+          </a>
+          <a
+            href="#faq"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Jump to the FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Alex Rivers</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Home Improvement Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="9.8k" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#definitions" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Blackout vs Brownout</a>
+          <a href="#causes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. What Causes Each</a>
+          <a href="#rolling" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Rolling Blackouts</a>
+          <a href="#motors" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Brownouts and Motors</a>
+          <a href="#electronics" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Brownouts and Electronics</a>
+          <a href="#protection" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. How to Protect a Home</a>
+          <a href="#preparing" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Preparing for Planned Outages</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          A blackout is a complete loss of power; a brownout is a drop in voltage that keeps things running, badly. The part most people get backwards is which one hurts appliances: in a blackout everything simply stops, while in a brownout refrigerator, air conditioner and pump motors keep trying to work on too little voltage, drawing extra current and running hot. This guide explains both, plus rolling blackouts, what each does to motors and electronics, and how to protect a house. If blackouts where you live last more than a few hours, our <a href="/best-home-generator-for-power-outages/">best home generators for power outages</a> cover the backup options.
+        </p>
+
+        <TopPick />
+
+        <div id="definitions" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. 1. Blackout vs Brownout: A Total Loss of Power vs a Voltage Sag
+          </h2>
+
+          <p>
+            A blackout is the simple one: voltage goes to zero and everything on the circuit stops. It can last a second, when a utility recloser trips and resets, or days after a major storm. A brownout is a sustained drop in voltage below normal without a complete cut. The lights stay on but dim, appliances run sluggishly, and some electronics restart or shut themselves off. The name comes from the era of incandescent bulbs, which visibly browned and dimmed as voltage fell.
+          </p>
+
+          <p>
+            In the United States, homes are supplied at a nominal 120 volts per leg, 240 across both. The ANSI C84.1 standard that utilities design to sets a normal service range of about 114 to 126 volts on a 120-volt circuit. Short dips below that happen all the time when a large motor starts nearby and are called sags. A brownout is a longer, deeper drop, lasting minutes or hours, either imposed deliberately by a grid operator or caused by a problem on the local system.
+          </p>
+
+          <p>
+            You can usually tell them apart without a meter. In a blackout, nothing works. In a brownout, lights dim or pulse, the microwave takes longer, fans spin slower, the refrigerator compressor may hum or click without starting, and computers or televisions may reboot. If only your house shows these symptoms while neighbors look normal, treat it as a wiring or service problem rather than a grid event, because that kind of brownout can be dangerous, as section 2 explains.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm"></th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Blackout</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Brownout</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Voltage</td>
+                    <td class="px-4 py-4 text-gray-700">Zero</td>
+                    <td class="px-4 py-4 text-gray-700">Below normal, not zero</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Lights</td>
+                    <td class="px-4 py-4 text-gray-700">Off</td>
+                    <td class="px-4 py-4 text-gray-700">Dim, flickering or pulsing</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Motors</td>
+                    <td class="px-4 py-4 text-gray-700">Stop</td>
+                    <td class="px-4 py-4 text-gray-700">Strain, draw more current, run hot</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Electronics</td>
+                    <td class="px-4 py-4 text-gray-700">Off</td>
+                    <td class="px-4 py-4 text-gray-700">May reset, shut down or keep running</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Main risk</td>
+                    <td class="px-4 py-4 text-gray-700">Food, heat, water, generator misuse</td>
+                    <td class="px-4 py-4 text-gray-700">Motor damage and the surge when it ends</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="causes" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. 2. What Causes Blackouts and Brownouts
+          </h2>
+
+          <p>
+            Most blackouts start with physical damage to the distribution system: trees and limbs on lines, ice loading, high wind, lightning, flooding, a vehicle hitting a pole, or failed equipment such as a transformer. Heat waves add a different cause, because demand for air conditioning can exceed what the grid can supply, and some utilities in wildfire country now cut power deliberately to lines in high-risk weather. Those deliberate shutoffs and rolling blackouts are covered in section 3.
+          </p>
+
+          <p>
+            Brownouts have two very different sources. The first is the grid. When supply is tight, grid operators and utilities can lower distribution voltage by a few percent to cut demand, a step usually taken before resorting to rolling blackouts. Most homes barely notice a reduction of that size. The second source is local: an overloaded transformer on a hot afternoon, a long rural line, or a damaged conductor can leave a street or a single house running well below normal voltage for hours.
+          </p>
+
+          <p>
+            The local kind deserves attention. If your lights brighten in one room while dimming in another, or dim sharply every time a big appliance starts, the cause may be a loose or corroded neutral connection at the meter, the service drop or the panel. A failing neutral can push some circuits well above normal voltage while others drop, which damages electronics and can overheat connections. Call the utility first, since the service drop is theirs, and an electrician for anything inside the panel.
+          </p>
+
+          <p>
+            Starting currents cause short, harmless-looking dips inside any house. A central air compressor or well pump can briefly pull several times its running current as it starts, and lights on the same service flicker for a moment. Occasional flicker is normal. Flicker that is getting worse, lights that dim for seconds at a time, or warm switches and outlets point to undersized wiring or a failing connection, which is worth an electrician's visit before it becomes a fire.
+          </p>
+        </div>
+
+        <div id="rolling" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. 3. Rolling Blackouts: Planned Outages When Demand Beats Supply
+          </h2>
+
+          <p>
+            A rolling blackout, also called rotating outages or load shedding, is a controlled power cut ordered when electricity demand threatens to exceed supply. Rather than let the whole grid fail, the grid operator tells utilities to drop a set amount of load, and the utilities rotate outages through blocks of customers so no one area stays dark too long. Circuits serving hospitals and other critical facilities are typically excluded, which is why some neighborhoods never seem to be included.
+          </p>
+
+          <p>
+            In normal rotation, each block is often out for an hour or two before power returns and the outage moves elsewhere. That was broadly the pattern when California ordered rotating outages during an August 2020 heat wave. It is not guaranteed. During the February 2021 winter storm in Texas, the outages ordered to protect the grid left millions of customers without power, many for days, because there was not enough supply to bring blocks back on as planned.
+          </p>
+
+          <p>
+            Rolling blackouts usually come with some warning. Grid operators issue conservation appeals when reserves get tight, and utilities post alerts on their websites and apps. Turning off nonessential loads during those appeals, especially air conditioning and electric heat at peak hours, is the step that keeps rotation from being needed. Signing up for your utility's text or app alerts is the best way to know whether your block is likely to be affected.
+          </p>
+
+          <p>
+            Public safety power shutoffs are related but different. Some utilities in wildfire-prone regions de-energize lines during dangerous wind and dry conditions so they cannot spark a fire. These shutoffs are announced in advance where possible, but they can last until crews inspect every line, which may take a day or more after the wind drops. For planning purposes, treat a shutoff notice as you would a storm forecast rather than an hour-long rolling outage.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">THE DIFFERENCE</p>
+            <p class="text-xl font-bold text-white mb-3">Unplanned blackout: damage. Rolling blackout: rationing. Shutoff: prevention.</p>
+            <p class="text-gray-300 leading-relaxed m-0">Rolling outages usually rotate in blocks of an hour or two, but in a severe shortage they can stretch for days. Plan for the long case, not the typical one.</p>
+          </div>
+        </div>
+
+        <div id="motors" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. 4. What a Brownout Does to Motors: More Current, More Heat
+          </h2>
+
+          <p>
+            Motors are where brownouts do their damage. A refrigerator compressor, an air conditioner, a well pump or a furnace blower has a job to do at a fixed load, and when voltage drops, the motor draws more current to deliver roughly the same work. More current means more heat in the windings. NEMA motor standards allow for operation within about 10 percent of rated voltage; a sustained drop beyond that shortens insulation life, and repeated episodes add up.
+          </p>
+
+          <p>
+            Compressors face an extra problem at startup. A refrigerator or air conditioner compressor that shuts off has to restart against pressure in the refrigerant lines, which takes a strong burst of torque. On low voltage, it may not manage it. The compressor stalls, draws its locked-rotor current, and sits there humming until a thermal overload trips it. That cycle, repeated through a long brownout, is a recognized way to wear out a compressor or the start relay and capacitor that help it.
+          </p>
+
+          <p>
+            Resistive loads behave differently and are largely unharmed. Electric heaters, toasters, kettles, clothes dryer elements and old incandescent bulbs simply produce less heat or light at lower voltage. They do not try to make up the difference, so they draw less current, not more. A brownout makes them slower, not damaged. That is why the practical advice during a brownout focuses on switching off motor loads rather than everything in the house.
+          </p>
+
+          <p>
+            Blackouts, in contrast, are mostly gentle on motors while they last, because a stopped motor draws nothing. The risk comes at both ends. Many outages begin with a brownout as a failing line sags, and many end with flicker as crews switch circuits back on and every compressor on the street restarts at once. If you switch off motor loads when the lights first dim and leave them off until power has been steady for a few minutes, you avoid most of the danger.
+          </p>
+        </div>
+
+        <div id="electronics" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. 5. What a Brownout Does to Electronics, and Why the End Is Worse
+          </h2>
+
+          <p>
+            Most modern electronics cope with brownouts better than motors do. Phone chargers, laptop bricks, televisions, routers and LED drivers use switch-mode power supplies, and many are labeled for 100 to 240 volts so they can run worldwide. As voltage falls, they draw a little more current to keep their output steady. Below their limit they shut down or reboot rather than burn out. The common harm is a crash mid-task: lost work on a computer or a corrupted update on a router.
+          </p>
+
+          <p>
+            Older and simpler devices are less forgiving. Equipment with linear power supplies or small motors, such as some audio gear, aquarium pumps, garage door openers and appliances with relays, can misbehave or chatter in low voltage. Relays that will not pull in fully can arc and pit their contacts. Smart appliances with control boards may lock into error codes. None of this is usually catastrophic, but repeated brownouts are one reason control boards fail earlier than expected.
+          </p>
+
+          <p>
+            The bigger risk to electronics comes when voltage snaps back. The end of a brownout or a blackout can bring a spike as load disappears and returns, and that is when surge damage happens. Our explainer on <a href="/power-surge/">what causes a power surge</a> covers restoration surges, lightning and switching transients, and why the surge you notice is usually the last in a series of smaller ones that weakened the equipment first.
+          </p>
+
+          <p>
+            So the advice for electronics is the same in both events. When lights dim or go out, save your work and shut down computers properly if you can. Unplug sensitive devices or switch off the surge strips they sit on. Leave them off until power has been stable for a few minutes. If you work from home or run a home server, a small battery backup in front of the computer and router turns both brownouts and short blackouts into non-events.
+          </p>
+        </div>
+
+        <div id="protection" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. 6. How to Protect a Home From Brownouts and Blackouts
+          </h2>
+
+          <p>
+            A surge protector does not protect against a brownout. Its job is to clamp voltage that goes too high, not to fix voltage that is too low. It still earns its place, because the end of a brownout or blackout is when spikes arrive, and a panel-mounted device protects hardwired appliances such as the furnace, air conditioner and range that no plug-in strip can reach. Our guide to the <a href="/best-whole-house-surge-protector/">best whole house surge protector</a> explains Type 1 and Type 2 units and the UL 1449 listing to insist on.
+          </p>
+
+          <p>
+            For low voltage itself, two tools help. A plug-in voltage protector, sometimes sold as a brownout or refrigerator protector, disconnects the appliance when voltage falls outside a set range and waits a few minutes after power stabilizes before reconnecting it. Electricians can fit hardwired equivalents for air conditioners and well pumps. For computers and networking gear, a line-interactive battery backup with automatic voltage regulation boosts low voltage without draining its battery; our <a href="/best-ups-battery-backup/">UPS battery backup</a> guide covers which units do that.
+          </p>
+
+          <p>
+            For blackouts, protection means backup power. A portable generator with a transfer switch or interlock covers essentials for as long as you keep it fueled, a battery power station handles a fridge, lights and devices quietly for shorter outages, and a standby generator starts by itself within seconds. Our <a href="/best-home-generator-for-power-outages/">generator guide for power outages</a> compares those categories and puts the essentials at roughly 3,000 to 5,000 watts, which is the number to start sizing from.
+          </p>
+
+          <p>
+            If rolling blackouts and long storms are both part of life where you live, an automatic standby generator on a utility gas line removes the refueling problem entirely. Our explainer on the <a href="/natural-gas-generator/">natural gas generator</a> covers how one draws from your gas service and what the meter has to supply, and our <a href="/best-natural-gas-generator/">best natural gas generator</a> rankings compare standby and portable options. Automatic transfer switches also watch utility voltage and transfer if it drops far enough, though the threshold is usually well below a mild brownout, so ask an installer what yours does.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Problem</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What protects against it</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Brownout, motors</td>
+                    <td class="px-4 py-4 text-gray-700">Switch off motor loads; voltage protector relay</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Brownout, electronics</td>
+                    <td class="px-4 py-4 text-gray-700">Line-interactive UPS with voltage regulation</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Spike when power returns</td>
+                    <td class="px-4 py-4 text-gray-700">Whole-house surge protector plus point-of-use strips</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Short blackout</td>
+                    <td class="px-4 py-4 text-gray-700">Battery backup or power station</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Long blackout</td>
+                    <td class="px-4 py-4 text-gray-700">Generator with transfer switch, interlock or standby system</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="preparing" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. 7. Preparing for Rolling Blackouts and Long Outages
+          </h2>
+
+          <p>
+            When your utility or grid operator warns of rolling outages, use the warning. Pre-cool the house in summer or warm it in winter before the expected window, then let it coast. Charge phones, laptops, power banks and any medical device batteries. Turn the refrigerator and freezer to their coldest settings a few hours ahead and keep their doors shut once the power goes. Know where the manual release on your garage door is, because the opener will not work in a blackout.
+          </p>
+
+          <p>
+            A rolling blackout of an hour or two needs little more than light and patience, but plan for the long case anyway. That means water, food that needs no cooking, flashlights, a radio and a way to keep the freezer cold. Our <a href="/emergency-kit/">emergency kit</a> checklist covers what to keep on hand, with Ready.gov's baseline of one gallon of water per person per day for several days.
+          </p>
+
+          <p>
+            When a blackout does arrive, the sequence matters more than the cause. Our guide on what to do in a <a href="/power-outage/">power outage</a> walks through the first hour, day and week: checking your breaker against a utility outage, reporting it, the USDA food safety rules for the fridge and freezer, and generator safety. The same steps apply whether the outage was planned, rotated or caused by a falling tree.
+          </p>
+
+          <p>
+            During a brownout specifically, the short version is to switch off motor loads, unplug sensitive electronics, and report it if your house is affected and the neighbors' are not. Leave lighting and resistive loads alone if you need them. When voltage returns to normal, wait a few minutes before turning air conditioning and other motors back on, then restore electronics last. That order protects the equipment most likely to be damaged.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            8. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Running the AC through a brownout</h3>
+              <p class="text-gray-700 text-sm m-0">
+                An air conditioner compressor on low voltage draws more current, runs hotter and may stall on restart. When lights dim for more than a moment, switch the system off at the thermostat and wait until voltage has been normal for a few minutes before turning it back on.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Expecting a surge strip to stop a brownout</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Surge protectors clamp high voltage; they do nothing for low voltage. Use a voltage protector relay for motors and a line-interactive UPS with voltage regulation for computers, and keep surge protection for the spike that often arrives when power is restored.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Ignoring a brownout that only affects your house</h3>
+              <p class="text-gray-700 text-sm m-0">
+                If neighbors look normal and your lights dim or brighten unevenly, a loose or corroded neutral may be the cause. It can overvoltage some circuits and overheat connections. Report it to the utility and have an electrician check the panel promptly.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Assuming a rolling blackout will be short</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Rotation usually means an hour or two, but in a severe supply shortage it can stretch for days, as it did for many Texans in February 2021. Keep enough water, food, light and heat or cooling plans for several days, not just one rotation.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Plugging everything back in at once</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Power often flickers as crews restore circuits, and every compressor on the street restarts together. Wait a few minutes after power returns, start heating or cooling first, then large appliances one at a time, and reconnect electronics last.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            9. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the difference between a blackout and a brownout?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A blackout is a complete loss of power. A brownout is a drop in voltage below normal that keeps lights and appliances running at reduced performance. Blackouts stop everything; brownouts make motors strain and electronics misbehave. Brownouts can be deliberate grid measures or caused by local overloads and faulty connections.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a brownout worse than a blackout?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                For motors, often yes. During a brownout, refrigerator, air conditioner and pump motors draw more current to keep working and run hotter, and compressors can stall on restart. During a blackout they simply stop. Electronics generally tolerate brownouts, but the voltage recovery at the end of either event can bring surges.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What are rolling blackouts?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Rolling blackouts are controlled outages ordered when demand exceeds supply. Utilities rotate outages through blocks of customers, often for an hour or two at a time, to avoid an uncontrolled grid collapse. Critical facilities are typically excluded. In severe shortages, rotation can break down and outages can last much longer.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Should I unplug my refrigerator during a brownout?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                For a brief dip, no. For a sustained brownout with dim lights and a struggling compressor, unplugging it or switching off its circuit protects the compressor. Keep the doors closed, and plug it back in once voltage has been normal for a few minutes. A voltage protector relay does this automatically.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Does a surge protector protect against brownouts?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                No. A surge protector limits voltage spikes; it cannot raise low voltage. For brownouts, use a voltage protector that disconnects motors when voltage falls out of range, or a line-interactive UPS with automatic voltage regulation for computers. Surge protection still helps with the spike when power returns.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How do I know if a brownout is coming?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Grid-driven brownouts and rolling blackouts often follow public conservation appeals from the grid operator and alerts from your utility, especially during heat waves and extreme cold. Sign up for your utility's text or app alerts. Local brownouts give no warning beyond dimming lights and sluggish appliances.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can a generator protect against rolling blackouts?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes. A standby generator with an automatic transfer switch starts within seconds of the outage, and a portable generator with a transfer switch or interlock can run essentials until power rotates back. Both must run outdoors, at least 20 feet from the house per CDC guidance, with exhaust pointed away.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Power Outage Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/best-home-generator-for-power-outages/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Home Generators for Power Outages</h3>
+              <p class="text-gray-500 text-sm mt-2">Standby, portable, inverter and battery backup, sized for real outages.</p>
+            </a>
+            <a href="/best-natural-gas-generator/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Natural Gas Generators</h3>
+              <p class="text-gray-500 text-sm mt-2">Standby and portable units that run on your gas line for days.</p>
+            </a>
+            <a href="/power-surge/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#38BDF8] font-black text-xs uppercase tracking-widest mb-2">Explainer</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Power Surge</h3>
+              <p class="text-gray-500 text-sm mt-2">What causes surges and how whole-house and plug-in protection work.</p>
+            </a>
+            <a href="/power-outage/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#38BDF8] font-black text-xs uppercase tracking-widest mb-2">Outage Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Power Outage: What to Do</h3>
+              <p class="text-gray-500 text-sm mt-2">The first hour, day and week, with food and generator safety.</p>
+            </a>
+            <a href="/best-whole-house-surge-protector/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Whole House Surge Protectors</h3>
+              <p class="text-gray-500 text-sm mt-2">Type 1 and Type 2 panel devices with UL 1449 listings.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            A blackout stops everything; a brownout keeps things running on too little voltage, which is harder on motors. When lights dim for more than a moment, switch off air conditioning and other motor loads, unplug sensitive electronics, and wait for power to be steady for a few minutes before turning things back on. If the brownout affects only your house, report it, because a failing neutral connection is a safety problem, not just an inconvenience.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Rolling blackouts are rationing rather than damage, and they usually rotate in hours, but plan for days anyway. Surge protection covers the spike when power returns, a voltage protector or line-interactive UPS covers the sag, and backup power covers the outage itself. Our <a href="/best-home-generator-for-power-outages/">home backup generator guide</a> compares standby, portable and battery options for keeping the essentials running through all three.
+          </p>
+        </div>
+
+        <MoreInCategory category="Home Emergency Preparedness" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>
