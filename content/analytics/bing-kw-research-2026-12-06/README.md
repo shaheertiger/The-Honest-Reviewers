@@ -32,3 +32,8 @@ best-exterior-caulk, best-mold-remover, best-caulk-for-windows, best-kerosene-he
 best-natural-gas-generator. ~215 candidates around those seven were checked:
 `keyword-volumes-batch6.csv`. Each new article links its guide at least three times in the body
 and at least one other of the seven where it fits.
+
+## Batch 7 (30 more for the same seven guides)
+
+~170 more candidates around the seven guides: `keyword-volumes-batch7.csv`. "diesel generator" and
+"generator transfer switch" were dropped because existing pages already target them.
