@@ -54,6 +54,100 @@ These come from the analysis of the Nov 6-17 traffic jump: what made it, and wha
 7. **Season decides.** Write in the niche that is about to peak (winter outage and heating
    from November to February; driveway, deck and lawn from February to April). Bing and
    DuckDuckGo reward guides that are live before the peak.
+8. **One new guide a day, alternating Bing and Vercel** (owner, Dec 4; was two a day). Pull
+   both data sets fresh every run, then write ONE guide: on odd dates the Bing guide, on even
+   dates the Vercel guide (if that source has no honest gap, write the other one). Why: Bing
+   clicks stepped up 2-4 weeks after each internal-linking change (Sep cluster wiring -> Oct 5,
+   Oct 24 topic interlinking -> Nov 16), while page bursts raised impressions but not clicks.
+   The effort saved goes to rule 0.10.
+   - **The Bing guide** is chosen from Bing data: a gap next to the page earning the most
+     Bing clicks (`node scripts/bing-report.mjs` "top pages by clicks", `working`, `rising`,
+     or `GetPageStats` for the last 4 weeks), with demand confirmed by
+     `scripts/bing-keyword-volume.mjs`. It is written for Bing-powered engines (Bing,
+     DuckDuckGo, Yahoo): the query's exact wording in the title, H1 and first sentence.
+   - **The Vercel guide** is chosen from Vercel data: a gap next to the page with the most
+     visitors in the last 7 days, or the page rising fastest against the 7 days before
+     (run `aggregate_pageviews` for both weeks). It must be a different niche from the Bing
+     guide where an honest gap exists; it still needs Bing demand (rule 0.3).
+   Name the source page and its numbers for each guide in the report. If one source has no
+   honest gap, write only the other and say why.
+9. **Copy the top-ranking pages' structure, links included** (owner, Nov 30). Before
+   writing, open the top 2 pages by Bing clicks in the guide's niche (they are frozen: read,
+   never edit) and match them. Measured on Nov 30, the click-earning roundups have:
+   15-19 numbered H2s, 35-65 H3s, 1-2 comparison tables, 7 products with 16 Amazon links,
+   about 6,000-7,800 words of HTML text, **25-45 unique internal links**, and **6-12 links
+   inside body paragraphs** (not only in the related grid). New guides must hit the same
+   ranges: put 8-12 contextual links in the body (pillar, the source page, siblings, how-to
+   and cost pages in the cluster, each anchored on the target page's keyword), plus the
+   related and more-in-category grids, so the page reaches 25+ unique internal links.
+   Inbound: link each new guide from **at least 3** related pages outside the top 40 (cards
+   or one-sentence body links) and from `best-of`, so it is not an orphan.
+   After the build, run `node scripts/structure-check.mjs <slug> [<slug>]`: it prints each
+   guide's H2/H3/table/Amazon counts, unique internal links, paragraph links and inbound
+   pages, and exits 1 on a miss. Fix the links before pushing.
+10. **Shift effort to winners first** (owner, Dec 1; doubled Dec 4). Each run, before writing
+   the day's guide: link to **at least 5 winners** (about 50 new in-paragraph links in total)
+   and fix **up to 4** pages at positions 4-10. Report the counts.
+   - **Link to the winners.** Take the pages earning the most Bing clicks (top pages by
+     clicks in `bing-report.mjs`, `GetPageStats` for 4 weeks). For each, add in-paragraph
+     links anchored on its exact query (e.g. "best home generators for power outages") from
+     related pages **outside the top 40**, aiming over time for 20+ linking pages per
+     winner. Linking TO a frozen page is fine; editing one is not.
+   - **Fix pages at Bing positions 4-10 first.** Pages outside the top 40 that rank 4-10
+     with impressions (query table / `GetQueryStats`) get a title and description rewrite
+     (rule 0.5), the exact query in the H1 and first sentence, an FAQ for the query, and
+     links from related pages. Only the top 3 positions earn clicks.
+   - **Use the study of our own winners.** `docs/thr-what-works-2026-12-01.md` (sections 1-4;
+     section 5 is about another site) and `docs/thr-study/thr-top100-2026-12-01.csv` (top 100
+     pages by Bing clicks: clicks, impressions, position, title, words, H2/H3, links out,
+     linking pages in paragraphs) are measured from this site's top performers. Read them each
+     run: pick winners to link to from the CSV (most clicks, fewest `linking_pages_in_paragraph`
+     first), match their word count and link numbers, and copy the anchor pattern (the
+     winner's exact query, repeated across many pages). Do not rewrite the same page's title
+     within 14 days; judge a change after 4-8 weeks, not days.
+   - Then write the day's guides (rule 0.8). Report the winners linked (pages and links
+     added) and the 4-10 pages fixed. The top 40 stay frozen throughout (rule 0.2).
+
+11. **Winter first** (owner, Dec 5; softened the same day: prefer winter, all-season allowed for supporting articles, see 0.12). Every part of the run
+   stays in winter niches: power outages and generators (incl. Generac/standby, transfer
+   switches, batteries, fuel), heating (space, propane, kerosene, wood/pellet, heated
+   apparel and bedding, thermostats), water heaters and frozen-pipe prevention, snow and ice
+   (snow blowers, shovels, roof rakes, ice melt, heated mats), winter car prep (jump
+   starters, battery maintainers), outage power (power stations, solar power banks,
+   lanterns, radios) and draft-proofing (weatherstripping, window kits, insulation).
+   - Winner links: pick winners in these niches first (e.g. best-home-generator-for-power-
+     outages, generac-generator-cost, best-solar-power-bank, best-gas-water-heater,
+     best-indoor-heater-for-power-outage, best-natural-gas-generator, best-ice-melt-for-
+     concrete, best-indoor-propane-heater, best-kerosene-heater) and host links on winter pages.
+   - Positions 4-10 fixes: winter pages only (e.g. ego-snow-blower, best-mini-split-heat-pump,
+     best-heat-pump-water-heater, best-snow-blower pages).
+   - New guide: a winter product only; if no honest winter gap has Bing demand, write none.
+   Summer and evergreen niches (lawn, deck, driveway sealing, flooring, tools) wait until
+   the owner switches the season.
+
+12. **Supporting articles instead of new buyer's guides** (owner, Dec 5; replaces rule 0.8's
+   daily guide until the owner says otherwise). Each run writes **3 supporting articles**
+   (question, how-to, cost or X-vs-Y pages) for **one winter buyer's guide that has Bing
+   demand but is not getting traffic**, instead of a new buyer's guide:
+   - **Season (owner, Dec 5, later):** no hard rule. Prefer winter guides; all-season
+     (evergreen) guides are allowed too, e.g. kitchen, bedding, home-network guides. Summer-only
+     niches still wait.
+   - **Pick the guide:** winter buyer's guides (rule 0.11), or all-season ones, outside the top 40 whose head term
+     has Bing demand (`scripts/bing-keyword-volume.mjs "<tags[0]>"`, or the volumes in
+     `content/semrush/keywords/bing-winter-best-queries-2026-12-05.csv`) but that earned few
+     Bing clicks (GetPageStats, 4 weeks) and few Vercel visitors (30 days). Rank by demand
+     divided by clicks; take the top one not worked in the last 7 days. Name it, its demand,
+     clicks and visitors in the report.
+   - **Pick the articles:** from Bing's related queries for its head term (GetRelatedKeywords:
+     how / what / does / can / vs / cost / size questions, not "best X" variants) that no page
+     answers yet, each with Bing demand. Follow `.claude/skills/daily-publish/SKILL.md` for the
+     article format, `scripts/scaffold-article.mjs`, the length gate and wiring, and the top
+     question/how-to/cost winners' layout (docs/thr-what-works-2026-12-01.md section 4).
+   - **Link up to the guide:** each article links to the guide in its first 200 words, anchored
+     on the guide's exact keyword (tags[0]), plus to its sibling articles and 1-2 related
+     winter pages; add the three articles to the guide's related grid (the guide is outside
+     the top 40, so it may be edited). Run `structure-check.mjs` on the guide afterwards.
+   - Winner links (0.10) and positions 4-10 fixes stay as they are.
 
 ## 1. Pull 7 days of traffic from Vercel
 
@@ -228,7 +322,7 @@ Rules (same house rules as `daily-publish`):
 
 ### Writing two guides
 
-Pick the seed rows first; for two, write them in parallel: one subagent per guide, each
+The two guides are the Bing guide and the Vercel guide (rule 0.8). Pick both first, then write them in parallel: one subagent per guide, each
 given its seed row, keyword file, the "Format to follow" rules above and
 `content/semrush/seed-keywords.csv` notes, and told to create only its own spec and page,
 verify every product on Amazon (Amazon Creators API in the environment) and not to build,
@@ -238,7 +332,8 @@ and commits each guide as its own commit before one merge to `main`.
 
 ## 4. Wire it in
 
-- Link it from the **closest related page outside the top 40** (one sentence + link in the
+- Link it from **at least 3 related pages outside the top 40** (rule 0.9), starting with the
+  **closest related page outside the top 40** (one sentence + link in the
   body, or a card in its related block, or a `MANUAL_LINKS` entry in
   `scripts/build-interlinks.mjs`) and from the cluster pillar's cluster grid if the pillar is
   outside the top 40. Never edit a top-40 page (rule 0.2).
@@ -295,7 +390,7 @@ gate results, and anything skipped. Never push a guide that failed a gate.
 
 ## Guardrails
 
-- **One or two guides per run.** Never more than two. Each must be a distinct product category with its own
+- **One guide per run** (owner, Dec 4). Never more than one unless the owner asks. Each must be a distinct product category with its own
   primary keyword; never split one topic into near-duplicate pages to hit the number.
 - Never edit an existing article except to add links to the new guide, and never edit a
   top-40 page at all (rule 0.2).

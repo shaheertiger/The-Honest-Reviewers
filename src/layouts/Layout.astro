@@ -3,7 +3,7 @@ import SEO from "../components/SEO.astro";
 import MobileNav from "../components/MobileNav";
 import Analytics from "@vercel/analytics/astro";
 import AdUnit from "../components/AdUnit.astro";
-import { amazonLink } from "../data/affiliate";
+import { amazonLink, AMAZON_TAG } from "../data/affiliate";
 import TOP_PICKS from "../data/top-picks.json";
 
 interface Props {
@@ -52,6 +52,12 @@ const pickPillar = (TOP_PICKS.spokes as Record<string, string>)[pageSlug];
 const spokePick = pickPillar
   ? (TOP_PICKS.pillars as Record<string, { id: string; name: string; badge?: string; amazonUrl?: string }>)[pickPillar]
   : undefined;
+// No #1 pick: the generic category link (build-top-picks.mjs "categories") gets the same
+// mobile sticky bar, so phone readers always have the affiliate link one tap away.
+const pageCategory = !spokePick
+  ? (TOP_PICKS as { categories?: Record<string, { guide?: string; keyword: string; title?: string }> }).categories?.[pageSlug]
+  : undefined;
+const pageCategoryLabel = pageCategory ? pageCategory.keyword.replace(/\b\w/g, (c) => c.toUpperCase()) : "";
 ---
 
 <!doctype html>
@@ -449,7 +455,45 @@ const spokePick = pickPillar
         )
       }
       {
-        stickyCta && !spokePick && (
+        pageCategory && (
+          <div
+            data-pick-sticky
+            hidden
+            class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-4 py-3 z-50 shadow-[0_-4px_10px_rgba(0,0,0,0.05)]"
+            style="padding-bottom: max(0.75rem, env(safe-area-inset-bottom));"
+          >
+            <div class="flex items-center gap-3">
+              <a href={pageCategory.guide ? `/${pageCategory.guide}/` : "#category-link-card"} class="min-w-0 flex-1 no-underline">
+                <p class="text-[10px] font-black uppercase tracking-widest text-[#FF4500] m-0">Shop on Amazon</p>
+                <p class="text-sm font-bold text-gray-900 m-0 truncate">{pageCategoryLabel}</p>
+              </a>
+              <a
+                href={`https://www.amazon.com/s?k=${encodeURIComponent(pageCategory.keyword)}&tag=${AMAZON_TAG}`}
+                target="_blank"
+                rel="sponsored nofollow noopener"
+                class="shrink-0 bg-[#FF4500] hover:bg-[#E63E00] text-white text-sm font-black px-5 py-3 rounded-xl no-underline whitespace-nowrap"
+              >
+                See Prices
+              </a>
+            </div>
+          </div>
+        )
+      }
+      {
+        pageCategory && (
+          <script is:inline>
+            (function () {
+              var bar = document.querySelector("[data-pick-sticky]");
+              if (!bar) return;
+              function update() { bar.hidden = window.scrollY < 500; }
+              update();
+              window.addEventListener("scroll", update, { passive: true });
+            })();
+          </script>
+        )
+      }
+      {
+        stickyCta && !spokePick && !pageCategory && (
           <div data-layout-sticky class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 z-50 shadow-[0_-4px_10px_rgba(0,0,0,0.05)]">
             <a
               href={stickyCta.link}

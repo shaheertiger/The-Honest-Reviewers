@@ -1,0 +1,674 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import TopPick from "../components/TopPick.astro";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Best Home Generators for Power Outages",
+    "url": "/best-home-generator-for-power-outages/"
+  },
+  {
+    "title": "Generac Generator Cost",
+    "url": "/generac-generator-cost/"
+  },
+  {
+    "title": "Generator Wattage Chart",
+    "url": "/generator-wattage-chart/"
+  },
+  {
+    "title": "Watts to Amps",
+    "url": "/watts-to-amps/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-06", modified: "2026-12-06" });
+const title = "kVA to kW: Multiply by Power Factor, Usually 0.8 on Gensets";
+const description =
+  "kW equals kVA times power factor, so a 100 kVA generator rated at 0.8 delivers 80 kW. Here is why gensets use 0.8 and home standby units read 1.0.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.thehonestreviewers.com/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.thehonestreviewers.com/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "kVA to kW",
+          item: "https://www.thehonestreviewers.com/kva-to-kw/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "How do you convert kVA to kW?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiply kVA by the power factor. At the standard generator power factor of 0.8, 100 kVA is 80 kW and 50 kVA is 40 kW. At a power factor of 1.0, which most home standby spec sheets use, kVA and kW are the same number. To go from kW to kVA, divide by the power factor instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is kVA the same as kW?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only when the power factor is 1.0. kVA is apparent power, the volts times amps a machine must carry. kW is real power, the part that does work. With motors and transformers in the load, kW is lower than kVA. For resistive loads such as heaters, or equipment rated at unity power factor, they match."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is 1 kVA in kW?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At a power factor of 0.8, 1 kVA is 0.8 kW, or 800 watts. At a power factor of 1.0 it is 1 kW. For a UPS rated at 0.6, 1 kVA delivers 600 watts. The power factor on the nameplate tells you which applies, and when none is listed for a generator, 0.8 is the usual convention."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many kW is a 20 kVA generator?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A 20 kVA generator rated at 0.8 power factor delivers 16 kW of real power. If its spec sheet lists a power factor of 1.0, as single-phase home standby units often do, it delivers 20 kW. Check the fuel too, since output on natural gas is lower than on propane."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many amps is 100 kVA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On single-phase 240 volts, 100 kVA is about 416.7 amps: 100,000 divided by 240. On three-phase 208 volts it is about 277.6 amps per phase, and on three-phase 480 volts about 120.3 amps per phase. The three-phase formula divides by 1.732 times the voltage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are generators rated in kVA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because the alternator's limit is current, which heats its windings whether or not that current does useful work. The engine limits real power in kW. Rating both, with a stated power factor, tells you the ceiling for each. Commercial gensets use 0.8 because typical building loads full of motors land close to that figure."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What power factor should I use for kVA to kW?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the power factor on the nameplate or spec sheet. If none is given for a commercial generator or a mixed motor load, 0.8 is the conventional figure. For heaters and other resistive loads use 1.0. For a home standby unit, read the spec sheet, which usually lists 1.0 for single-phase output."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      description: description,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "The Honest Reviewers" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Home Emergency Preparedness",
+    tags: [
+      "kva to kw",
+      "kw to kva",
+      "kva vs kw",
+      "generator power factor",
+      "kva to amps",
+      "what is power factor"
+    ],
+  }}
+  jsonLd={schema}
+  stickyCta={{
+    text: "See Our Top Home Generator Picks",
+    link: "/best-home-generator-for-power-outages/",
+  }}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Conversion
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          kVA to kW: <span class="text-[#38BDF8]">The Power Factor Math</span>
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          Multiply kVA by the power factor and you have kW. Commercial generators are rated at 0.8, so 100 kVA means 80 kW of real power, while most home standby units list a power factor of 1.0 and read the same in both units. Here is the formula, worked examples and what it means when you size a generator.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#formula"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            Get the Formula
+          </a>
+          <a
+            href="#faq"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Jump to the FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Alex Rivers</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Home Improvement Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="7.3k" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#formula" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. The Formula</a>
+          <a href="#power-factor" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. What Power Factor Means</a>
+          <a href="#why-08" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Why Generators Use 0.8</a>
+          <a href="#standby" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. kVA vs kW on Standby Units</a>
+          <a href="#examples" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Worked Examples</a>
+          <a href="#sizing" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Sizing a Generator</a>
+          <a href="#other-equipment" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. UPS, Transformers, Inverters</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          kW equals kVA times the power factor. On a commercial generator the power factor on the nameplate is almost always 0.8, so a 100 kVA set delivers 80 kW of real power and a 50 kVA set delivers 40. To go the other way, divide: 80 kW at 0.8 is 100 kVA. The confusion starts when buyers treat the two units as interchangeable, or assume the 0.8 rule applies to every generator. It does not: most air-cooled home standby units are single-phase machines whose spec sheets list a power factor of 1.0, so their kW and kVA figures match. If you are comparing whole-house machines, our guide to the <a href="/best-home-generator-for-power-outages/">best home generators for power outages</a> rates every pick in kW, the number that runs your appliances.
+        </p>
+
+        <TopPick />
+
+        <div id="formula" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. The Formula: kW Equals kVA Times Power Factor
+          </h2>
+
+          <p>
+            kVA stands for kilovolt-amperes, which is volts times amps divided by 1,000. It is called apparent power, and it describes how much current a generator, transformer or cable has to carry. kW stands for kilowatts, which is real power: the part that actually turns motors, heats elements and lights bulbs, and the part your electricity meter bills. The power factor is the ratio between them, a number between 0 and 1.
+          </p>
+
+          <p>
+            That gives you two short formulas. To convert kVA to kW, multiply by the power factor: kW equals kVA times PF. To convert kW to kVA, divide by it: kVA equals kW divided by PF. With the common generator power factor of 0.8, a 100 kVA unit is 100 times 0.8, which is 80 kW. A 40 kW load needs 40 divided by 0.8, which is 50 kVA of generator capacity.
+          </p>
+
+          <p>
+            When the power factor is 1.0, the two numbers are identical: 22 kVA is 22 kW. That is the case for purely resistive loads such as heaters, and for generators whose spec sheets are written at unity power factor. A power factor can never be higher than 1, so kW is always equal to or less than kVA. If someone quotes a kW figure higher than the kVA figure for the same machine, one of the numbers is wrong.
+          </p>
+
+          <p>
+            The quick mental shortcut for 0.8 is to knock off a fifth. Twenty kVA becomes 16 kW; 500 kVA becomes 400 kW. Going the other way, add a quarter: 16 kW becomes 20 kVA. If you do not know the power factor of a load or a machine, 0.8 is the conventional planning figure for generators and mixed loads with motors, and 1.0 is correct for heaters and other resistive equipment.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">THE FORMULAS</p>
+            <p class="text-xl font-bold text-white mb-3">kW = kVA x PF. kVA = kW / PF.</p>
+            <p class="text-gray-300 leading-relaxed m-0">Generators are conventionally rated at PF 0.8, so kW = kVA x 0.8. For amps: single-phase amps = kVA x 1,000 / volts. Three-phase amps = kVA x 1,000 / (1.732 x volts).</p>
+          </div>
+        </div>
+
+        <div id="power-factor" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. What Power Factor Means, Without the Math Degree
+          </h2>
+
+          <p>
+            In a heater, voltage and current rise and fall together sixty times a second, and every amp delivered does useful work. Motors and transformers need magnetic fields to operate, and building those fields makes the current lag behind the voltage. Part of the current flows back and forth to sustain the field without doing work. The wiring and generator still have to carry it, so more amps flow than the real watts alone would require.
+          </p>
+
+          <p>
+            The usual analogy is a glass of beer. The liquid is real power, kW. The foam is reactive power, measured in kVAR. The whole glass, liquid plus foam, is apparent power, kVA. A power factor of 0.8 means 80 percent of the glass is beer. You pay for the beer, but you need a glass big enough to hold the foam too. Generators, cables and transformers are the glass.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Load</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Typical power factor</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What it means</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Heaters, kettles, incandescent bulbs</td>
+                    <td class="px-4 py-4 text-gray-700">1.0</td>
+                    <td class="px-4 py-4 text-gray-700">kW equals kVA</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Computers and TVs with PFC</td>
+                    <td class="px-4 py-4 text-gray-700">0.9 to 0.99</td>
+                    <td class="px-4 py-4 text-gray-700">Close to resistive</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Induction motor, full load</td>
+                    <td class="px-4 py-4 text-gray-700">0.8 to 0.9</td>
+                    <td class="px-4 py-4 text-gray-700">Needs 10 to 25 percent more kVA</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Induction motor, light load</td>
+                    <td class="px-4 py-4 text-gray-700">0.5 or lower</td>
+                    <td class="px-4 py-4 text-gray-700">Draws far more current than its watts suggest</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Mixed commercial building</td>
+                    <td class="px-4 py-4 text-gray-700">About 0.8 to 0.9</td>
+                    <td class="px-4 py-4 text-gray-700">The basis for the 0.8 genset convention</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Those ranges are typical rather than exact; the real figure depends on the equipment, how heavily it is loaded and whether it has power factor correction built in. Motor nameplates often list a power factor, and modern computer power supplies above about 75 watts generally include active correction. For homes, the practical effect is that motor loads like well pumps, refrigerators and air conditioners draw a little more current than their watts imply.
+          </p>
+
+          <p>
+            The same idea shows up when converting at the outlet level. Amps equal watts divided by volts for a heater, but for a motor you divide by volts times power factor, so the current is higher. Our <a href="/watts-to-amps/">watts to amps</a> guide works through that at 120 and 240 volts, with breaker and generator outlet charts. kVA to kW is the same relationship expressed in thousands, which is the scale generators and transformers are sold at.
+          </p>
+        </div>
+
+        <div id="why-08" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. Why Generators Are Rated at 0.8 Power Factor
+          </h2>
+
+          <p>
+            A generator has two parts that limit it in different ways. The engine produces mechanical power, and that sets the real power ceiling in kW. The alternator converts it to electricity, and its windings heat up with current regardless of whether that current does useful work, so the alternator's ceiling is in kVA. Manufacturers have to pick a load power factor to match the two, and the industry convention for commercial and industrial gensets is 0.8.
+          </p>
+
+          <p>
+            The reason is that real-world loads in buildings, dominated by motors, pumps, compressors and transformers, tend to land near 0.8 lagging. Sizing the alternator for 0.8 means a set described as 100 kVA, 80 kW has an engine good for about 80 kW and an alternator good for 100 kVA. At a 0.8 load both run out of headroom at about the same moment, which is the efficient design point.
+          </p>
+
+          <p>
+            What happens when the load differs? With a load at power factor 1.0, such as a bank of heaters, the 100 kVA set still delivers only about 80 kW, because the engine runs out first, and the alternator is carrying just 80 kVA. With a poor load at 0.7, the alternator hits 100 kVA when real power is only 70 kW, so you get less useful output than the kW rating. That is why facility engineers check the power factor of big motor loads before choosing a set.
+          </p>
+
+          <p>
+            This is also why the bigger number on a commercial generator quote is often the kVA figure. It is not misleading so long as you understand it, but if you compare a 60 kVA quote against a 60 kW quote, you are comparing a 48 kW machine to a 60 kW machine at 0.8. Always convert both to kW at the stated power factor before comparing prices, fuel use or what the generator can run.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-4">The Numbers</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+              <div>
+                <p class="text-3xl font-black text-white">0.8</p>
+                <p class="text-gray-400 text-xs mt-1">Standard genset power factor</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">100 kVA</p>
+                <p class="text-gray-400 text-xs mt-1">Is 80 kW at 0.8</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-white">1.0</p>
+                <p class="text-gray-400 text-xs mt-1">Typical PF on home standby spec sheets</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">1.25x</p>
+                <p class="text-gray-400 text-xs mt-1">kVA needed per kW at 0.8</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="standby" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. kVA vs kW on Home Standby Generators: Usually the Same Number
+          </h2>
+
+          <p>
+            Home standby generators are a different case. Air-cooled residential units from the major brands are single-phase, 120/240-volt machines, and their spec sheets typically list a power factor of 1.0 for single-phase output. On those units, a 22 kW rating is also 22 kVA, and you can convert straight to amps: 22,000 watts divided by 240 volts is about 91.7 amps at full rated output. There is no hidden 0.8 discount.
+          </p>
+
+          <p>
+            The number that does shrink is the fuel rating. Most home standby generators list two outputs, one on propane and a lower one on natural gas, because natural gas carries less energy per cubic foot. Generac lists its 22 kW Guardian at 22 kW on propane and 19.5 kW on natural gas, which works out to about 81 amps at 240 volts. Spec sheets also list derating for high altitude and high ambient temperature. Check which fuel figure a quote is using.
+          </p>
+
+          <p>
+            Larger liquid-cooled and three-phase units, found on big homes, farms and small commercial buildings, are usually rated the commercial way, with kVA and kW at 0.8 power factor. A liquid-cooled unit quoted at 60 kVA is a 48 kW machine. If a quote moves you from air-cooled into that territory, ask the installer to state both figures, the power factor and the fuel, so you are comparing like with like.
+          </p>
+
+          <p>
+            Price follows the kW rating, not the kVA one. Typical installed costs run about $6,500 to $9,500 for a 10 to 14 kW unit and $9,000 to $13,000 for an 18 to 22 kW unit, with liquid-cooled models past $16,000, and our breakdown of <a href="/generac-generator-cost/">Generac generator cost</a> shows where the money goes: the unit, the transfer switch, the gas line, the pad and permits. Those ranges vary by region and by how far the unit sits from the meter and panel.
+          </p>
+
+          <p>
+            One more comparison that confuses homeowners is service size. A 200-amp, 240-volt service is 48 kVA of capacity, yet most homes run comfortably on a 22 kW standby unit. That works because a house never draws its full service rating at once, and because many standby installations use load management modules that shed a big load, such as an air conditioner or a water heater, when the generator nears its limit.
+          </p>
+        </div>
+
+        <div id="examples" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. Worked Examples: Converting kVA and kW Both Ways
+          </h2>
+
+          <p>
+            The table below converts common generator sizes at the standard 0.8 power factor, along with the full-load current at two common voltages. The single-phase amps assume 240 volts; the three-phase amps assume 208 volts, the usual voltage in light commercial buildings. For 480-volt three-phase, divide the 208-volt figure by about 2.3.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">kVA</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">kW at 0.8 PF</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Amps, 1-phase 240V</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Amps, 3-phase 208V</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">10 kVA</td>
+                    <td class="px-4 py-4 text-gray-700">8 kW</td>
+                    <td class="px-4 py-4 text-gray-700">41.7A</td>
+                    <td class="px-4 py-4 text-gray-700">27.8A</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">20 kVA</td>
+                    <td class="px-4 py-4 text-gray-700">16 kW</td>
+                    <td class="px-4 py-4 text-gray-700">83.3A</td>
+                    <td class="px-4 py-4 text-gray-700">55.5A</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">30 kVA</td>
+                    <td class="px-4 py-4 text-gray-700">24 kW</td>
+                    <td class="px-4 py-4 text-gray-700">125A</td>
+                    <td class="px-4 py-4 text-gray-700">83.3A</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">50 kVA</td>
+                    <td class="px-4 py-4 text-gray-700">40 kW</td>
+                    <td class="px-4 py-4 text-gray-700">208.3A</td>
+                    <td class="px-4 py-4 text-gray-700">138.8A</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">100 kVA</td>
+                    <td class="px-4 py-4 text-gray-700">80 kW</td>
+                    <td class="px-4 py-4 text-gray-700">416.7A</td>
+                    <td class="px-4 py-4 text-gray-700">277.6A</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">250 kVA</td>
+                    <td class="px-4 py-4 text-gray-700">200 kW</td>
+                    <td class="px-4 py-4 text-gray-700">1,041.7A</td>
+                    <td class="px-4 py-4 text-gray-700">693.9A</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Example one: a spec sheet lists a standby set at 125 kVA, 0.8 PF. Real power is 125 times 0.8, which is 100 kW. Its full-load current on a 208-volt three-phase system is 125,000 divided by 1.732 times 208, about 347 amps per phase. On a 480-volt system, 125,000 divided by 1.732 times 480 is about 150 amps per phase, which is why larger buildings use higher voltages.
+          </p>
+
+          <p>
+            Example two: you have 60 kW of mixed loads at an estimated power factor of 0.85 and want to know the kVA. Divide: 60 divided by 0.85 is about 70.6 kVA. A generator rated 75 kVA, 60 kW at 0.8 PF covers the kW exactly and the kVA with a little margin, but with no headroom for growth or motor starting. The next size up is the sensible choice, which brings us to sizing.
+          </p>
+
+          <p>
+            Example three: a single-phase home standby unit rated 24 kW at power factor 1.0 is also 24 kVA and delivers 24,000 divided by 240, which is 100 amps. If someone tells you it is really only 19.2 kW because of power factor, they are applying the commercial convention to a machine whose spec sheet does not use it. Read the spec sheet, not a rule of thumb.
+          </p>
+        </div>
+
+        <div id="sizing" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Sizing a Generator in kVA or kW: Running Load, Motor Starts, Margin
+          </h2>
+
+          <p>
+            Start with real power. List what must run at the same time and add the running watts, the way our guide to <a href="/how-many-watts-to-power-a-house/">how many watts it takes to power a house</a> does: roughly 3,000 to 5,000 watts for essentials, 7,500 to 10,000 for comfort and 18,000 to 22,000 for a whole house with central air. Our <a href="/generator-wattage-chart/">generator wattage chart</a> lists typical running and starting watts if your appliances lack labels. Convert the total to kW by dividing by 1,000. That is your running kW.
+          </p>
+
+          <p>
+            Then convert to kVA if the generator is rated that way. A house with a lot of motor load, such as a well pump, a sump pump, a refrigerator, a freezer and central air, may run around 0.85 to 0.9 overall. At 0.85, a 15 kW running load is about 17.6 kVA. On a home standby unit rated at 1.0, you compare the 15 kW directly against the kW rating, but you still need margin for the next step.
+          </p>
+
+          <p>
+            Motor starting is usually what sets the size. A central air compressor or well pump can draw several times its running current for a moment at startup, and a generator that covers the running load may stall or dip its voltage badly when that surge arrives. Commercial spec sheets list motor starting capability in kVA at a stated voltage dip. Home units handle it through their surge capacity and through soft-start kits installed on air conditioners, which many installers recommend.
+          </p>
+
+          <p>
+            Finally, add margin. The general advice is to plan on roughly 20 percent headroom above your calculated load, so the generator is not running at its ceiling and has room for appliances you add later. A 15 kW running load becomes about 18 kW, which points to an 18 to 22 kW standby unit. If you want a shortlist sized that way, the machines in our <a href="/best-home-generator-for-power-outages/">home generator for power outages</a> guide run from small inverters to whole-house standby units.
+          </p>
+
+          <p>
+            For anything wired into the panel, the sizing calculation is a job for a licensed electrician, who will do a load calculation, check the gas supply and size the transfer switch. Use the kVA and kW math here to understand the quote and to catch a mismatch, such as a commercial kVA figure being compared against a residential kW figure, rather than as a substitute for that calculation.
+          </p>
+        </div>
+
+        <div id="other-equipment" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. kVA on Other Equipment: UPS Units, Transformers and Inverters
+          </h2>
+
+          <p>
+            Uninterruptible power supplies are the most common place homeowners meet VA ratings. A UPS box usually lists two numbers, such as 1500VA and 900W, which implies a power factor of 0.6. The watt figure is the real limit for your computer and router, not the VA figure. Many newer units are rated closer to 0.9 or 1.0, so a 1500VA model might deliver 1,350 to 1,500 watts. Always size a UPS on its watt rating.
+          </p>
+
+          <p>
+            Transformers are rated only in kVA because the manufacturer cannot know the power factor of whatever will be connected. The heat in the windings depends on current, so kVA is the honest limit. A 25 kVA utility pole transformer can supply 25 kW to resistive loads but less to motor-heavy loads. The same logic applies to welders and large motor drives, whose input ratings are often listed in kVA so you can size the supply circuit.
+          </p>
+
+          <p>
+            Battery inverters are usually rated in watts, including the inverter in a portable power station or <a href="/what-is-a-solar-generator/">solar generator</a>. A few list a VA figure as well. Motor loads matter here too: a refrigerator or pump needs the inverter's surge rating to cover the startup kick, and a lower power factor means more current for the same watts. Leaving 20 to 30 percent of continuous headroom covers both.
+          </p>
+
+          <p>
+            The common thread is simple. kW tells you how much useful work a machine can do and how much fuel or energy it will consume. kVA tells you how much current it can carry before something overheats. When a nameplate gives you both, the ratio is the power factor it was rated at, and multiplying kVA by that ratio is the only conversion you need to compare it with anything else.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            8. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Treating kVA and kW as the same number</h3>
+              <p class="text-gray-700 text-sm m-0">
+                On a commercial generator rated at 0.8, a 100 kVA set is an 80 kW machine. Comparing a kVA quote to a kW quote without converting makes the kVA machine look a quarter bigger than it is. Convert both to kW at their stated power factor first.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Applying 0.8 to every home standby unit</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Most single-phase air-cooled home standby generators list a power factor of 1.0, so their kW and kVA match. Knocking 20 percent off a 22 kW residential unit underrates it and can push you to buy a size larger than you need.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Ignoring the natural gas rating</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Standby units list a lower output on natural gas than on propane. A unit sold as 22 kW may deliver about 19.5 kW on natural gas. Size against the fuel you will actually burn, and check the altitude and temperature derates on the spec sheet too.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Forgetting motor starting</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A generator that covers the running kW can still stall when a central air compressor or well pump starts. Check the motor starting capability, or plan for a soft-start kit, before deciding that the running load alone sets the size.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Sizing a UPS on its VA rating</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A UPS labeled 1500VA may deliver only 900 watts. Loading it with 1,200 watts of computer equipment because 1,200 is less than 1,500 will overload it. The watt rating is the real limit for what you plug in.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            9. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How do you convert kVA to kW?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Multiply kVA by the power factor. At the standard generator power factor of 0.8, 100 kVA is 80 kW and 50 kVA is 40 kW. At a power factor of 1.0, which most home standby spec sheets use, kVA and kW are the same number. To go from kW to kVA, divide by the power factor instead.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is kVA the same as kW?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Only when the power factor is 1.0. kVA is apparent power, the volts times amps a machine must carry. kW is real power, the part that does work. With motors and transformers in the load, kW is lower than kVA. For resistive loads such as heaters, or equipment rated at unity power factor, they match.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is 1 kVA in kW?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                At a power factor of 0.8, 1 kVA is 0.8 kW, or 800 watts. At a power factor of 1.0 it is 1 kW. For a UPS rated at 0.6, 1 kVA delivers 600 watts. The power factor on the nameplate tells you which applies, and when none is listed for a generator, 0.8 is the usual convention.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How many kW is a 20 kVA generator?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A 20 kVA generator rated at 0.8 power factor delivers 16 kW of real power. If its spec sheet lists a power factor of 1.0, as single-phase home standby units often do, it delivers 20 kW. Check the fuel too, since output on natural gas is lower than on propane.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How many amps is 100 kVA?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                On single-phase 240 volts, 100 kVA is about 416.7 amps: 100,000 divided by 240. On three-phase 208 volts it is about 277.6 amps per phase, and on three-phase 480 volts about 120.3 amps per phase. The three-phase formula divides by 1.732 times the voltage.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Why are generators rated in kVA?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Because the alternator's limit is current, which heats its windings whether or not that current does useful work. The engine limits real power in kW. Rating both, with a stated power factor, tells you the ceiling for each. Commercial gensets use 0.8 because typical building loads full of motors land close to that figure.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What power factor should I use for kVA to kW?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Use the power factor on the nameplate or spec sheet. If none is given for a commercial generator or a mixed motor load, 0.8 is the conventional figure. For heaters and other resistive loads use 1.0. For a home standby unit, read the spec sheet, which usually lists 1.0 for single-phase output.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Generator Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/best-home-generator-for-power-outages/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Home Generators for Power Outages</h3>
+              <p class="text-gray-500 text-sm mt-2">Standby, portable, inverter and battery picks, rated in kW.</p>
+            </a>
+            <a href="/watts-to-amps/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#38BDF8] font-black text-xs uppercase tracking-widest mb-2">Conversion</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Watts to Amps</h3>
+              <p class="text-gray-500 text-sm mt-2">120V and 240V charts, the 80 percent rule and generator outlets.</p>
+            </a>
+            <a href="/generac-generator-cost/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Cost</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Generac Generator Cost</h3>
+              <p class="text-gray-500 text-sm mt-2">What 10 to 26 kW standby units cost installed.</p>
+            </a>
+            <a href="/how-many-watts-to-power-a-house/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Sizing</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">How Many Watts to Power a House</h3>
+              <p class="text-gray-500 text-sm mt-2">Essentials, comfort and whole-house tiers.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            kVA to kW is one multiplication: kVA times power factor. On commercial and industrial generators rated at 0.8, 100 kVA is 80 kW, 50 kVA is 40 kW and you knock a fifth off any kVA figure to get real power. Going the other way, divide kW by 0.8. On most single-phase home standby units the spec sheet lists a power factor of 1.0, so kW and kVA are the same number.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            When you compare generators, put everything in kW at the stated power factor and on the fuel you will actually use, then check motor starting and leave about 20 percent of headroom. Do that, and a quote in kVA, a quote in kW and a spec sheet with both will all point to the same answer about what the machine can run.
+          </p>
+        </div>
+
+        <MoreInCategory category="Home Emergency Preparedness" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

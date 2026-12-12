@@ -1,0 +1,842 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import TopPick from "../components/TopPick.astro";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Best Small Generators for Home",
+    "url": "/best-small-generator-for-home/"
+  },
+  {
+    "title": "Generator Wattage Chart",
+    "url": "/generator-wattage-chart/"
+  },
+  {
+    "title": "Generator Extension Cord Size",
+    "url": "/generator-extension-cord-size/"
+  },
+  {
+    "title": "How Many Watts Does a Refrigerator Use?",
+    "url": "/how-many-watts-does-a-refrigerator-use/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-06", modified: "2026-12-06" });
+const title = "Watts to Amps: Divide by Volts, With 120V and 240V Charts";
+const description =
+  "Amps equal watts divided by volts, so 1,500 watts is 12.5 amps at 120V and 6.25 at 240V. Charts, the reverse math and the 80 percent breaker rule.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.thehonestreviewers.com/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.thehonestreviewers.com/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Watts to Amps",
+          item: "https://www.thehonestreviewers.com/watts-to-amps/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "How many amps is 1,500 watts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At 120 volts, 1,500 watts is 12.5 amps: 1,500 divided by 120. At 240 volts it is 6.25 amps. That 12.5 amps is most of a 15-amp household circuit, which is why a 1,500-watt space heater should be plugged directly into a wall outlet on a circuit with nothing else big running on it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many watts can a 15-amp circuit handle?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A 15-amp, 120-volt circuit can carry 1,800 watts at its full rating. For loads that run three hours or more, the 80 percent rule from the National Electrical Code limits it to 12 amps, or 1,440 watts. Short loads above that, like a microwave or toaster, are fine as long as the total stays under 1,800 watts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many watts can a 20-amp breaker handle?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At 120 volts, a 20-amp breaker carries up to 2,400 watts, and 1,920 watts for continuous loads that run three hours or more. On a 240-volt double-pole 20-amp breaker, the figures double to 4,800 and 3,840 watts. Kitchen counters and bathrooms usually get 20-amp circuits because of high-watt appliances."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I convert amps to watts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiply amps by volts. Ten amps at 120 volts is 1,200 watts, and ten amps at 240 volts is 2,400 watts. For motors, the label's amps already include the power factor, so amps times volts gives you volt-amps, a slight overestimate of real watts. That overestimate is the safe direction for sizing cords and generators."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many amps does a 2,000-watt generator put out?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most 2,000 to 2,200-watt inverter generators deliver about 1,600 to 1,800 running watts, which is roughly 13 to 15 amps at 120 volts. The higher box number is a brief surge rating. Plan your loads against the running figure, and expect each 120-volt outlet to be protected by a breaker on the generator panel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I convert watts to amps on 12 volts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide watts by 12. A 100-watt load on a 12-volt battery draws about 8.3 amps, and a 1,000-watt inverter at full output draws about 83 amps from the battery, plus conversion losses of roughly 10 to 15 percent. That is why inverters need short, heavy cables and a correctly sized fuse close to the battery."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need power factor to convert watts to amps at home?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually not. For heaters, kettles, toasters and incandescent bulbs, power factor is 1 and amps equal watts divided by volts. For motors, use the amps printed on the nameplate, which already include the power factor. If you only have watts for a motor, add about 20 to 25 percent to the simple amps figure as a margin."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      description: description,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "The Honest Reviewers" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Home Emergency Preparedness",
+    tags: [
+      "watts to amps",
+      "amps to watts",
+      "how many amps is 1500 watts",
+      "watts to amps 240v",
+      "80 percent breaker rule",
+      "generator outlet amps"
+    ],
+  }}
+  jsonLd={schema}
+  stickyCta={{
+    text: "See Our Top Small Generator Picks",
+    link: "/best-small-generator-for-home/",
+  }}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Conversion
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          Watts to Amps <span class="text-[#38BDF8]">(and Amps to Watts)</span>
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          Divide watts by volts and you have amps: 1,500 watts is 12.5 amps on a 120-volt outlet and 6.25 amps on a 240-volt circuit. Here are both charts, the reverse formula, the motor caveat and the breaker rule that decides what a circuit or generator outlet can really carry.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#formula"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            Get the Formula
+          </a>
+          <a
+            href="#faq"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Jump to the FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Alex Rivers</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Home Improvement Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="12.6k" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#formula" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. The Formula</a>
+          <a href="#chart-120v" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. 120V Chart</a>
+          <a href="#chart-240v" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. 240V Chart</a>
+          <a href="#amps-to-watts" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Amps to Watts</a>
+          <a href="#power-factor" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Motors and Power Factor</a>
+          <a href="#breaker-rule" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. The 80 Percent Rule</a>
+          <a href="#generator-outlets" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Generator Outlets</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          Amps equal watts divided by volts. That is the whole conversion for a heater, a kettle or anything else that simply makes heat: 1,500 watts on a 120-volt outlet draws 12.5 amps, and the same 1,500 watts on a 240-volt circuit draws 6.25. Going the other way, watts equal amps times volts, so a 15-amp circuit tops out at 1,800 watts. Two things complicate the picture in real homes: motors, which draw more current than their watts suggest, and the 80 percent rule for loads that run for hours. Both matter most when you are deciding what a generator can run, which is why our guide to the <a href="/best-small-generator-for-home/">best small generator for home</a> backup sizes every pick in running watts and amps.
+        </p>
+
+        <TopPick />
+
+        <div id="formula" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. The Formula: Amps Equal Watts Divided by Volts
+          </h2>
+
+          <p>
+            Watts measure power, the rate at which energy is used. Volts measure electrical pressure, and amps measure how much current flows. The three are tied together by one relationship: watts equal volts times amps. Rearrange it and you get the conversion this page is about. Amps equal watts divided by volts. If you know any two of the three numbers, you can always work out the third with a phone calculator.
+          </p>
+
+          <p>
+            A worked example makes it concrete. A space heater labeled 1,500 watts plugged into a standard 120-volt outlet draws 1,500 divided by 120, which is 12.5 amps. A 60-watt-equivalent LED bulb that actually uses 9 watts draws 9 divided by 120, or 0.075 amps. A 100-watt load on a 12-volt battery, such as a small inverter or a car fridge, draws 100 divided by 12, which is about 8.3 amps. The formula is the same in every case; only the voltage changes.
+          </p>
+
+          <p>
+            That last example shows why voltage matters so much. The same power at a lower voltage needs more current, and current is what heats wires, trips breakers and melts cheap extension cords. A 1,500-watt load is 6.25 amps at 240 volts, 12.5 amps at 120 volts and 125 amps at 12 volts. That is why water heaters, dryers and well pumps run on 240 volts, and why a 12-volt inverter that powers a microwave needs cables as thick as a thumb.
+          </p>
+
+          <p>
+            This simple version is exact for direct current and for AC loads that just make heat, such as heaters, toasters, kettles, hair dryers, incandescent bulbs and the elements in water heaters and ovens. Electricians call these resistive loads. For motors and some electronics, the true current is a little higher than watts divided by volts, for reasons covered in section 5. For everyday sizing, the simple formula gets you close enough to plan, provided you then apply the breaker rule in section 6.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">THE FORMULAS</p>
+            <p class="text-xl font-bold text-white mb-3">Amps = Watts / Volts. Watts = Amps x Volts.</p>
+            <p class="text-gray-300 leading-relaxed m-0">For motors and other AC loads with a power factor below 1: Amps = Watts / (Volts x Power Factor). For three-phase power: Amps = Watts / (1.732 x Volts x Power Factor).</p>
+          </div>
+        </div>
+
+        <div id="chart-120v" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. Watts to Amps at 120 Volts: The Household Chart
+          </h2>
+
+          <p>
+            Almost everything you plug into a wall in a North American home runs on 120 volts, nominally. Your actual outlet may read anywhere from about 114 to 126 volts, but 120 is the figure used for planning and the one printed on most labels. The chart below divides common wattages by 120. Use it for appliances, extension cords, power strips and the 120-volt outlets on a portable generator or power station.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Watts</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Amps at 120V</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Typical load</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">60W</td>
+                    <td class="px-4 py-4 text-gray-700">0.5A</td>
+                    <td class="px-4 py-4 text-gray-700">Router and modem together</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">150W</td>
+                    <td class="px-4 py-4 text-gray-700">1.25A</td>
+                    <td class="px-4 py-4 text-gray-700">Refrigerator compressor running</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">300W</td>
+                    <td class="px-4 py-4 text-gray-700">2.5A</td>
+                    <td class="px-4 py-4 text-gray-700">Large TV or desktop PC</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">500W</td>
+                    <td class="px-4 py-4 text-gray-700">4.2A</td>
+                    <td class="px-4 py-4 text-gray-700">Small window air conditioner</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">750W</td>
+                    <td class="px-4 py-4 text-gray-700">6.25A</td>
+                    <td class="px-4 py-4 text-gray-700">Space heater on low</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">1,000W</td>
+                    <td class="px-4 py-4 text-gray-700">8.3A</td>
+                    <td class="px-4 py-4 text-gray-700">Coffee maker, small microwave input</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">1,200W</td>
+                    <td class="px-4 py-4 text-gray-700">10A</td>
+                    <td class="px-4 py-4 text-gray-700">Hair dryer on medium</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">1,500W</td>
+                    <td class="px-4 py-4 text-gray-700">12.5A</td>
+                    <td class="px-4 py-4 text-gray-700">Space heater on high, kettle</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">1,800W</td>
+                    <td class="px-4 py-4 text-gray-700">15A</td>
+                    <td class="px-4 py-4 text-gray-700">Full rating of a 15-amp circuit</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">2,400W</td>
+                    <td class="px-4 py-4 text-gray-700">20A</td>
+                    <td class="px-4 py-4 text-gray-700">Full rating of a 20-amp circuit</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">3,600W</td>
+                    <td class="px-4 py-4 text-gray-700">30A</td>
+                    <td class="px-4 py-4 text-gray-700">Full rating of a 30-amp 120V outlet</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Two rows in that chart deserve attention. A 1,500-watt heater, kettle or hair dryer on high uses 12.5 amps, most of a 15-amp circuit on its own. Run a second one on the same circuit and you are at 25 amps, which is why the breaker trips the moment someone turns on a hair dryer while a space heater is running in the next room. Most homes have far fewer circuits than outlets, so two outlets in different rooms often share one breaker.
+          </p>
+
+          <p>
+            The refrigerator row needs a caution of its own. A typical modern fridge uses roughly 100 to 250 watts while the compressor runs, about 1 to 2 amps, but it needs several times that for a second or two at startup. Our page on <a href="/how-many-watts-does-a-refrigerator-use/">how many watts a refrigerator uses</a> explains how to read the label and why the surge, not the running figure, decides whether a small generator can start it. Any motor behaves the same way.
+          </p>
+
+          <p>
+            For wattages that are not on the chart, divide by 120 or multiply by 0.0083, which is the same thing. For a quick mental estimate, 100 watts is a little under 1 amp, and 1,000 watts is a little over 8 amps. If you need typical wattages for a whole list of appliances before you convert them, our <a href="/generator-wattage-chart/">generator wattage chart</a> lists running and starting watts for the things most households want to keep on in an outage.
+          </p>
+        </div>
+
+        <div id="chart-240v" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. Watts to Amps at 240 Volts: Dryers, Well Pumps and Generators
+          </h2>
+
+          <p>
+            Big loads in a house run on 240 volts. North American homes get split-phase service: two 120-volt legs that are out of phase with each other, so the voltage measured across both legs is 240. A double-pole breaker connects to both legs. Because the voltage is doubled, the current for a given wattage is halved, which lets a 4,500-watt water heater element or a 5,000-watt dryer run on reasonably sized wire.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Watts</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Amps at 240V</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Typical load</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">1,000W</td>
+                    <td class="px-4 py-4 text-gray-700">4.2A</td>
+                    <td class="px-4 py-4 text-gray-700">Half-horsepower well pump running</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">2,000W</td>
+                    <td class="px-4 py-4 text-gray-700">8.3A</td>
+                    <td class="px-4 py-4 text-gray-700">Baseboard heater, 8 feet</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">3,000W</td>
+                    <td class="px-4 py-4 text-gray-700">12.5A</td>
+                    <td class="px-4 py-4 text-gray-700">Mini-split or heat pump running</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">4,500W</td>
+                    <td class="px-4 py-4 text-gray-700">18.75A</td>
+                    <td class="px-4 py-4 text-gray-700">Water heater element</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">5,000W</td>
+                    <td class="px-4 py-4 text-gray-700">20.8A</td>
+                    <td class="px-4 py-4 text-gray-700">Electric clothes dryer</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">7,200W</td>
+                    <td class="px-4 py-4 text-gray-700">30A</td>
+                    <td class="px-4 py-4 text-gray-700">Full rating of a 30-amp 240V circuit</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">7,500W</td>
+                    <td class="px-4 py-4 text-gray-700">31.25A</td>
+                    <td class="px-4 py-4 text-gray-700">Mid-size portable generator, running</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">9,600W</td>
+                    <td class="px-4 py-4 text-gray-700">40A</td>
+                    <td class="px-4 py-4 text-gray-700">Electric range, several burners</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">12,000W</td>
+                    <td class="px-4 py-4 text-gray-700">50A</td>
+                    <td class="px-4 py-4 text-gray-700">Full rating of a 50-amp 240V circuit</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            The arithmetic is the same: divide watts by 240. A 4,500-watt water heater element draws 4,500 divided by 240, which is 18.75 amps. A 3,000-watt heat pump draws 12.5 amps. Because water heaters are treated as continuous loads, the circuit is sized at 125 percent of that 18.75 amps, about 23.4 amps, which is why a standard electric water heater sits on a 30-amp double-pole breaker rather than a 20.
+          </p>
+
+          <p>
+            This matters when you plan generator backup. A generator's 240-volt output is really two 120-volt legs, and its running watts are split between them. A 7,500-watt generator delivers 31.25 amps at 240 volts, but only about 31 amps per 120-volt leg, roughly 3,750 watts each. If you hang every 120-volt load on one leg, that leg overloads while the other sits idle. A transfer switch installer balances the circuits across both legs for exactly this reason.
+          </p>
+
+          <p>
+            For whole-house planning, the convention is to add up watts and then convert, rather than adding amps measured at two different voltages. Our guide to <a href="/how-many-watts-to-power-a-house/">how many watts it takes to power a house</a> breaks homes into essentials, comfort and whole-house tiers, roughly 3,000 to 5,000 watts for essentials and 18,000 to 22,000 for a whole house with central air. Divide those totals by 240 to see the amps a generator or service panel would need to supply.
+          </p>
+        </div>
+
+        <div id="amps-to-watts" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. Amps to Watts: Multiply Amps by Volts
+          </h2>
+
+          <p>
+            The reverse conversion is just as simple: watts equal amps times volts. A 15-amp circuit at 120 volts can carry 15 times 120, which is 1,800 watts. A 20-amp circuit carries 2,400 watts. A 30-amp, 240-volt dryer circuit carries 7,200 watts, and a 50-amp, 240-volt range or RV circuit carries 12,000. Those four numbers come up constantly when you plan outage power, so they are worth remembering.
+          </p>
+
+          <p>
+            You also use amps to watts when an appliance label lists amps instead of watts, which is common on tools, pumps and older appliances. A circular saw labeled 15 amps at 120 volts can draw up to about 1,800 watts. A dehumidifier labeled 5.8 amps draws up to roughly 700 watts. Treat these as maximums: the label lists the highest current the device is expected to draw under rated load, and most of the time it draws less.
+          </p>
+
+          <p>
+            Chargers and power bricks are the main trap. A laptop charger might say Input: 100-240V, 1.5A on the side, which suggests 180 watts at 120 volts. It does not mean that. The input amps are the worst-case draw at the lowest voltage the brick accepts, used for safety certification. The output line, such as 20V at 3.25A, which is 65 watts, tells you what the brick actually delivers. Our article on <a href="/how-many-watts-does-a-laptop-use/">how many watts a laptop uses</a> explains why real draw is often a third of even that.
+          </p>
+
+          <p>
+            Batteries use a close cousin of the same math. Battery capacity is often listed in amp-hours or milliamp-hours, and multiplying by the battery voltage gives watt-hours, the unit of stored energy. A 100 amp-hour, 12.8-volt LiFePO4 battery holds about 1,280 watt-hours. A 10,000mAh power bank built on 3.7-volt cells holds 37 watt-hours. Our <a href="/mah-to-wh/">mAh to Wh</a> converter walks through phone, power bank and airline examples.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Amps</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Watts at 120V</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Watts at 240V</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">1A</td>
+                    <td class="px-4 py-4 text-gray-700">120W</td>
+                    <td class="px-4 py-4 text-gray-700">240W</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">5A</td>
+                    <td class="px-4 py-4 text-gray-700">600W</td>
+                    <td class="px-4 py-4 text-gray-700">1,200W</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">10A</td>
+                    <td class="px-4 py-4 text-gray-700">1,200W</td>
+                    <td class="px-4 py-4 text-gray-700">2,400W</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">15A</td>
+                    <td class="px-4 py-4 text-gray-700">1,800W</td>
+                    <td class="px-4 py-4 text-gray-700">3,600W</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">20A</td>
+                    <td class="px-4 py-4 text-gray-700">2,400W</td>
+                    <td class="px-4 py-4 text-gray-700">4,800W</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">30A</td>
+                    <td class="px-4 py-4 text-gray-700">3,600W</td>
+                    <td class="px-4 py-4 text-gray-700">7,200W</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">50A</td>
+                    <td class="px-4 py-4 text-gray-700">6,000W</td>
+                    <td class="px-4 py-4 text-gray-700">12,000W</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="power-factor" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. AC Motors and Power Factor: Why the Amps Run Higher
+          </h2>
+
+          <p>
+            With heaters and kettles, every amp of current turns into useful power. Motors are different. Refrigerator compressors, pump motors, fans and air conditioners draw some current that sloshes back and forth to build their magnetic fields without doing useful work. The ratio of useful power, in watts, to the apparent power the wiring must carry, in volt-amps, is called the power factor. A heater has a power factor of 1. A motor at full load is typically around 0.8 to 0.9, and lower when lightly loaded.
+          </p>
+
+          <p>
+            For these loads the conversion becomes amps equal watts divided by volts times power factor. Take a motor that uses 1,000 watts of real power on 120 volts with a power factor of 0.8. The simple formula says 8.3 amps. The correct figure is 1,000 divided by 96, which is about 10.4 amps. The wiring, breaker and generator must carry that extra current even though your electricity meter only bills the 1,000 watts.
+          </p>
+
+          <p>
+            In practice, you rarely need to calculate this yourself. Motor nameplates list running amps measured by the manufacturer, which already include the power factor. When a label gives both amps and watts, use the amps for circuit and cord sizing and the watts for energy use. If you only know watts for a motor load, adding 20 to 25 percent to the simple amps figure is a reasonable planning margin. The same idea, applied to generators, is why industrial units are rated in kVA; our <a href="/kva-to-kw/">kVA to kW</a> explainer covers it.
+          </p>
+
+          <p>
+            Starting current is a separate issue and usually a bigger one. An induction motor can draw several times its running current for a fraction of a second while it spins up. A fridge that runs on about 1.25 amps may pull 10 amps or more at the instant the compressor starts. Breakers tolerate this short surge by design, but a small generator or inverter has to supply it, which is why generator sizing always lists a starting watts figure next to running watts.
+          </p>
+
+          <p>
+            Electronics fall in between. Most modern computers, TVs and chargers above about 75 watts include power factor correction and run close to 0.9 or higher. Cheaper LED drivers and small chargers can run lower, though their currents are so small it rarely matters at home. Three-phase equipment, found in commercial buildings, uses its own formula: amps equal watts divided by 1.732 times volts times power factor, so a 10,000-watt load at 208 volts and 0.9 power factor draws about 30.8 amps per phase.
+          </p>
+        </div>
+
+        <div id="breaker-rule" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Breaker Sizing: The 80 Percent Rule for Continuous Loads
+          </h2>
+
+          <p>
+            A breaker's rating is not a target. The National Electrical Code treats any load that runs at its maximum current for three hours or more as a continuous load, and requires the circuit and breaker to be sized at 125 percent of it. Flip that around and you get the rule electricians quote: a continuous load should use no more than 80 percent of a standard breaker's rating. Space heaters, water heaters, EV chargers and dehumidifiers running all night all count as continuous.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Breaker</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Voltage</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Maximum watts</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Continuous (80%)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">15A</td>
+                    <td class="px-4 py-4 text-gray-700">120V</td>
+                    <td class="px-4 py-4 text-gray-700">1,800W</td>
+                    <td class="px-4 py-4 text-gray-700">1,440W (12A)</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">20A</td>
+                    <td class="px-4 py-4 text-gray-700">120V</td>
+                    <td class="px-4 py-4 text-gray-700">2,400W</td>
+                    <td class="px-4 py-4 text-gray-700">1,920W (16A)</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">30A</td>
+                    <td class="px-4 py-4 text-gray-700">120V</td>
+                    <td class="px-4 py-4 text-gray-700">3,600W</td>
+                    <td class="px-4 py-4 text-gray-700">2,880W (24A)</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">20A</td>
+                    <td class="px-4 py-4 text-gray-700">240V</td>
+                    <td class="px-4 py-4 text-gray-700">4,800W</td>
+                    <td class="px-4 py-4 text-gray-700">3,840W (16A)</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">30A</td>
+                    <td class="px-4 py-4 text-gray-700">240V</td>
+                    <td class="px-4 py-4 text-gray-700">7,200W</td>
+                    <td class="px-4 py-4 text-gray-700">5,760W (24A)</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">50A</td>
+                    <td class="px-4 py-4 text-gray-700">240V</td>
+                    <td class="px-4 py-4 text-gray-700">12,000W</td>
+                    <td class="px-4 py-4 text-gray-700">9,600W (40A)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            The 1,500-watt space heater is the classic case. At 12.5 amps it sits a hair over the 12-amp continuous mark on a 15-amp circuit and comfortably inside the 16-amp mark on a 20-amp circuit. That is why heater manuals tell you to plug the heater directly into a wall outlet, keep other big loads off the same circuit and never run it through a power strip or a light extension cord. A breaker that trips after an hour of heater use is telling you the circuit is at its limit.
+          </p>
+
+          <p>
+            The rule exists because breakers and wiring warm up under sustained load. A breaker that carries 100 percent of its rating for hours can trip on heat alone, and terminals that run hot for years can loosen and arc. Short bursts above 80 percent, such as a microwave running for four minutes, are normal and allowed. The rule is about what a circuit should carry all evening, not what it can survive for a moment.
+          </p>
+
+          <p>
+            Wire size follows the breaker. In typical copper home wiring, 14-gauge wire goes with 15-amp breakers, 12-gauge with 20-amp, 10-gauge with 30-amp and 6-gauge with 50-amp circuits. Never put a bigger breaker on an existing circuit to stop nuisance trips, because the wire is then the weakest link and nothing protects it. If a circuit trips regularly, move a load or have a licensed electrician add a circuit. Panel work is not a beginner job.
+          </p>
+        </div>
+
+        <div id="generator-outlets" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Generator Outlets: How Many Amps and Watts Each Plug Can Deliver
+          </h2>
+
+          <p>
+            Every outlet on a generator has an amp rating, and the watts it can deliver are that rating times its voltage. The common household-style 5-20R outlet is rated 20 amps at 120 volts, or 2,400 watts. The TT-30R, the RV-style outlet, and the twist-lock L5-30R are both 30 amps at 120 volts, or 3,600 watts. The four-prong L14-30R used for transfer switches is 30 amps at 120/240 volts, which is 7,200 watts across both legs. A 14-50R is 50 amps at 120/240, or 12,000 watts.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Outlet</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Rating</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Max watts</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Typical use</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">5-20R duplex</td>
+                    <td class="px-4 py-4 text-gray-700">20A, 120V</td>
+                    <td class="px-4 py-4 text-gray-700">2,400W</td>
+                    <td class="px-4 py-4 text-gray-700">Cords to a fridge, lamps, chargers</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">TT-30R</td>
+                    <td class="px-4 py-4 text-gray-700">30A, 120V</td>
+                    <td class="px-4 py-4 text-gray-700">3,600W</td>
+                    <td class="px-4 py-4 text-gray-700">RVs and campers</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">L5-30R</td>
+                    <td class="px-4 py-4 text-gray-700">30A, 120V</td>
+                    <td class="px-4 py-4 text-gray-700">3,600W</td>
+                    <td class="px-4 py-4 text-gray-700">120V-only inlets and heavy cords</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">L14-30R</td>
+                    <td class="px-4 py-4 text-gray-700">30A, 120/240V</td>
+                    <td class="px-4 py-4 text-gray-700">7,200W</td>
+                    <td class="px-4 py-4 text-gray-700">Transfer switch or inlet box</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">14-50R</td>
+                    <td class="px-4 py-4 text-gray-700">50A, 120/240V</td>
+                    <td class="px-4 py-4 text-gray-700">12,000W</td>
+                    <td class="px-4 py-4 text-gray-700">Larger transfer switches, RVs</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Two limits apply at once: the outlet and the engine. A small inverter rated at 1,800 running watts delivers 15 amps at 120 volts no matter how many outlets it has, so plugging a 1,500-watt heater into one outlet leaves only about 2.5 amps for everything else. A 7,500-watt generator has an L14-30R that tops out at 7,200 watts, so a few hundred of its running watts are only reachable through its other outlets. Each outlet group usually has its own breaker on the panel, and that breaker is the real ceiling.
+          </p>
+
+          <p>
+            Worked example: you want a refrigerator at about 150 running watts, a gas furnace blower at about 600 watts, a router at 20 watts and some LED lights at 80 watts. That is 850 watts, or about 7.1 amps at 120 volts. A small 1,800-watt inverter carries it with room for the fridge to start, provided the furnace blower and the compressor do not start in the same second. Add a 1,500-watt space heater and you are at 2,350 watts, which no small inverter will hold.
+          </p>
+
+          <p>
+            Cords are the last link. At 15 to 20 amps, a 12-gauge outdoor cord up to about 50 feet keeps the voltage drop small; longer runs or higher currents need heavier wire, and our guide to <a href="/generator-extension-cord-size/">generator extension cord size</a> lays out gauge by length. If you are still choosing a machine, the <a href="/best-small-generator-for-home/">small home generators we recommend</a> list running watts, outlets and weight side by side, so you can match the amps you calculated here to a machine that delivers them.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            8. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Using the wrong voltage</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A 4,500-watt water heater is 18.75 amps at 240 volts, not 37.5. Dividing a 240-volt appliance by 120 doubles the answer and sends people shopping for a generator or breaker twice the size they need. Check the label or the breaker: a double-pole breaker means 240 volts.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Loading a circuit to 100 percent all evening</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A 15-amp breaker can carry 1,800 watts briefly, but a load running three hours or more should stay at or under 1,440 watts. Stacking a heater and a dehumidifier on one circuit overnight is how breakers trip at 2 a.m. and terminals overheat over the years.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Sizing from peak generator watts</h3>
+              <p class="text-gray-700 text-sm m-0">
+                The larger number on a generator box is a surge rating good for a second or two. Convert the running watts to amps for planning. A machine sold as 2,200 watts usually delivers about 1,800 continuously, which is 15 amps at 120 volts, not 18.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Reading charger input amps as real draw</h3>
+              <p class="text-gray-700 text-sm m-0">
+                The input amps on a laptop or phone charger are a worst-case certification figure at the lowest voltage the brick accepts. They overstate everyday draw several times over. Use the output watts on the brick, or a plug-in meter, to see what the device actually uses.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Fixing nuisance trips with a bigger breaker</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Swapping a 15-amp breaker for a 20 on 14-gauge wire removes the protection the wire depends on. The breaker stops tripping and the wire becomes the fuse. Move loads to other circuits, or have an electrician run a new circuit sized for the load.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            9. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How many amps is 1,500 watts?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                At 120 volts, 1,500 watts is 12.5 amps: 1,500 divided by 120. At 240 volts it is 6.25 amps. That 12.5 amps is most of a 15-amp household circuit, which is why a 1,500-watt space heater should be plugged directly into a wall outlet on a circuit with nothing else big running on it.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How many watts can a 15-amp circuit handle?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A 15-amp, 120-volt circuit can carry 1,800 watts at its full rating. For loads that run three hours or more, the 80 percent rule from the National Electrical Code limits it to 12 amps, or 1,440 watts. Short loads above that, like a microwave or toaster, are fine as long as the total stays under 1,800 watts.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How many watts can a 20-amp breaker handle?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                At 120 volts, a 20-amp breaker carries up to 2,400 watts, and 1,920 watts for continuous loads that run three hours or more. On a 240-volt double-pole 20-amp breaker, the figures double to 4,800 and 3,840 watts. Kitchen counters and bathrooms usually get 20-amp circuits because of high-watt appliances.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How do I convert amps to watts?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Multiply amps by volts. Ten amps at 120 volts is 1,200 watts, and ten amps at 240 volts is 2,400 watts. For motors, the label's amps already include the power factor, so amps times volts gives you volt-amps, a slight overestimate of real watts. That overestimate is the safe direction for sizing cords and generators.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How many amps does a 2,000-watt generator put out?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Most 2,000 to 2,200-watt inverter generators deliver about 1,600 to 1,800 running watts, which is roughly 13 to 15 amps at 120 volts. The higher box number is a brief surge rating. Plan your loads against the running figure, and expect each 120-volt outlet to be protected by a breaker on the generator panel.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How do I convert watts to amps on 12 volts?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Divide watts by 12. A 100-watt load on a 12-volt battery draws about 8.3 amps, and a 1,000-watt inverter at full output draws about 83 amps from the battery, plus conversion losses of roughly 10 to 15 percent. That is why inverters need short, heavy cables and a correctly sized fuse close to the battery.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Do I need power factor to convert watts to amps at home?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Usually not. For heaters, kettles, toasters and incandescent bulbs, power factor is 1 and amps equal watts divided by volts. For motors, use the amps printed on the nameplate, which already include the power factor. If you only have watts for a motor, add about 20 to 25 percent to the simple amps figure as a margin.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Generator Sizing Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/best-small-generator-for-home/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Small Generators for Home</h3>
+              <p class="text-gray-500 text-sm mt-2">Quiet inverters from 1,700 to 4,500 running watts, sized for real outage loads.</p>
+            </a>
+            <a href="/kva-to-kw/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#38BDF8] font-black text-xs uppercase tracking-widest mb-2">Conversion</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">kVA to kW</h3>
+              <p class="text-gray-500 text-sm mt-2">Power factor, and why standby generators list two ratings.</p>
+            </a>
+            <a href="/generator-wattage-chart/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Reference</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Generator Wattage Chart</h3>
+              <p class="text-gray-500 text-sm mt-2">Running and starting watts for common household appliances.</p>
+            </a>
+            <a href="/how-many-watts-to-power-a-house/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Sizing</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">How Many Watts to Power a House</h3>
+              <p class="text-gray-500 text-sm mt-2">Essentials, comfort and whole-house tiers in watts.</p>
+            </a>
+            <a href="/mah-to-wh/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#38BDF8] font-black text-xs uppercase tracking-widest mb-2">Conversion</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">mAh to Wh</h3>
+              <p class="text-gray-500 text-sm mt-2">Battery capacity in watt-hours, with power bank and airline examples.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Watts to amps is one division: watts over volts. At 120 volts, 1,500 watts is 12.5 amps and 1,800 watts fills a 15-amp circuit; at 240 volts the amps halve. Amps to watts is the same relationship turned around, amps times volts, which gives you 1,800 watts for a 15-amp circuit, 2,400 for a 20, 7,200 for a 30-amp 240-volt outlet and 12,000 for a 50.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Then apply the two real-world corrections. Motors draw more current than their watts suggest, so use nameplate amps or add a 20 to 25 percent margin, and remember they surge at startup. Loads that run three hours or more should stay at 80 percent of the breaker. Plan within those limits and your circuits, cords and generator outlets will carry what you ask of them without tripping in the middle of an outage.
+          </p>
+        </div>
+
+        <MoreInCategory category="Home Emergency Preparedness" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

@@ -1,0 +1,614 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import TopPick from "../components/TopPick.astro";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Best Coffee Makers",
+    "url": "/best-coffee-maker/"
+  },
+  {
+    "title": "Best Espresso Machines",
+    "url": "/best-espresso-machine/"
+  },
+  {
+    "title": "How to Clean a Coffee Grinder",
+    "url": "/how-to-clean-a-coffee-grinder/"
+  },
+  {
+    "title": "Best Electric Kettles",
+    "url": "/best-electric-kettle/"
+  },
+  {
+    "title": "Best Water Filter Pitchers",
+    "url": "/best-water-filter-pitcher/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-05", modified: "2026-12-05" });
+const title = "How to Make Cold Brew: Coarse Grind, Ratio and 12-24 Hours";
+const description =
+  "Cold brew is not iced coffee: it is coarse grounds steeped in cold water for 12 to 24 hours. Here are starting ratios, how to strain it and how long it keeps.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.thehonestreviewers.com/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.thehonestreviewers.com/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "How to Make Cold Brew",
+          item: "https://www.thehonestreviewers.com/how-to-make-cold-brew/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "What is the ratio for cold brew?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Common starting points by weight are about 1 part coffee to 4 or 5 parts water for a concentrate you dilute, and about 1 to 8 for ready-to-drink cold brew. Some people go as light as 1 to 10 or 1 to 12. Start with one, taste, and adjust the next batch."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long should cold brew steep?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Steep for 12 to 24 hours. In the fridge, 16 to 18 hours is a reliable middle; counter-steeped batches extract faster and are often ready in 12 to 18 hours. Past about 24 hours cold brew tends to turn woody and bitter, so use more coffee rather than more time if it tastes weak."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should cold brew steep in the fridge or on the counter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both are common. The fridge keeps the brew cold the whole time and is the cautious choice for a long steep, though extraction is slower. Counter steeping is faster; keep the jar out of the sun and move the coffee to the fridge as soon as it is strained."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does cold brew last in the fridge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A well-strained concentrate in a sealed jar commonly keeps good flavor for about one to two weeks, and a diluted ready-to-drink batch for up to about a week. It tastes best in the first few days. Throw it out if it smells sour or musty or shows any film or mold."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What grind is best for cold brew?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A coarse, even grind, about like coarse sea salt or slightly coarser than French press. A burr grinder gives the most even result. Fine grounds over-extract and make straining slow and muddy. If you use pre-ground coffee, look for bags ground for cold brew."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is cold brew stronger than regular coffee?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the ratio and how you dilute it. Concentrate is strong before dilution, but once diluted, a glass of cold brew can be similar to or weaker than a cup of drip coffee. Caffeine varies with the beans, the ratio and the steep, so there is no single number."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you make cold brew with a regular coffee maker?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not in the usual sense. Cold brew needs a long steep in cold water, and drip machines brew with hot water. Some machines have a cold brew or over-ice setting, but many of these brew a strong, cooler batch in minutes. A jar, a strainer and a paper filter give true cold brew."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      description: description,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "The Honest Reviewers" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Home Appliances",
+    tags: [
+      "how to make cold brew",
+      "cold brew ratio",
+      "how long to steep cold brew",
+      "cold brew concentrate",
+      "how to strain cold brew"
+    ],
+  }}
+  jsonLd={schema}
+  stickyCta={{
+    text: "See Our Top Coffee Maker Picks",
+    link: "/best-coffee-maker/",
+  }}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            How-To
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          How to Make <span class="text-[#38BDF8]">Cold Brew</span>
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          Coarse coffee, cold water, a jar and a day in the fridge. The ratios people start with, how long to steep, how to strain it clean, and how long it keeps.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#what-it-is"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            Start the Recipe
+          </a>
+          <a
+            href="#faq"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Jump to the FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Alex Rivers</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Home Improvement Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="2.8k" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#what-it-is" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. What Cold Brew Is</a>
+          <a href="#grind" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. The Grind</a>
+          <a href="#ratio" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Ratios</a>
+          <a href="#steep" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Steeping</a>
+          <a href="#strain" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Straining</a>
+          <a href="#storage" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Storage</a>
+          <a href="#equipment" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Equipment</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          To make cold brew, stir coarsely ground coffee into cold filtered water, cover it and steep it in the fridge for 12 to 24 hours, then strain it through a fine mesh and a paper or cloth filter. A common starting point is about 1 part coffee to 4 or 5 parts water by weight for a concentrate you dilute, or about 1 to 8 for a ready-to-drink batch; adjust from there to taste. No special machine is needed, though some brewers in our <a href="/best-coffee-maker/">best coffee maker</a> guide have an iced or cold brew setting.
+        </p>
+
+        <TopPick />
+
+        <div id="what-it-is" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. 1. Cold Brew Is Not Iced Coffee: Time Replaces Heat
+          </h2>
+
+          <p>
+            Cold brew and iced coffee are often treated as the same drink, but they are made in opposite ways. Iced coffee is hot-brewed coffee that is cooled down or poured over ice. Cold brew never sees hot water. The grounds sit in cold or room-temperature water for many hours, and time does the extraction that heat normally does in a few minutes.
+          </p>
+
+          <p>
+            That slow extraction pulls out a different balance of flavors. Hot water extracts acids and some bitter compounds quickly, which is part of what gives hot coffee its bright, sharp taste. Cold water extracts more slowly and less completely, so cold brew usually tastes smoother, rounder and less acidic to most people, with chocolate and nutty notes coming forward. It also tastes less bright, which is why some coffee drinkers find it flat.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Why people get it wrong</h3>
+
+          <p>
+            Most failed batches come from one of three things: grounds that are too fine, a steep that is too short or too long, or straining that leaves silt in the jar. Fine grounds over-extract and clog the filter, which turns the drink muddy and bitter. A short steep tastes thin and sour. Silt keeps extracting in the jar and makes the coffee harsher every day it sits. Each of these has a simple fix, and the rest of this page walks through them.
+          </p>
+
+          <p>
+            The good news is that cold brew is forgiving. There is no water temperature to manage and no timing to the second. Once you have a ratio and a steep time you like, it becomes a five-minute job the night before. The whole method needs only a jar, a strainer and a filter, though dedicated cold brew makers make straining easier.
+          </p>
+        </div>
+
+        <div id="grind" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. 2. Start With a Coarse, Even Grind
+          </h2>
+
+          <p>
+            The grind matters more for cold brew than for most hot methods, because the coffee sits in water for so long. Use a coarse grind, roughly like coarse sea salt or slightly coarser than you would use for a French press. Coarse grounds extract steadily over a long steep without turning bitter, and they are much easier to strain.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Why a burr grinder helps</h3>
+
+          <p>
+            A burr grinder produces particles of a fairly consistent size. A blade grinder chops beans into a mix of large chunks and fine dust, and that dust is the problem: it over-extracts, passes through mesh strainers and leaves sludge at the bottom of the jar. If you only have a blade grinder, pulse it in short bursts and shake it between pulses to keep the grind as even as you can. Whichever you use, a clean grinder gives a cleaner grind; old oily residue adds stale flavors to a long steep, and our guide to <a href="/how-to-clean-a-coffee-grinder/">how to clean a coffee grinder</a> covers the routine.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Pre-ground coffee</h3>
+
+          <p>
+            Most pre-ground supermarket coffee is ground for drip machines, which is finer than ideal. It still works, but expect a cloudier result and slower straining, and consider shortening the steep slightly. Some brands sell coffee ground specifically for cold brew; that is a reasonable shortcut. Many coffee shops will also grind a bag coarse for you if you ask.
+          </p>
+
+          <p>
+            Which beans to use is a matter of taste. Medium and dark roasts are the most common choice for cold brew because their chocolate and caramel flavors suit the method. Light roasts can be lovely cold-brewed but often taste thinner, so some people use a longer steep or a slightly stronger ratio with them. Freshly roasted beans, used within a few weeks of the roast date, make a noticeable difference.
+          </p>
+        </div>
+
+        <div id="ratio" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. 3. Cold Brew Ratio: Starting Points for Concentrate and Ready-to-Drink
+          </h2>
+
+          <p>
+            There is no single correct ratio for cold brew, and recipes vary widely. The numbers below are common starting points, measured by weight, which is more reliable than measuring coffee by volume because grind size changes how much fits in a cup. Pick one, taste the result, and adjust next time.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Style</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Common starting ratio (coffee : water, by weight)</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">How to serve</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Strong concentrate</td>
+                    <td class="px-4 py-4 text-gray-700">About 1 : 4</td>
+                    <td class="px-4 py-4 text-gray-700">Dilute about 1 : 1 or more with water or milk</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Standard concentrate</td>
+                    <td class="px-4 py-4 text-gray-700">About 1 : 5</td>
+                    <td class="px-4 py-4 text-gray-700">Dilute to taste, often 1 : 1</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Ready-to-drink</td>
+                    <td class="px-4 py-4 text-gray-700">About 1 : 8</td>
+                    <td class="px-4 py-4 text-gray-700">Pour over ice as is</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Lighter ready-to-drink</td>
+                    <td class="px-4 py-4 text-gray-700">About 1 : 10 to 1 : 12</td>
+                    <td class="px-4 py-4 text-gray-700">Pour over ice; good with light roasts</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Concentrate vs ready-to-drink</h3>
+
+          <p>
+            A concentrate uses a lot of coffee in a little water. You dilute it when you serve it, which means one jar makes many drinks and takes up less room in the fridge. It also gives you control: dilute more for a light glass, less for a strong one, or mix it with milk. The trade-off is that a concentrate uses more coffee per batch and the grounds absorb a larger share of the water, so you get less liquid back.
+          </p>
+
+          <p>
+            A ready-to-drink batch is simpler. You pour it straight over ice, with no math at serving time. It needs a bigger container and more fridge space for the same number of drinks. If you are new to cold brew, ready-to-drink at around 1 to 8 is the easiest place to start; if you drink it every day or like lattes, a concentrate is more practical.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">A practical example</h3>
+
+          <p>
+            For a one-liter jar, a common starting batch is about 100 grams of coarse coffee in about 800 grams, which is 800 milliliters, of cold water. That is roughly 1 to 8 and makes a ready-to-drink batch. For concentrate, try about 150 grams of coffee in about 700 milliliters of water. If you do not have a scale, roughly a cup of coarse grounds to four cups of water is a common volume-based starting point for concentrate, but weigh it once and you will see how much the measurement varies.
+          </p>
+        </div>
+
+        <div id="steep" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. 4. How Long to Steep Cold Brew: 12 to 24 Hours in the Fridge
+          </h2>
+
+          <p>
+            Stir the grounds into the water until they are fully wet. Dry clumps float and do not extract, so give the jar a good stir or a gentle shake, then cover it. Put it in the fridge and leave it for 12 to 24 hours. Many recipes land around 16 to 18 hours as a reliable middle; 12 hours gives a lighter brew and 24 hours a stronger, heavier one.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Fridge or counter</h3>
+
+          <p>
+            Both are common. Steeping in the fridge keeps the coffee cold throughout and is the cautious choice from a food-safety point of view, since the brew is sitting for a long time. Extraction is slower in the cold, so fridge batches tend to sit at the longer end of the range. Counter-steeped batches extract faster, often in 12 to 18 hours, and should go into the fridge as soon as they are strained. If you steep on the counter, keep the jar out of direct sun and away from the stove.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Going past 24 hours</h3>
+
+          <p>
+            Longer is not better. Past about a day, cold brew tends to pick up woody, bitter and stale flavors as the grounds keep releasing compounds you do not want. If your brew tastes weak at 24 hours, use more coffee rather than more time. If it tastes bitter, shorten the steep or coarsen the grind before you change the ratio.
+          </p>
+
+          <p>
+            Some people stir once halfway through the steep, and some do not touch it. Either works. What matters is that every ground was wet at the start. Avoid pressing or squeezing the grounds during the steep; agitation late in the process mostly adds silt.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">THE RULE</p>
+            <p class="text-xl font-bold text-white mb-3">Change one thing at a time.</p>
+            <p class="text-gray-300 leading-relaxed m-0">If a batch is off, adjust only the steep time, the ratio or the grind for the next batch, not all three. That is the only way to learn what your beans and your taste actually want.</p>
+          </div>
+        </div>
+
+        <div id="strain" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. 5. How to Strain Cold Brew Without Sludge
+          </h2>
+
+          <p>
+            Straining is where most home cold brew goes wrong. The goal is to get every particle out, because any grounds left in the coffee keep extracting in the fridge and make it bitter and muddy over the following days. Do it in two stages: a coarse strain to catch the grounds, then a fine filter to catch the silt.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Stage one: the coarse strain</h3>
+
+          <p>
+            Pour the brew through a fine-mesh sieve or the mesh basket of your cold brew maker into a clean container. Let it drain on its own. Do not press the grounds with a spoon; squeezing pushes fines through the mesh and releases the bitter liquid trapped in the bed of grounds. If you use a French press, plunge slowly and stop as soon as you feel resistance, then pour off the coffee.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Stage two: the fine filter</h3>
+
+          <p>
+            Pour the strained coffee through a paper coffee filter, a cloth filter or a nut-milk bag. Paper gives the cleanest result but is slow, so change the filter if it clogs rather than squeezing it. A paper cone set over a jar works well. This second pass removes the fine sediment that the mesh lets through and makes the biggest difference to how the coffee tastes on day three or four.
+          </p>
+
+          <p>
+            Dedicated cold brew makers simplify this. Most use a fine mesh or a filter bag that holds the grounds during the steep; you lift it out and the coffee is mostly strained. Some come with a paper or cloth filter option for a cleaner cup. A pitcher with a built-in mesh filter is convenient, but if you see sediment at the bottom of your glasses, add a paper filter pass.
+          </p>
+
+          <p>
+            Compost the spent grounds or put them in the trash, not down the sink, where they build up in drains. Wash the jar, the mesh and any cloth filter right away with hot soapy water, because coffee oils turn rancid quickly. A cloth filter should be rinsed, wrung out and dried, or stored damp in the fridge in a sealed container, as many owners do.
+          </p>
+        </div>
+
+        <div id="storage" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. 6. How Long Cold Brew Keeps in the Fridge
+          </h2>
+
+          <p>
+            Store strained cold brew in a clean, sealed glass jar or bottle in the fridge. A common guideline is that a well-strained concentrate keeps its flavor for about one to two weeks, and a diluted, ready-to-drink batch for up to about a week. Flavor fades before safety becomes a question; most people find cold brew tastes best in the first few days.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Signs it has gone off</h3>
+
+          <p>
+            Throw it out if it smells sour or musty, tastes noticeably off, or shows any mold or film on the surface. Never leave cold brew at room temperature for long periods once it is made. Coffee is not a high-risk food, but it is a liquid that sits for days, and the usual kitchen rules apply: clean containers, cold storage, and when in doubt, pour it out.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Keep diluting at serving time</h3>
+
+          <p>
+            If you make a concentrate, keep it as concentrate in the fridge and dilute only what you pour. Adding water or milk to the whole jar shortens its life, and milk in particular should never be stored mixed into a batch. Ice also dilutes, so a stronger concentrate stands up better to a full glass of ice than a ready-to-drink batch does.
+          </p>
+
+          <p>
+            Cold brew can be frozen in ice cube trays and used to chill a glass without watering it down. It can also be warmed: dilute the concentrate with hot water for a low-acid hot coffee. Microwaving a glass of cold brew works too, though it tastes better diluted with hot water from a kettle.
+          </p>
+        </div>
+
+        <div id="equipment" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. 7. Do You Need a Cold Brew Maker? Jars, Presses and Machines
+          </h2>
+
+          <p>
+            You do not need a special device. A large mason jar, a fine-mesh sieve and a paper filter make excellent cold brew. A French press works as a combined steeper and coarse strainer, and you add a paper filter pass afterwards. These are the cheapest ways to start and the easiest to clean.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Cold brew pitchers and makers</h3>
+
+          <p>
+            Dedicated cold brew pitchers hold the grounds in a mesh insert or filter, which makes the whole process tidier. You fill the insert, add water, steep, then lift the insert out. They are worth it if you make cold brew every week. Look for a fine enough mesh, an insert that is easy to empty and clean, and a size that fits your fridge door.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Coffee makers with a cold brew setting</h3>
+
+          <p>
+            Some drip coffee makers and single-serve brewers offer a cold brew or over-ice setting. Read the description carefully: many of these brew a strong batch with cooler or less water in a few minutes, rather than steeping for 12 hours or more. The result can be good iced coffee, but it is not the same as a long cold steep. Our <a href="/best-coffee-maker/">best coffee maker</a> guide notes which models have iced or cold settings and what they actually do. Pod machines brewing over ice still build up scale like any hot brewer, so the steps in <a href="/how-to-descale-a-keurig/">how to descale a keurig</a> still apply.
+          </p>
+
+          <p>
+            Whatever you use, clean it the same way you would any coffee gear. Coffee oils build up in mesh inserts and pitcher lids just as they do in a brewer, as covered in <a href="/how-to-clean-a-coffee-maker/">how to clean a coffee maker</a>. Filtered water helps the flavor too; our <a href="/best-water-filter-pitcher/">water filter pitcher</a> guide covers what common filters remove. If you prefer your iced coffee as a shot over ice, our <a href="/best-espresso-machine/">best at home espresso machine</a> guide covers that route, and a temperature-control kettle from our <a href="/best-electric-kettle/">best electric kettle</a> guide makes Japanese-style iced pour-over, brewed hot straight onto ice, easier.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            8. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Grinding too fine</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Fine grounds over-extract during a long steep, clog the filter and leave sludge at the bottom of the jar. Use a coarse, even grind, roughly like coarse sea salt. If you only have pre-ground drip coffee, expect a cloudier result and consider a slightly shorter steep.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Steeping far past 24 hours</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Longer steeps do not make better cold brew. After about a day it often picks up woody, bitter flavors. If your coffee tastes weak at 24 hours, use more coffee next time instead of more time, and change only one variable per batch.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Squeezing the grounds while straining</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Pressing the grounds forces fine particles and bitter liquid through the mesh. Let the brew drain on its own, then pass it through a paper or cloth filter. Leftover silt keeps extracting in the fridge and makes the coffee harsher every day.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Diluting the whole batch of concentrate</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Adding water or milk to the full jar shortens how long it keeps and locks in one strength. Store concentrate undiluted, sealed and cold, and dilute only what you pour. Never store milk mixed into a batch of cold brew.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Measuring coffee by the scoop</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A scoop of coarse coffee weighs less than a scoop of fine coffee, so volume recipes drift. Weigh coffee and water at least once. Ratios such as 1 to 5 for concentrate or 1 to 8 for ready-to-drink are by weight, and they are starting points to adjust.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            9. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the ratio for cold brew?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Common starting points by weight are about 1 part coffee to 4 or 5 parts water for a concentrate you dilute, and about 1 to 8 for ready-to-drink cold brew. Some people go as light as 1 to 10 or 1 to 12. Start with one, taste, and adjust the next batch.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How long should cold brew steep?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Steep for 12 to 24 hours. In the fridge, 16 to 18 hours is a reliable middle; counter-steeped batches extract faster and are often ready in 12 to 18 hours. Past about 24 hours cold brew tends to turn woody and bitter, so use more coffee rather than more time if it tastes weak.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Should cold brew steep in the fridge or on the counter?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Both are common. The fridge keeps the brew cold the whole time and is the cautious choice for a long steep, though extraction is slower. Counter steeping is faster; keep the jar out of the sun and move the coffee to the fridge as soon as it is strained.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How long does cold brew last in the fridge?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A well-strained concentrate in a sealed jar commonly keeps good flavor for about one to two weeks, and a diluted ready-to-drink batch for up to about a week. It tastes best in the first few days. Throw it out if it smells sour or musty or shows any film or mold.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What grind is best for cold brew?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A coarse, even grind, about like coarse sea salt or slightly coarser than French press. A burr grinder gives the most even result. Fine grounds over-extract and make straining slow and muddy. If you use pre-ground coffee, look for bags ground for cold brew.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is cold brew stronger than regular coffee?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                It depends on the ratio and how you dilute it. Concentrate is strong before dilution, but once diluted, a glass of cold brew can be similar to or weaker than a cup of drip coffee. Caffeine varies with the beans, the ratio and the steep, so there is no single number.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can you make cold brew with a regular coffee maker?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Not in the usual sense. Cold brew needs a long steep in cold water, and drip machines brew with hot water. Some machines have a cold brew or over-ice setting, but many of these brew a strong, cooler batch in minutes. A jar, a strainer and a paper filter give true cold brew.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Coffee Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/best-coffee-maker/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Coffee Makers</h3>
+              <p class="text-gray-500 text-sm mt-2">Our drip and pod picks, including which have iced or cold brew settings.</p>
+            </a>
+            <a href="/how-to-clean-a-coffee-grinder/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">How-To</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">How to Clean a Coffee Grinder</h3>
+              <p class="text-gray-500 text-sm mt-2">Blade vs burr, rice vs cleaning tablets, and how often to brush it out.</p>
+            </a>
+            <a href="/how-to-clean-a-coffee-maker/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">How-To</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">How to Clean a Coffee Maker</h3>
+              <p class="text-gray-500 text-sm mt-2">Vinegar or descaler, glass vs thermal carafes, and how often to do it.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Cold brew is coarse coffee steeped in cold water for 12 to 24 hours, then strained twice. Start around 1 to 4 or 1 to 5 by weight for a concentrate, or about 1 to 8 for ready-to-drink, and adjust one variable at a time until it suits you.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Strain without squeezing, finish with a paper or cloth filter, and keep it sealed in the fridge, where concentrate commonly keeps for one to two weeks. No machine is required: a jar, a sieve and a filter make cold brew as good as any device.
+          </p>
+        </div>
+
+        <MoreInCategory category="Home Appliances" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>
