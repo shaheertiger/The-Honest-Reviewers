@@ -1,0 +1,696 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import TopPick from "../components/TopPick.astro";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Best Mattresses",
+    "url": "/best-mattress/"
+  },
+  {
+    "title": "Best Mattress for Side Sleepers",
+    "url": "/best-mattress-for-side-sleepers/"
+  },
+  {
+    "title": "Best Mattress for Back Pain",
+    "url": "/best-mattress-for-back-pain/"
+  },
+  {
+    "title": "Best Mattress Protectors",
+    "url": "/best-mattress-protector/"
+  },
+  {
+    "title": "Best Bed Sheets",
+    "url": "/best-bed-sheets/"
+  },
+  {
+    "title": "How to Clean a Mattress",
+    "url": "/how-to-clean-a-mattress/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-13", modified: "2026-12-13" });
+const title = "Mattress Sizes: Every Dimension and the Room Each One Needs";
+const description =
+  "A queen is 60 by 80 inches and a king is 76 by 80, but a California king is narrower and longer. Here is every size and the room it really needs.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.thehonestreviewers.com/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.thehonestreviewers.com/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Mattress Sizes",
+          item: "https://www.thehonestreviewers.com/mattress-sizes/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "What are the standard mattress sizes in inches?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In the US the standard nominal sizes are twin 38 by 75 inches, twin XL 38 by 80, full 54 by 75, queen 60 by 80, king 76 by 80 and California king 72 by 84. Real mattresses vary slightly by maker, often by up to an inch, so check the listing when fit is tight."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a California king bigger than a king?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A California king is 72 by 84 inches and a standard king is 76 by 80. The California king is four inches narrower and four inches longer, and the total surface area is almost the same. Choose the king for width and the California king for length."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between a twin and a twin XL?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only length. Both are 38 inches wide, but a twin is 75 inches long and a twin XL is 80. The twin XL suits tall teens, adults and college dorms, while the regular twin suits children, bunk beds and daybeds, which are usually built for that size."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a full the same as a double?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Full and double are two names for the same size, 54 by 75 inches. Full is the more common term in US stores today. It is a roomy bed for one adult but gives two people only 27 inches each, which most couples find tight over time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What size room do I need for a queen bed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A common rule of thumb is a room of at least about 10 by 10 feet for a queen, with 10 by 12 feet or more being more comfortable. The aim is to leave roughly 24 to 30 inches of walkway around the bed. Tape the footprint on the floor to check your own room."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are two twin XL mattresses the same as a king?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two twin XLs side by side measure 76 by 80 inches, the same as a standard king, which is how a split king works. It lets each partner choose their own firmness or use an adjustable base on their own side. The trade-off is a seam in the middle of the bed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do king sheets fit a California king?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not well. A king fitted sheet is too wide and too short for a California king, so it will bunch at the sides and may not stay on the corners. Buy bedding, protectors and toppers labeled for the exact size you own, and double check before ordering."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      description: description,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "The Honest Reviewers" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Bedroom & Sleep",
+    tags: [
+      "mattress sizes",
+      "mattress size chart",
+      "king vs california king",
+      "twin vs twin xl"
+    ],
+  }}
+  jsonLd={schema}
+  stickyCta={{
+    text: "See Our Top Mattress Picks",
+    link: "/best-mattress/",
+  }}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Size Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          Mattress Sizes, <span class="text-[#38BDF8]">Explained</span>
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          Six standard sizes, a chart of their real inch dimensions, and a plain answer on which one fits your room and the people sleeping in it.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#chart"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            Jump to the Size Chart
+          </a>
+          <a
+            href="#faq"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Jump to the FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Alex Rivers</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Home Improvement Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="9.4k" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#chart" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. The Size Chart</a>
+          <a href="#twin" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. Twin vs Twin XL</a>
+          <a href="#full-queen" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Full vs Queen</a>
+          <a href="#king" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. King vs California King</a>
+          <a href="#room" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Room Size</a>
+          <a href="#sleepers" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Sizing for Sleepers</a>
+          <a href="#before" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Before You Order</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          The six standard US mattress sizes are twin (38 by 75 inches), twin XL (38 by 80), full (54 by 75), queen (60 by 80), king (76 by 80) and California king (72 by 84). The one most people get wrong is the California king: it is not bigger than a king, it is four inches narrower and four inches longer. Pick the size first, then the bed: once you know what fits, our <a href="/best-mattress/">top rated mattresses</a> guide narrows down which mattress to buy in it. Below is the full chart, what each size feels like for one or two sleepers, and how much floor space each one needs.
+        </p>
+
+        <TopPick />
+
+        <div id="chart" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Mattress Size Chart: The Standard US Dimensions in Inches
+          </h2>
+
+          <p>
+            Every major mattress maker in the US sells the same six core sizes, and the nominal dimensions are close to universal. The table below lists the standard width and length of each, plus the surface area so you can see how the sizes actually compare. Area is the number that surprises people: a queen has noticeably more sleeping surface than a full, and a king and a California king are almost identical in total area even though they are shaped differently.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Size</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Width x Length (inches)</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Approx. feet</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Surface area (sq in)</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Best for</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Twin</td>
+                    <td class="px-4 py-4 text-gray-700">38 x 75</td>
+                    <td class="px-4 py-4 text-gray-700">3 ft 2 in x 6 ft 3 in</td>
+                    <td class="px-4 py-4 text-gray-700">2,850</td>
+                    <td class="px-4 py-4 text-gray-700">Kids, bunk beds, small guest rooms</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Twin XL</td>
+                    <td class="px-4 py-4 text-gray-700">38 x 80</td>
+                    <td class="px-4 py-4 text-gray-700">3 ft 2 in x 6 ft 8 in</td>
+                    <td class="px-4 py-4 text-gray-700">3,040</td>
+                    <td class="px-4 py-4 text-gray-700">Dorms, tall teens, one adult</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Full</td>
+                    <td class="px-4 py-4 text-gray-700">54 x 75</td>
+                    <td class="px-4 py-4 text-gray-700">4 ft 6 in x 6 ft 3 in</td>
+                    <td class="px-4 py-4 text-gray-700">4,050</td>
+                    <td class="px-4 py-4 text-gray-700">One adult who wants room</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Queen</td>
+                    <td class="px-4 py-4 text-gray-700">60 x 80</td>
+                    <td class="px-4 py-4 text-gray-700">5 ft x 6 ft 8 in</td>
+                    <td class="px-4 py-4 text-gray-700">4,800</td>
+                    <td class="px-4 py-4 text-gray-700">Most couples, master bedrooms</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">King</td>
+                    <td class="px-4 py-4 text-gray-700">76 x 80</td>
+                    <td class="px-4 py-4 text-gray-700">6 ft 4 in x 6 ft 8 in</td>
+                    <td class="px-4 py-4 text-gray-700">6,080</td>
+                    <td class="px-4 py-4 text-gray-700">Couples who want space, kids or pets in bed</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">California king</td>
+                    <td class="px-4 py-4 text-gray-700">72 x 84</td>
+                    <td class="px-4 py-4 text-gray-700">6 ft x 7 ft</td>
+                    <td class="px-4 py-4 text-gray-700">6,048</td>
+                    <td class="px-4 py-4 text-gray-700">Tall sleepers, long narrow rooms</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Treat these as nominal sizes rather than exact measurements. Real mattresses vary slightly by maker, often by half an inch to an inch, because foam compresses, covers are sewn differently and some brands round their spec sheets. A mattress that arrives rolled in a box can also take a day or two to reach its full size once it is unwrapped. If you are fitting a mattress into a built-in frame, a bunk bed or an alcove with no slack, check the exact dimensions on the maker's own listing rather than trusting the size name.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Width is the number that changes how a bed feels</h3>
+
+          <p>
+            Most adults fit within 75 inches of length, so for many people the size decision is really a width decision. Width is what decides whether two people can sleep without touching, whether a restless partner wakes you, and whether there is room for a child or a dog. Length matters mainly for people around six feet tall and over, and for anyone who sleeps with their feet hanging off the end.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Less common sizes you may see</h3>
+
+          <p>
+            A few makers sell in-between sizes. A full XL is a full that is five inches longer, roughly 54 by 80 inches. An Olympic queen is a queen that is about six inches wider, roughly 66 by 80. There are also split kings and split California kings, which are two narrower mattresses that sit side by side on one frame. These are useful in specific cases, but sheets, frames and toppers for them are harder to find, so most buyers are better served by one of the six standard sizes.
+          </p>
+        </div>
+
+        <div id="twin" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. Twin vs Twin XL: Five Inches of Length Is the Whole Difference
+          </h2>
+
+          <p>
+            A twin and a twin XL are the same width, 38 inches. The only difference is length: a twin is 75 inches long and a twin XL is 80 inches long. Those five inches matter more than they sound, because 75 inches is six feet three inches, which is tight for a tall teenager or an adult once a pillow takes up the top of the bed.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">When a regular twin is the right call</h3>
+
+          <p>
+            A twin suits young children, bunk beds, daybeds and trundle beds, and small guest rooms where floor space is the limit. Most bunk bed and daybed frames are built for a standard twin, so a twin XL simply will not fit. A twin is also the cheapest size to buy and to dress, because twin sheets and comforters are the most widely stocked.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">When to step up to a twin XL</h3>
+
+          <p>
+            A twin XL is the standard size in many college dorms, which is why twin XL sheets appear in back-to-school sales every summer. It is also the better choice for a teenager who is still growing, or for a single adult in a small room who wants a narrow bed without their feet hitting the end. If you are buying for a child who will keep the bed into their teens, a twin XL can save you a second purchase later, provided the frame you choose is built for it.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Two twin XLs make a king</h3>
+
+          <p>
+            Put two twin XL mattresses side by side and you get 76 by 80 inches, which is exactly a standard king. That is how a split king works, and it is the reason some couples with very different firmness preferences buy two twin XLs on a king frame. Each person gets their own mattress, and with an adjustable base each side can be raised on its own. The trade-off is a seam down the middle, which some people notice and some never do.
+          </p>
+        </div>
+
+        <div id="full-queen" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. Full vs Queen: Why Queen Is the Default for Couples
+          </h2>
+
+          <p>
+            A full, sometimes still sold as a double, is 54 inches wide and 75 inches long. A queen is 60 inches wide and 80 inches long. Six inches of width and five of length do not sound like much, but together they give a queen roughly 750 more square inches of sleeping surface, close to a fifth more than a full.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">A full is a roomy bed for one</h3>
+
+          <p>
+            For a single adult, a full is a comfortable step up from a twin. You can sprawl, turn over without hitting the edge, and share the bed with a small pet. It also fits rooms that would feel crowded with a queen, such as a small apartment bedroom or a guest room that doubles as an office. The main drawback is length: at 75 inches, a full is the same length as a twin, so it is short for anyone over about six feet.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">A full is tight for two adults</h3>
+
+          <p>
+            Split between two people, a full gives each sleeper 27 inches of width, which is narrower than a twin. Many couples manage on a full for a while, especially early on, but most find it crowded once one partner moves around at night or the bed gets a pet. If two adults sleep in the bed every night, a queen is the more comfortable minimum.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Why the queen is the most popular size</h3>
+
+          <p>
+            A queen gives each of two sleepers 30 inches of width and gives tall people five extra inches of length over a full. It also fits most standard bedrooms with room left for nightstands and a walkway, which is why it is the size retailers stock most and the size most mattress reviews, ours included, quote prices in. Queen sheets, duvets and frames are everywhere, so it is the easiest size to dress and replace. If you are unsure what to buy for a primary bedroom, a queen is the safe answer.
+          </p>
+        </div>
+
+        <div id="king" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. King vs California King: Wider or Longer, Not Bigger
+          </h2>
+
+          <p>
+            This is the comparison that trips up the most buyers. A standard king, sometimes called an Eastern king, is 76 inches wide and 80 inches long. A California king is 72 inches wide and 84 inches long. So the California king is four inches narrower and four inches longer. In total area they are almost the same: 6,080 square inches for the king and 6,048 for the California king.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Choose a standard king for width</h3>
+
+          <p>
+            A king gives each of two sleepers 38 inches of width, the same as having a twin each. That makes it the best size for couples who want to stop bumping into each other, for parents whose children climb in at night, and for anyone who shares the bed with a large dog. It is also the more common of the two, so frames, headboards, sheets and toppers in king are easier to find and usually cost less than California king versions.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Choose a California king for length</h3>
+
+          <p>
+            A California king makes sense for people who are tall enough that 80 inches leaves their feet near the edge. As a rough guide, if you are well over six feet tall, or you sleep with a pillow propped high and slide down the bed, those four extra inches make a real difference. It can also suit long, narrow rooms, where four fewer inches of width can be what leaves enough space to walk past the bed.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">They are not interchangeable</h3>
+
+          <p>
+            King and California king sheets, frames and mattress protectors do not swap. A king fitted sheet will be loose at the sides and short at the ends on a California king, and a California king frame will leave a king mattress hanging over the head and foot. Decide on one before buying the frame and bedding, and double check the size label when ordering a <a href="/best-mattress-protector/">best mattress protector</a> or sheets, because the two names are easy to confuse in a hurry.
+          </p>
+        </div>
+
+        <div id="room" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. What Size Mattress Fits Your Room: Leave Space to Walk
+          </h2>
+
+          <p>
+            A mattress that technically fits a room can still make it feel cramped. The usual rule of thumb from interior designers is to leave around 24 to 30 inches of clear floor on each side of the bed you walk around, and at the foot if that is a walkway. That space is what lets you make the bed, open drawers and get past without turning sideways. It is a guideline rather than a rule, but it is a good starting point.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattress</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Commonly suggested minimum room</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">More comfortable room</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Twin / Twin XL</td>
+                    <td class="px-4 py-4 text-gray-700">About 7 x 10 ft</td>
+                    <td class="px-4 py-4 text-gray-700">About 9 x 10 ft</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Full</td>
+                    <td class="px-4 py-4 text-gray-700">About 10 x 10 ft</td>
+                    <td class="px-4 py-4 text-gray-700">About 10 x 12 ft</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Queen</td>
+                    <td class="px-4 py-4 text-gray-700">About 10 x 10 ft</td>
+                    <td class="px-4 py-4 text-gray-700">About 10 x 12 ft or larger</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">King</td>
+                    <td class="px-4 py-4 text-gray-700">About 12 x 12 ft</td>
+                    <td class="px-4 py-4 text-gray-700">About 12 x 14 ft or larger</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">California king</td>
+                    <td class="px-4 py-4 text-gray-700">About 12 x 12 ft</td>
+                    <td class="px-4 py-4 text-gray-700">About 12 x 14 ft, longer rooms suit it best</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            These room sizes are general guidance, not building code, and real rooms have doors, closets, radiators and windows that change the picture. The best test is to measure. Mark the mattress size on the floor with painter's tape, add the frame, which usually adds a few inches on each side and more with a big headboard, then place your nightstands and dresser and walk around it. If you have to squeeze past anything, the bed is too big for the room.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Remember the frame and headboard</h3>
+
+          <p>
+            The mattress dimensions are only the starting point. A platform frame with a wide rim, a sleigh bed or a thick upholstered headboard can add several inches to the length and width of the footprint. Check the frame's outer dimensions on its listing, not just the mattress size it is designed to hold.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Check doors and stairs too</h3>
+
+          <p>
+            A rolled mattress in a box is easy to carry, but a traditional innerspring or hybrid that arrives flat can be awkward on narrow stairs and tight corners, and a king is rigid and wide. If you live up a tight staircase, measure the narrowest point and ask the retailer how the mattress ships before you order.
+          </p>
+        </div>
+
+        <div id="sleepers" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Sizing for Sleepers: Couples, Kids, Pets and Tall People
+          </h2>
+
+          <p>
+            Room size sets the upper limit. The people, and animals, who share the bed decide what size you actually need within that limit. A useful way to think about it is width per sleeper: a twin gives one person 38 inches, a queen gives each of two people 30 inches, and a king gives each of two people 38 inches.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Couples</h3>
+
+          <p>
+            For two adults, a queen is the practical minimum and a king is the comfortable option. If either partner is a restless sleeper, runs hot, or has a different schedule, the extra width of a king does more than any feature in the mattress itself to keep you from disturbing each other. Motion isolation also depends on the mattress type, which our <a href="/memory-foam-vs-hybrid-mattress/">memory foam vs hybrid mattress</a> comparison covers; if you are new to coil-and-foam beds, our explainer on <a href="/what-is-a-hybrid-mattress/">what is a hybrid mattress</a> covers how pocketed coils limit motion. Width is still the simplest fix.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Kids and teens</h3>
+
+          <p>
+            A twin suits most children. For a growing teenager, a twin XL or a full avoids buying again in a few years. A full is also a good choice for a guest room that occasionally hosts two people, as long as they are happy to share a smaller bed for a night or two.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Pets and co-sleeping children</h3>
+
+          <p>
+            A dog can take up a surprising amount of a bed. If a pet or a young child regularly sleeps with you, size up: a queen that is fine for two adults can feel crowded with a third body in it, and a king is the size that leaves everyone some space.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Tall sleepers</h3>
+
+          <p>
+            Anyone around six feet tall or more should skip the 75-inch sizes, the twin and the full, if they can. A twin XL, queen or king gives 80 inches, and a California king gives 84. If you are a side sleeper looking at size and feel together, our <a href="/best-mattress-for-side-sleepers/">best mattress for side sleepers</a> guide covers which builds keep shoulders and hips comfortable.
+          </p>
+        </div>
+
+        <div id="before" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Before You Order: Depth, Sheets, Frames and the Rest
+          </h2>
+
+          <p>
+            Once you know the width and length, a few smaller details decide whether the new mattress fits your life as well as your room. None of them is complicated, but each one causes returns when it is missed.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Mattress depth and sheets</h3>
+
+          <p>
+            Mattress size names say nothing about thickness. Many modern mattresses are somewhere around 10 to 14 inches deep, and some pillow-top and luxury hybrids are deeper still. Deep mattresses need deep-pocket fitted sheets, so check the pocket depth on the sheet listing against the mattress height on the maker's spec. Our <a href="/best-bed-sheets/">best bed sheets</a> guide flags pocket depth for each set.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Frames and foundations</h3>
+
+          <p>
+            Check that your frame or foundation is the same nominal size as the mattress and that it gives the support the maker asks for. Many mattress warranties specify slat spacing or require a center support rail for queen sizes and larger. Read the warranty terms before you buy a new frame, because a frame that does not meet them can void the coverage.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Toppers, protectors and bedding</h3>
+
+          <p>
+            Buy accessories in the same size name as the mattress, and pay attention to king versus California king. A protector keeps the mattress clean and is often required to keep a warranty valid for stains. If you are keeping an older mattress and only want to change its feel, one of our <a href="/best-mattress-topper/">best mattress toppers</a> picks in the right size is a cheaper fix than a new bed.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Size affects price</h3>
+
+          <p>
+            Larger sizes cost more, and the gap between a queen and a king is usually meaningful for the same model. Prices vary widely by brand and change often during sales, so compare the exact size you need. Our <a href="/mattress-prices-and-deals/">mattress deals</a> page tracks when the major sales tend to happen, and our guide to <a href="/best-mattress-brands/">mattress brands</a> explains which makers are worth comparing.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            8. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Assuming a California king is bigger</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A California king is four inches narrower and four inches longer than a standard king, and the two have almost the same surface area. If width matters to you, for a partner, a child or a dog, the standard king is the roomier bed. Buy a California king only if you need the extra length.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying a full for two adults</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A full gives each of two people just 27 inches of width, which is less than a twin. Many couples find it workable for a while but crowded for the long term, especially with a restless sleeper. If two adults sleep in the bed every night, a queen is the realistic minimum.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Measuring the mattress but not the frame</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Frames and headboards add inches to the footprint, sometimes several on each side. A queen mattress can fit a room while a queen sleigh bed does not. Measure the outer dimensions of the frame you plan to use, then tape the full footprint on the floor and walk around it.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Ignoring mattress depth when buying sheets</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Size names cover width and length, not thickness. A deep hybrid can be too tall for standard fitted sheets, which then pop off the corners at night. Check the mattress height on the maker's listing and buy sheets whose pocket depth is a little deeper than that.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying a twin for a growing teen</h3>
+              <p class="text-gray-700 text-sm m-0">
+                At 75 inches, a regular twin is short for a tall teenager and for most adults. If the bed needs to last through the teen years, a twin XL or a full gives more length or width for a modest step up in price, and saves a second purchase later.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            9. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What are the standard mattress sizes in inches?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                In the US the standard nominal sizes are twin 38 by 75 inches, twin XL 38 by 80, full 54 by 75, queen 60 by 80, king 76 by 80 and California king 72 by 84. Real mattresses vary slightly by maker, often by up to an inch, so check the listing when fit is tight.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a California king bigger than a king?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                No. A California king is 72 by 84 inches and a standard king is 76 by 80. The California king is four inches narrower and four inches longer, and the total surface area is almost the same. Choose the king for width and the California king for length.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the difference between a twin and a twin XL?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Only length. Both are 38 inches wide, but a twin is 75 inches long and a twin XL is 80. The twin XL suits tall teens, adults and college dorms, while the regular twin suits children, bunk beds and daybeds, which are usually built for that size.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a full the same as a double?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes. Full and double are two names for the same size, 54 by 75 inches. Full is the more common term in US stores today. It is a roomy bed for one adult but gives two people only 27 inches each, which most couples find tight over time.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What size room do I need for a queen bed?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A common rule of thumb is a room of at least about 10 by 10 feet for a queen, with 10 by 12 feet or more being more comfortable. The aim is to leave roughly 24 to 30 inches of walkway around the bed. Tape the footprint on the floor to check your own room.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Are two twin XL mattresses the same as a king?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Two twin XLs side by side measure 76 by 80 inches, the same as a standard king, which is how a split king works. It lets each partner choose their own firmness or use an adjustable base on their own side. The trade-off is a seam in the middle of the bed.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Do king sheets fit a California king?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Not well. A king fitted sheet is too wide and too short for a California king, so it will bunch at the sides and may not stay on the corners. Buy bedding, protectors and toppers labeled for the exact size you own, and double check before ordering.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/best-mattress/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Mattresses</h3>
+              <p class="text-gray-500 text-sm mt-2">Our top rated mattresses across foam, hybrid and innerspring builds.</p>
+            </a>
+            <a href="/best-mattress-brands/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Brands</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Mattress Brands</h3>
+              <p class="text-gray-500 text-sm mt-2">Which mattress brands are worth shortlisting and what each does best.</p>
+            </a>
+            <a href="/best-mattress-topper/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Mattress Toppers</h3>
+              <p class="text-gray-500 text-sm mt-2">Change the feel of a bed you already own without replacing it.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            For most couples a queen is the right size and a king is the comfortable upgrade; for one adult a full or twin XL is plenty. The California king is the size for tall sleepers, not the biggest bed. Measure your room, tape the footprint, and leave space to walk.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Once the size is settled, the next decision is the mattress itself. Our guide to the best mattresses compares foam, hybrid and innerspring picks, all available in every standard size.
+          </p>
+        </div>
+
+        <MoreInCategory category="Bedroom & Sleep" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>
