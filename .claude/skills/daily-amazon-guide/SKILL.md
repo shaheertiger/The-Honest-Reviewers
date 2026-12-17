@@ -147,7 +147,22 @@ These come from the analysis of the Nov 6-17 traffic jump: what made it, and wha
      on the guide's exact keyword (tags[0]), plus to its sibling articles and 1-2 related
      winter pages; add the three articles to the guide's related grid (the guide is outside
      the top 40, so it may be edited). Run `structure-check.mjs` on the guide afterwards.
-   - Winner links (0.10) and positions 4-10 fixes stay as they are.
+   - Winner links (0.10) and positions 4-10 fixes stay as they are, unless rule 0.13 moves their budget.
+
+13. **Learn every day: cut what does not work, multiply what does** (owner, Dec 17). Before any other
+   work, run `node scripts/bing-learn.mjs` and read `docs/bing-learnings.md`:
+   - The script rebuilds every change from git, measures it on Bing against the site trend, scores each tactic
+     (MULTIPLY / KEEP / SLOW / CUT / WAIT) and ranks the page features Bing rewards here.
+   - Set today's budget from the doc's "Today's budget" table, moving at most one step a day (+20% for MULTIPLY,
+     −20% for SLOW, halve for CUT, hold for KEEP/WAIT; caps and floors are in the doc). Copy what the biggest
+     movers had in common; drop what the fallers had.
+   - Roll out feature learnings slowly: a 5-page test first (commit body line `Tactic: <name>`), then 10-20 pages a
+     day only after the test scores MULTIPLY. Owner rules 0.1-0.12 still bind every test.
+   - **Commit-message conventions the script reads** (keep them exactly): winner links start with `Winners:`;
+     positions 4-10 fixes start with `Position fixes:`; supporting articles say `supporting` in the subject; any other
+     experiment adds a body line `Tactic: <name>`. Commit each tactic separately so each change is measured.
+   - Commit `docs/bing-learnings.md` and `content/experiments/*.json` with the run, add one dated journal line saying
+     what changed in the budget and why, and put the scoreboard and budget in the report.
 
 ## 1. Pull 7 days of traffic from Vercel
 

@@ -1,0 +1,81 @@
+# Bing learnings: cut what does not work, multiply what does
+
+Owner instruction (Dec 17, 2026): every daily run learns what Bing rewards on this site and applies it across the
+site slowly. This file is the memory of that loop. The section between the AUTO markers is rewritten every run by
+`node scripts/bing-learn.mjs`; everything outside it is written by hand and kept.
+
+## How the loop works (every daily run, before any other work)
+
+1. `node scripts/bing-learn.mjs` rebuilds every change since Dec 6 from git (by commit-message convention, see
+   SKILL.md rule 0.13), measures each one against its page's previous 4 weeks on Bing, divides by the site-wide trend,
+   and scores each tactic: **MULTIPLY**, **KEEP**, **SLOW**, **CUT** or **WAIT** (fewer than 5 changes with 2+ Bing
+   weeks after them). It also ranks page features by how strongly they go with clicks, CTR and position.
+2. Read the scoreboard and set today's effort from yesterday's budget (below), moving **at most one step per day**:
+   - MULTIPLY: +20% (winner links +10, fixes +1, articles +1), up to the caps.
+   - KEEP or WAIT: hold.
+   - SLOW: −20%.
+   - CUT: halve; after 3 CUT runs in a row, stop the tactic and say so in the report.
+   Caps: 80 winner links, 6 fixes, 5 articles a day. Floors: 20 links, 1 fix, 0 articles.
+3. Feature learnings roll out the same slow way. A feature at +0.2 or more becomes a **test** on 5 pages (commit body
+   line `Tactic: <name>`). When the test scores MULTIPLY it rolls out at 10-20 pages a day; SLOW or CUT stops it.
+   Correlation alone is never enough to change the whole site, and no test may break an owner rule (frozen top 40,
+   14-day title rule, no untrue testing claims).
+4. Inside each tactic, copy the details of the biggest movers (anchor wording, host type, fix type) and drop the details
+   of the pages that fell.
+5. Log today's decisions in the journal below (one dated line), and put the scoreboard and any budget change in the
+   report.
+
+## Today's budget
+
+| Tactic | Budget | Since |
+|---|---|---|
+| winner_links | ~50 in-paragraph links, 5-6 winners | Dec 7 |
+| position_fix | 4 pages | Dec 7 |
+| supporting | 3 articles for 1 guide | Dec 7 |
+| title_year (test) | 5 pages | queued for Dec 18 |
+
+## Journal
+
+- **Dec 17**: loop set up. Bing weekly page data runs to Dec 11, so none of the 257 changes since Dec 6 has 2 weeks
+  of Bing data after it yet; first tactic verdicts are expected around Dec 20-25. All tactics hold. What Bing likes
+  already: inbound in-paragraph links go with clicks far more than anything else (+0.70), which backs winner links as
+  the main tactic. Year in title (+0.36 CTR) and a leading number (+0.34 CTR) go with higher CTR; 60 best- guides lack
+  a year, so queue a 5-page `title_year` test (non-frozen guides at positions 4-10, titles untouched for 14+ days).
+  Long bodies and question slugs go with fewer clicks per page; question articles stay as support for guides (judged
+  by the guide's lift), not as click earners themselves.
+
+<!-- AUTO:START -->
+## Scoreboard (auto, 2026-12-17; Bing weekly data through 2026-12-11)
+
+Each change is compared with its page's 4 weeks before it, from the first Bing week that starts 7+ days after it, and divided by the site-wide trend over the same weeks. A lift of +0% means the page only moved with the site.
+
+| Tactic | Changes | Measured (2+ wks) | Early (1 wk) | Too early | Median click lift | Median impression lift | Median position gain | Call |
+|---|---|---|---|---|---|---|---|---|
+| supporting | 160 | 0 | 0 | 160 | – | – | – | **WAIT**: only 0 fully measured (need 5 with 2+ weeks after) |
+| winner_links | 65 | 0 | 0 | 65 | – | – | – | **WAIT**: only 0 fully measured (need 5 with 2+ weeks after) |
+| position_fix | 32 | 0 | 0 | 32 | – | – | – | **WAIT**: only 0 fully measured (need 5 with 2+ weeks after) |
+
+### Biggest movers so far
+
+| Date | Tactic | Page | Clicks/wk before → after | Click lift vs site | Position |
+|---|---|---|---|---|---|
+
+## What Bing likes on this site (auto, 126 pages with 100+ impressions in the last 4 weeks)
+
+Rank correlation (−1 to +1) of each page feature with clicks, CTR and position (+ = better). Above +0.2 is a real signal on this sample; under ±0.1 is noise. Correlation is not proof: test before rolling a feature out site-wide.
+
+| Feature | Clicks | CTR | Position |
+|---|---|---|---|
+| pages linking in-paragraph | 0.70 | 0.17 | 0.27 |
+| pages linking anywhere | 0.65 | 0.10 | 0.27 |
+| year in title | 0.21 | 0.36 | 0.05 |
+| title starts with a number | 0.20 | 0.34 | 0.12 |
+| "Tested" in title | 0.11 | 0.29 | 0.11 |
+| tables | -0.03 | 0.07 | -0.04 |
+| H2 sections | -0.08 | -0.03 | -0.19 |
+| vs slug | -0.19 | 0.25 | -0.09 |
+| FAQ entries | -0.20 | 0.08 | -0.09 |
+| title length | -0.22 | -0.04 | -0.13 |
+| question/how-to slug | -0.29 | 0.01 | -0.12 |
+| body words | -0.35 | -0.23 | -0.22 |
+<!-- AUTO:END -->
