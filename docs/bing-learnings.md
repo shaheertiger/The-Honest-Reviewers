@@ -45,7 +45,7 @@ site slowly. This file is the memory of that loop. The section between the AUTO 
   by the guide's lift), not as click earners themselves.
 
 <!-- AUTO:START -->
-## Scoreboard (auto, 2026-12-17; Bing weekly data through 2026-12-11)
+## Scoreboard (auto, 2026-12-18; Bing weekly data through 2026-12-11)
 
 Each change is compared with its page's 4 weeks before it, from the first Bing week that starts 7+ days after it, and divided by the site-wide trend over the same weeks. A lift of +0% means the page only moved with the site.
 
@@ -74,8 +74,8 @@ Rank correlation (−1 to +1) of each page feature with clicks, CTR and position
 | tables | -0.03 | 0.07 | -0.04 |
 | H2 sections | -0.08 | -0.03 | -0.19 |
 | vs slug | -0.19 | 0.25 | -0.09 |
-| FAQ entries | -0.20 | 0.08 | -0.09 |
+| FAQ entries | -0.20 | 0.08 | -0.10 |
 | title length | -0.22 | -0.04 | -0.13 |
-| question/how-to slug | -0.29 | 0.01 | -0.12 |
+| question/how-to slug | -0.30 | 0.02 | -0.13 |
 | body words | -0.35 | -0.23 | -0.22 |
 <!-- AUTO:END -->
