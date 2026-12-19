@@ -47,6 +47,14 @@ site slowly. This file is the memory of that loop. The section between the AUTO 
   53 winner links (8 winners), 4 positions fixes, 3 supporting articles (best-solar-generator). Started the `title_year` test
   on the only 4 eligible pages (best- guides with Bing impressions, no year, title untouched 14+ days); only the title
   changed so the result is clean. In-paragraph inbound links stay the strongest signal (+0.71 with clicks).
+- **Dec 19**: Bing page data still ends with the week of Dec 11 (site totals reach Dec 17: about 190 clicks/day,
+  flat), so every tactic stays WAIT and the budget holds. Early read from Vercel (not used for calls yet, one week
+  only): winners linked Dec 13-14 rose, ice melt 34 -> 84 visitors, natural gas generator 68 -> 108, dual fuel
+  inverter 47 -> 73, while site visitors fell 6%; Dec 15 winners were mixed (solar power bank and garage floor epoxy
+  up, generac cost and oil-out-of-concrete down). "best ceiling paint" (linked Dec 15) reached 10 Bing clicks in the
+  newest query week. Today: 42 winner links to 6 winter pages (copying the winter outage/heating pattern of the
+  risers), 3 positions fixes (buzz cut, exterior wall sealer, leaf vacuum), 3 articles for best-air-mattress
+  (no winter guide with demand was left unworked this week) plus 10 paragraph links to that guide.
 
 <!-- AUTO:START -->
 ## Scoreboard (auto, 2026-12-19; Bing weekly data through 2026-12-11)
@@ -55,9 +63,9 @@ Each change is compared with its page's 4 weeks before it, from the first Bing w
 
 | Tactic | Changes | Measured (2+ wks) | Early (1 wk) | Too early | Median click lift | Median impression lift | Median position gain | Call |
 |---|---|---|---|---|---|---|---|---|
-| supporting | 161 | 0 | 0 | 161 | – | – | – | **WAIT**: only 0 fully measured (need 5 with 2+ weeks after) |
-| winner_links | 73 | 0 | 0 | 73 | – | – | – | **WAIT**: only 0 fully measured (need 5 with 2+ weeks after) |
-| position_fix | 36 | 0 | 0 | 36 | – | – | – | **WAIT**: only 0 fully measured (need 5 with 2+ weeks after) |
+| supporting | 162 | 0 | 0 | 162 | – | – | – | **WAIT**: only 0 fully measured (need 5 with 2+ weeks after) |
+| winner_links | 78 | 0 | 0 | 78 | – | – | – | **WAIT**: only 0 fully measured (need 5 with 2+ weeks after) |
+| position_fix | 39 | 0 | 0 | 39 | – | – | – | **WAIT**: only 0 fully measured (need 5 with 2+ weeks after) |
 | title_year | 4 | 0 | 0 | 4 | – | – | – | **WAIT**: only 0 fully measured (need 5 with 2+ weeks after) |
 
 ### Biggest movers so far
@@ -71,16 +79,16 @@ Rank correlation (−1 to +1) of each page feature with clicks, CTR and position
 
 | Feature | Clicks | CTR | Position |
 |---|---|---|---|
-| pages linking in-paragraph | 0.71 | 0.16 | 0.27 |
-| pages linking anywhere | 0.67 | 0.09 | 0.27 |
-| title starts with a number | 0.19 | 0.27 | 0.10 |
+| pages linking in-paragraph | 0.71 | 0.17 | 0.27 |
+| pages linking anywhere | 0.67 | 0.10 | 0.27 |
+| title starts with a number | 0.21 | 0.30 | 0.14 |
 | year in title | 0.18 | 0.36 | 0.06 |
 | "Tested" in title | 0.11 | 0.24 | 0.12 |
 | tables | -0.03 | 0.07 | -0.04 |
 | H2 sections | -0.08 | -0.03 | -0.19 |
 | vs slug | -0.19 | 0.25 | -0.09 |
-| FAQ entries | -0.21 | 0.09 | -0.09 |
-| title length | -0.25 | -0.05 | -0.17 |
+| FAQ entries | -0.22 | 0.08 | -0.11 |
+| title length | -0.27 | -0.07 | -0.19 |
 | question/how-to slug | -0.30 | 0.02 | -0.13 |
-| body words | -0.35 | -0.23 | -0.22 |
+| body words | -0.35 | -0.23 | -0.23 |
 <!-- AUTO:END -->
