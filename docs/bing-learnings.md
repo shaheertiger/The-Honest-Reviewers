@@ -49,7 +49,7 @@ site slowly. This file is the memory of that loop. The section between the AUTO 
   changed so the result is clean. In-paragraph inbound links stay the strongest signal (+0.71 with clicks).
 
 <!-- AUTO:START -->
-## Scoreboard (auto, 2026-12-18; Bing weekly data through 2026-12-11)
+## Scoreboard (auto, 2026-12-19; Bing weekly data through 2026-12-11)
 
 Each change is compared with its page's 4 weeks before it, from the first Bing week that starts 7+ days after it, and divided by the site-wide trend over the same weeks. A lift of +0% means the page only moved with the site.
 
@@ -75,12 +75,12 @@ Rank correlation (−1 to +1) of each page feature with clicks, CTR and position
 | pages linking anywhere | 0.67 | 0.09 | 0.27 |
 | title starts with a number | 0.19 | 0.27 | 0.10 |
 | year in title | 0.18 | 0.36 | 0.06 |
-| "Tested" in title | 0.12 | 0.24 | 0.12 |
+| "Tested" in title | 0.11 | 0.24 | 0.12 |
 | tables | -0.03 | 0.07 | -0.04 |
 | H2 sections | -0.08 | -0.03 | -0.19 |
 | vs slug | -0.19 | 0.25 | -0.09 |
 | FAQ entries | -0.21 | 0.09 | -0.09 |
 | title length | -0.25 | -0.05 | -0.17 |
-| question/how-to slug | -0.29 | 0.01 | -0.12 |
+| question/how-to slug | -0.30 | 0.02 | -0.13 |
 | body words | -0.35 | -0.23 | -0.22 |
 <!-- AUTO:END -->
