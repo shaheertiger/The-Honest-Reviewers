@@ -66,39 +66,61 @@ site slowly. This file is the memory of that loop. The section between the AUTO 
   watts to amps, window sill, mini split), 3 articles for best-electric-space-heater (winter) plus 9 paragraph links
   to that guide.
 
+- **Dec 21**: Bing page data now runs through the week of Dec 18, so early partial reads exist but no change has 2
+  full weeks after it, so every tactic stays WAIT and the budget holds. Partial medians (page vs its 4 prior weeks,
+  site-trend adjusted): position fixes +18% clicks (+101% impressions), winner links +4%, supporting -6%. If the
+  position-fix lead holds once measured it is the first MULTIPLY candidate. Site clicks Dec 13-19: 1,222 (-11%).
+  Today: 48 winner links to 6 winter/all-season pages (EGO snow blower, where to buy kerosene, dual fuel generator
+  reviews, outdoor faucet freeze protection, lamp oil, heat pump dryers), 4 positions fixes without title changes
+  (where to buy kerosene, lamp oil, best snow blower, cordless snow shovel), 3 brand articles for
+  best-humidifier-for-bedroom (Levoit, Vicks, Canopy) plus 9 paragraph links to that guide.
+
 <!-- AUTO:START -->
-## Scoreboard (auto, 2026-12-20; Bing weekly data through 2026-12-11)
+## Scoreboard (auto, 2026-12-21; Bing weekly data through 2026-12-18)
 
 Each change is compared with its page's 4 weeks before it, from the first Bing week that starts 7+ days after it, and divided by the site-wide trend over the same weeks. A lift of +0% means the page only moved with the site.
 
 | Tactic | Changes | Measured (2+ wks) | Early (1 wk) | Too early | Median click lift | Median impression lift | Median position gain | Call |
 |---|---|---|---|---|---|---|---|---|
-| supporting | 162 | 0 | 0 | 162 | – | – | – | **WAIT**: only 0 fully measured (need 5 with 2+ weeks after) |
-| winner_links | 78 | 0 | 0 | 78 | – | – | – | **WAIT**: only 0 fully measured (need 5 with 2+ weeks after) |
-| position_fix | 39 | 0 | 0 | 39 | – | – | – | **WAIT**: only 0 fully measured (need 5 with 2+ weeks after) |
+| supporting | 163 | 0 | 148 | 15 | -6% | -15% | 0.2 | **WAIT**: only 0 fully measured (need 5 with 2+ weeks after) |
+| winner_links | 84 | 0 | 30 | 54 | +4% | -13% | 0.2 | **WAIT**: only 0 fully measured (need 5 with 2+ weeks after) |
+| position_fix | 43 | 0 | 10 | 33 | +18% | +101% | -0.2 | **WAIT**: only 0 fully measured (need 5 with 2+ weeks after) |
 | title_year | 4 | 0 | 0 | 4 | – | – | – | **WAIT**: only 0 fully measured (need 5 with 2+ weeks after) |
 
 ### Biggest movers so far
 
 | Date | Tactic | Page | Clicks/wk before → after | Click lift vs site | Position |
 |---|---|---|---|---|---|
+| 2026-12-06 | supporting | best-basement-waterproofing-systems | 1.8 → 7.0 | +281% | 6.7 → 5.0 |
+| 2026-12-10 | position_fix | best-power-bank-for-travel | 2.8 → 7.0 | +180% | 4.4 → 4.0 |
+| 2026-12-11 | winner_links | best-power-bank-for-travel | 2.8 → 7.0 | +180% | 4.4 → 4.0 |
+| 2026-12-06 | supporting | best-laptop-power-bank | 1.8 → 3.0 | +91% | 5.6 → 4.0 |
+| 2026-12-06 | supporting | best-ceiling-paint | 14.0 → 20.0 | +84% | 4.3 → 4.0 |
+| 2026-12-06 | supporting | best-ceiling-paint | 14.0 → 20.0 | +84% | 4.3 → 4.0 |
+| 2026-12-06 | supporting | best-ceiling-paint | 14.0 → 20.0 | +84% | 4.3 → 4.0 |
+| 2026-12-06 | supporting | best-ceiling-paint | 14.0 → 20.0 | +84% | 4.3 → 4.0 |
+| 2026-12-06 | supporting | best-exterior-wood-sealer | 7.3 → 0.0 | -84% | 5.0 → – |
+| 2026-12-06 | supporting | best-self-propelled-lawn-mower | 12.8 → 0.0 | -90% | 4.8 → – |
+| 2026-12-06 | supporting | best-gas-generator | 14.0 → 0.0 | -91% | 4.0 → – |
+| 2026-12-07 | winner_links | best-gas-generator | 14.0 → 0.0 | -91% | 4.0 → – |
+| 2026-12-08 | supporting | best-gas-generator | 14.0 → 0.0 | -91% | 4.0 → – |
 
-## What Bing likes on this site (auto, 126 pages with 100+ impressions in the last 4 weeks)
+## What Bing likes on this site (auto, 125 pages with 100+ impressions in the last 4 weeks)
 
 Rank correlation (−1 to +1) of each page feature with clicks, CTR and position (+ = better). Above +0.2 is a real signal on this sample; under ±0.1 is noise. Correlation is not proof: test before rolling a feature out site-wide.
 
 | Feature | Clicks | CTR | Position |
 |---|---|---|---|
-| pages linking in-paragraph | 0.71 | 0.17 | 0.27 |
-| pages linking anywhere | 0.67 | 0.10 | 0.27 |
-| title starts with a number | 0.21 | 0.30 | 0.14 |
-| year in title | 0.18 | 0.36 | 0.06 |
-| "Tested" in title | 0.12 | 0.24 | 0.12 |
-| tables | -0.03 | 0.07 | -0.04 |
-| H2 sections | -0.08 | -0.03 | -0.19 |
-| vs slug | -0.19 | 0.25 | -0.09 |
-| FAQ entries | -0.22 | 0.08 | -0.11 |
-| title length | -0.27 | -0.07 | -0.19 |
-| question/how-to slug | -0.29 | 0.01 | -0.12 |
-| body words | -0.35 | -0.23 | -0.23 |
+| pages linking in-paragraph | 0.65 | 0.06 | 0.23 |
+| pages linking anywhere | 0.62 | 0.01 | 0.23 |
+| title starts with a number | 0.15 | 0.36 | 0.16 |
+| year in title | 0.13 | 0.34 | 0.06 |
+| "Tested" in title | 0.11 | 0.18 | 0.05 |
+| tables | -0.04 | 0.09 | 0.01 |
+| H2 sections | -0.07 | -0.05 | -0.14 |
+| FAQ entries | -0.21 | 0.02 | -0.15 |
+| vs slug | -0.23 | 0.15 | -0.09 |
+| title length | -0.23 | -0.08 | -0.19 |
+| body words | -0.31 | -0.24 | -0.16 |
+| question/how-to slug | -0.41 | -0.13 | -0.21 |
 <!-- AUTO:END -->
