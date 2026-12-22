@@ -164,6 +164,29 @@ These come from the analysis of the Nov 6-17 traffic jump: what made it, and wha
    - Commit `docs/bing-learnings.md` and `content/experiments/*.json` with the run, add one dated journal line saying
      what changed in the budget and why, and put the scoreboard and budget in the report.
 
+14. **Money articles only: 6 Amazon buyer's guides a day** (owner, Dec 22: "NOW START WRITING STRICTLY MONEY
+   ARTICLES AND ONLY PRODUCTS FROM AMAZON FOR KEYWORD RESEARCH PULL FROM BING", "DAILY RUN ONLY DO THIS", "make it 6
+   articles daily"). This replaces rules 0.8, 0.10, 0.12 and the budget part of 0.13 until the owner says otherwise.
+   The daily run does ONLY this:
+   - **Keyword research from Bing only.** Pull fresh Bing data (`node scripts/bing-report.mjs`) and Vercel traffic for
+     the report, then find 6 "best X" product keywords with Bing demand (`node scripts/bing-keyword-volume.mjs "<X>"
+     "best <X>"`; the head term or its "best" form must show Bing searches) that no page owns (no slug, no page with
+     that keyword as tags[0]) and that are not a size/wattage/brand variant of an existing guide or a keyword another
+     guide already lists in its tags (rule 0.4). Winter first (rule 0.11), all-season allowed, summer-only niches wait.
+   - **Write 6 buyer's guides** per section 3 (`scripts/scaffold-roundup.mjs`, "Format to follow"), one subagent per
+     guide, in parallel. **Products from Amazon only:** each product is found through the Amazon Creators API
+     (SearchItems, `node scripts/amazon-search.mjs "<keywords>" 10`) and has a real ASIN; every spec is taken from that listing and attributed to it; `rating` and
+     `reviewCount` stay empty (never invented); no "Tested" claims. The lead adds each product's ASIN to
+     `src/data/product-asins.json` and its image (GetItems) to `src/data/product-images.json`.
+   - **Wire each guide in** (section 4): cards from 3+ related pages outside the top 40, a row in `best-of.astro`,
+     `priorityGuides` in `astro.config.mjs`, `npm run interlinks`.
+   - Gates (section 5), merge to main, deploy READY, 200s, IndexNow. Commit each guide separately with the subject
+     `Add daily Amazon guide: <slug>`.
+   - **Not in the daily run any more:** winner links, positions 4-10 fixes, supporting articles, format catch-up.
+     `node scripts/bing-learn.mjs` may still be run read-only for the report (it scores new guides as `money_guide`).
+   - Report: the 6 guides (slug, keyword, Bing demand, products with ASINs), Bing site totals vs the prior week, top 5
+     Vercel pages, gates, merge commit, deploy state.
+
 ## 1. Pull 7 days of traffic from Vercel
 
 Use the Vercel MCP tool `aggregate_pageviews` (load it with ToolSearch if needed):

@@ -40,6 +40,7 @@ function tacticOf(subject, body) {
   const o = body.match(/^Tactic:\s*([a-z0-9_-]+)/im); if (o) return o[1];
   if (/^Winners\b/i.test(subject)) return 'winner_links';
   if (/position/i.test(subject) && /fix/i.test(subject)) return 'position_fix';
+  if (/^Add daily Amazon guide/i.test(subject)) return 'money_guide'; // new buyer's guides (owner, Dec 22)
   if (/^WIP/i.test(subject)) return 'supporting'; // drafts commit the new files; only new files count for this tactic
   if (/supporting/i.test(subject)) return 'supporting';
   return null;

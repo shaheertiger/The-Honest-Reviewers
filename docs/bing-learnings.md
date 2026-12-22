@@ -29,10 +29,11 @@ site slowly. This file is the memory of that loop. The section between the AUTO 
 
 | Tactic | Budget | Since |
 |---|---|---|
-| winner_links | ~50 in-paragraph links, 5-6 winners | Dec 7 |
-| position_fix | 4 pages | Dec 7 |
-| supporting | 3 articles for 1 guide | Dec 7 |
-| title_year (test) | 4 pages running (heat tape, basement waterproofing systems, cordless shop vac, oil stain remover); add up to 5 more only when it scores MULTIPLY | Dec 18 |
+| money_guide | 6 Amazon buyer's guides a day (owner, Dec 22: money articles only) | Dec 22 |
+| winner_links | stopped by owner (daily run does money articles only) | Dec 22 |
+| position_fix | stopped by owner | Dec 22 |
+| supporting | stopped by owner | Dec 22 |
+| title_year (test) | 4 pages already changed; still measured, no new pages | Dec 18 |
 
 ## Journal
 
@@ -83,6 +84,10 @@ site slowly. This file is the memory of that loop. The section between the AUTO 
   title changes (CO detector beeping, water heater age, electric snow blower, indoor generator), 3 retailer articles
   for best-portable-generator (Harbor Freight, Home Depot, Lowe's generators) plus 8 paragraph links to that guide.
   Hosts whose best paragraph was a safety or CO warning were skipped rather than given a winner sentence.
+
+- **Dec 22 (later)**: owner switched the daily run to money articles only: 6 Amazon buyer's guides a day, keywords
+  from Bing demand, products only from Amazon (Creators API, real ASINs). Winner links, positions 4-10 fixes and
+  supporting articles stop; the earlier changes stay measured. bing-learn.mjs now scores new guides as `money_guide`.
 
 <!-- AUTO:START -->
 ## Scoreboard (auto, 2026-12-22; Bing weekly data through 2026-12-18)
