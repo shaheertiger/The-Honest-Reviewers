@@ -77,3 +77,13 @@ Keywords from Bing (scripts/bing-keyword-volume.mjs, 90-day searches); products 
 - best-smoke-detector: "best smoke detector" (smoke detector 519)
 - best-ice-scraper: "best ice scraper" (ice scraper 421)
 - best-wood-stove-fan: "best wood stove fan" (wood stove fan 323)
+
+## 2026-12-22, second batch (6 winter + 2 next-season spring; owner)
+- best-snow-chains: "best snow chains" (snow chains 548), winter
+- best-ice-cleats: "best ice cleats" (ice cleats 391), winter
+- best-heated-bird-bath: "best heated bird bath" (heated bird bath 384), winter
+- best-heated-cat-bed: "best heated cat bed" (heated cat bed 343), winter
+- best-car-emergency-kit: "best car emergency kit" (car emergency kit 211), winter
+- best-water-leak-detector: "best water leak detector" (water leak detector 146), winter
+- best-compost-bin: "best compost bin" (compost bin 484), spring (next season)
+- best-pruning-shears: "best pruning shears" (pruning shears 365), spring (next season)
