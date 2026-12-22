@@ -75,16 +75,25 @@ site slowly. This file is the memory of that loop. The section between the AUTO 
   (where to buy kerosene, lamp oil, best snow blower, cordless snow shovel), 3 brand articles for
   best-humidifier-for-bedroom (Levoit, Vicks, Canopy) plus 9 paragraph links to that guide.
 
+- **Dec 22**: no new Bing page data (still through the week of Dec 18), so the partial reads are unchanged (position
+  fixes +18% clicks, winner links +4%, supporting -6%) and every tactic stays WAIT; the budget holds. Site clicks for
+  the full week Dec 14-20 fell to 1,182 (-13%), impressions -26%; Vercel visitors -10%. Winter outage pages keep rising
+  (natural gas generator 74 -> 120 visitors). Today: 48 winner links to 6 pages (heated driveway mats, propane tank
+  sizes, small shop vac, circuit breaker finder, travel power bank, laminate flooring), 4 positions fixes without
+  title changes (CO detector beeping, water heater age, electric snow blower, indoor generator), 3 retailer articles
+  for best-portable-generator (Harbor Freight, Home Depot, Lowe's generators) plus 8 paragraph links to that guide.
+  Hosts whose best paragraph was a safety or CO warning were skipped rather than given a winner sentence.
+
 <!-- AUTO:START -->
-## Scoreboard (auto, 2026-12-21; Bing weekly data through 2026-12-18)
+## Scoreboard (auto, 2026-12-22; Bing weekly data through 2026-12-18)
 
 Each change is compared with its page's 4 weeks before it, from the first Bing week that starts 7+ days after it, and divided by the site-wide trend over the same weeks. A lift of +0% means the page only moved with the site.
 
 | Tactic | Changes | Measured (2+ wks) | Early (1 wk) | Too early | Median click lift | Median impression lift | Median position gain | Call |
 |---|---|---|---|---|---|---|---|---|
-| supporting | 163 | 0 | 148 | 15 | -6% | -15% | 0.2 | **WAIT**: only 0 fully measured (need 5 with 2+ weeks after) |
-| winner_links | 84 | 0 | 30 | 54 | +4% | -13% | 0.2 | **WAIT**: only 0 fully measured (need 5 with 2+ weeks after) |
-| position_fix | 43 | 0 | 10 | 33 | +18% | +101% | -0.2 | **WAIT**: only 0 fully measured (need 5 with 2+ weeks after) |
+| supporting | 164 | 0 | 148 | 16 | -6% | -15% | 0.2 | **WAIT**: only 0 fully measured (need 5 with 2+ weeks after) |
+| winner_links | 90 | 0 | 30 | 60 | +4% | -13% | 0.2 | **WAIT**: only 0 fully measured (need 5 with 2+ weeks after) |
+| position_fix | 47 | 0 | 10 | 37 | +18% | +101% | -0.2 | **WAIT**: only 0 fully measured (need 5 with 2+ weeks after) |
 | title_year | 4 | 0 | 0 | 4 | – | – | – | **WAIT**: only 0 fully measured (need 5 with 2+ weeks after) |
 
 ### Biggest movers so far
@@ -111,16 +120,16 @@ Rank correlation (−1 to +1) of each page feature with clicks, CTR and position
 
 | Feature | Clicks | CTR | Position |
 |---|---|---|---|
-| pages linking in-paragraph | 0.65 | 0.06 | 0.23 |
-| pages linking anywhere | 0.62 | 0.01 | 0.23 |
+| pages linking in-paragraph | 0.67 | 0.06 | 0.23 |
+| pages linking anywhere | 0.64 | 0.01 | 0.23 |
 | title starts with a number | 0.15 | 0.36 | 0.16 |
 | year in title | 0.13 | 0.34 | 0.06 |
 | "Tested" in title | 0.11 | 0.18 | 0.05 |
 | tables | -0.04 | 0.09 | 0.01 |
 | H2 sections | -0.07 | -0.05 | -0.14 |
-| FAQ entries | -0.21 | 0.02 | -0.15 |
+| FAQ entries | -0.21 | 0.01 | -0.16 |
 | vs slug | -0.23 | 0.15 | -0.09 |
 | title length | -0.23 | -0.08 | -0.19 |
-| body words | -0.31 | -0.24 | -0.16 |
+| body words | -0.31 | -0.24 | -0.17 |
 | question/how-to slug | -0.41 | -0.13 | -0.21 |
 <!-- AUTO:END -->
