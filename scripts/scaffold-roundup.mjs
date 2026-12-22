@@ -267,7 +267,7 @@ const schema = {
           <p class="text-xs text-gray-500">{dates.display}</p>
         </div>
         <div class="hidden sm:block ml-auto">
-          <SocialProof users=${q(spec.social)} />
+          <SocialProof />
         </div>
       </div>
     </div>
