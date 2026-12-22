@@ -68,3 +68,12 @@ Batch of 2026-11-25, by niche:
 | 2026-12-04 | `best-water-distiller` | water distiller | VERCEL guide. Source: best-water-filtration-system-for-home (top 5 by visitors, frozen). Bing "water distiller" 378/4wk. Linked from best-countertop-water-filter, best-reverse-osmosis-water-filter-pitcher, best-water-test-kit, best-under-sink-water-filter. All 7 products confirmed via the Amazon Product API |
 | 2026-12-05 | 15 year-round guides (owner request) | coffee maker, cookware set, pillow for side sleepers, pillow for neck pain, wifi extender, blender, microwave, toaster oven air fryer combo, pillow, bed sheets, vacuum sealer, kitchen knife set, upright vacuum, washing machine cleaner, paint for kitchen cabinets | From the Dec 5 Bing related-keywords pull (content/semrush/keywords/bing-evergreen-best-queries-2026-12-05.csv): ~1,000-7,800 Bing impressions per cluster in 90 days, no page before. Structure copied from the top-traffic pages (picks first, ~4,300 words, 15-16 numbered H2s, 7 FAQs, 16 Amazon links). Each linked from 3-5 related non-frozen pages. All products confirmed via the Amazon Product API |
 | 2026-12-05 | `best-winter-boots` | winter boots | Daily BING guide (odd date, winter only). Bing related-keywords pull: ~1,330 impressions/90d across winter/snow boot variants, no page before. Next to the heated apparel pages. Linked from best-heated-gloves, best-heated-vest, best-ski-gloves, best-hand-warmers. All 7 products confirmed via the Amazon Product API |
+
+## 2026-12-22 (money articles only, 6 a day; owner)
+Keywords from Bing (scripts/bing-keyword-volume.mjs, 90-day searches); products from the Amazon Creators API.
+- best-heated-jacket: "best heated jacket" (heated jacket 3,377; best heated jacket 220)
+- best-towel-warmer: "best towel warmer" (towel warmer 6,125; best towel warmer 182)
+- best-heated-socks: "best heated socks" (heated socks 1,839; best heated socks 139)
+- best-smoke-detector: "best smoke detector" (smoke detector 519)
+- best-ice-scraper: "best ice scraper" (ice scraper 421)
+- best-wood-stove-fan: "best wood stove fan" (wood stove fan 323)
