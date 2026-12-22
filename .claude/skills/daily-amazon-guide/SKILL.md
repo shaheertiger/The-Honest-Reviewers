@@ -182,6 +182,18 @@ These come from the analysis of the Nov 6-17 traffic jump: what made it, and wha
      `priorityGuides` in `astro.config.mjs`, `npm run interlinks`.
    - Gates (section 5), merge to main, deploy READY, 200s, IndexNow. Commit each guide separately with the subject
      `Add daily Amazon guide: <slug>`.
+   - **Seasonality: current season AND the next one** (owner, Dec 22: "also write based on seasonality and even write on
+     the next upcoming season", "add all in daily routine"). Of the 6 guides, write **4 for the current season and 2 for
+     the next season**, so next-season pages are indexed 6-10 weeks before their peak. Seasons by month:
+     - Dec-Feb: current = winter (heating, heated apparel/bedding, outage power, snow and ice, winter car, fire/smoke
+       safety, frozen pipes); next = spring (lawn and garden, seed starting, pressure washers, gutters, sump pumps and
+       spring rain, spring cleaning, allergy season air purifiers, bikes).
+     - Mar-May: current = spring; next = summer (grills, AC and fans, pools, outdoor living, mosquitoes, camping).
+     - Jun-Aug: current = summer; next = fall (leaf blowers, gutter cleaning, chimney and firewood, furnace filters,
+       weatherproofing, back to school).
+     - Sep-Nov: current = fall; next = winter.
+     Next-season guides still need Bing demand for the head term. This overrides rule 0.11's "summer niches wait" for the
+     next season's 2 guides only. All-season guides may fill a current-season slot when no honest seasonal gap is left.
    - **Not in the daily run any more:** winner links, positions 4-10 fixes, supporting articles, format catch-up.
      `node scripts/bing-learn.mjs` may still be run read-only for the report (it scores new guides as `money_guide`).
    - Report: the 6 guides (slug, keyword, Bing demand, products with ASINs), Bing site totals vs the prior week, top 5
