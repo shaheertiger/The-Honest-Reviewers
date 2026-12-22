@@ -87,3 +87,11 @@ Keywords from Bing (scripts/bing-keyword-volume.mjs, 90-day searches); products 
 - best-water-leak-detector: "best water leak detector" (water leak detector 146), winter
 - best-compost-bin: "best compost bin" (compost bin 484), spring (next season)
 - best-pruning-shears: "best pruning shears" (pruning shears 365), spring (next season)
+
+## 2026-12-22, third batch (4 winter + 2 next-season spring; owner)
+- best-boot-dryer: "best boot dryer" (boot dryer 727), winter
+- best-chimney-cap: "best chimney cap" (chimney cap 646), winter
+- best-heated-slippers: "best heated slippers" (heated slippers 627), winter
+- best-fireplace-screen: "best fireplace screen" (fireplace screen 558), winter
+- best-wheelbarrow: "best wheelbarrow" (wheelbarrow 1,789), spring (next season)
+- best-sprinkler: "best sprinkler" (sprinkler 515), spring (next season)
