@@ -95,3 +95,12 @@ Keywords from Bing (scripts/bing-keyword-volume.mjs, 90-day searches); products 
 - best-fireplace-screen: "best fireplace screen" (fireplace screen 558), winter
 - best-wheelbarrow: "best wheelbarrow" (wheelbarrow 1,789), spring (next season)
 - best-sprinkler: "best sprinkler" (sprinkler 515), spring (next season)
+
+## 2026-12-23 daily run (4 winter + 2 next-season spring)
+- best-fire-extinguisher: "best fire extinguisher" (fire extinguisher 5,563), winter
+- best-candle-warmer: "best candle warmer" (candle warmer 5,114), winter
+- best-snow-sled: "best snow sled" (snow sled 298), winter
+- best-heated-dog-bed: "best heated dog bed" (heated dog bed 275), winter
+- best-bird-feeder: "best bird feeder" (bird feeder 562), spring (next season)
+- best-rain-barrel: "best rain barrel" (rain barrel 253), spring (next season)
+Skipped: fireplace insert (best-electric-fireplace lists "electric fireplace insert"), wood pellets (weak Amazon catalogue).
