@@ -104,3 +104,12 @@ Keywords from Bing (scripts/bing-keyword-volume.mjs, 90-day searches); products 
 - best-bird-feeder: "best bird feeder" (bird feeder 562), spring (next season)
 - best-rain-barrel: "best rain barrel" (rain barrel 253), spring (next season)
 Skipped: fireplace insert (best-electric-fireplace lists "electric fireplace insert"), wood pellets (weak Amazon catalogue).
+
+## 2026-12-24 daily run (4 winter + 2 next-season spring)
+- best-balaclava: "best balaclava" (balaclava 4,139), winter
+- best-wool-socks: "best wool socks" (wool socks 1,689), winter
+- best-ski-goggles: "best ski goggles" (ski goggles 1,399), winter
+- best-snowshoes: "best snowshoes" (snowshoes 552), winter
+- best-bike-rack: "best bike rack" (bike rack 503), spring (next season)
+- best-potting-soil: "best potting soil" (potting soil 350), spring (next season)
+Note: Amazon returns no image for FoxFarm Ocean Forest 12 qt (B08W2CB7GV); the card shows the no-image placeholder.
