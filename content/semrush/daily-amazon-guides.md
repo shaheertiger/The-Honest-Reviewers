@@ -113,3 +113,12 @@ Skipped: fireplace insert (best-electric-fireplace lists "electric fireplace ins
 - best-bike-rack: "best bike rack" (bike rack 503), spring (next season)
 - best-potting-soil: "best potting soil" (potting soil 350), spring (next season)
 Note: Amazon returns no image for FoxFarm Ocean Forest 12 qt (B08W2CB7GV); the card shows the no-image placeholder.
+
+## 2026-12-25 daily run (4 winter + 2 next-season spring)
+- best-ear-muffs: "best ear muffs" (ear muffs 1,114), winter
+- best-snow-pants: "best snow pants" (snow pants 1,004), winter
+- best-fleece-jacket: "best fleece jacket" (fleece jacket 1,720), winter
+- best-thermal-underwear: "best thermal underwear" (thermal underwear 357), winter
+- best-trellis: "best trellis" (trellis 2,962), spring (next season)
+- best-bike-helmet: "best bike helmet" (bike helmet 387), spring (next season)
+Skipped: heated mattress pad (owned by heated-mattress-pad-vs-electric-blanket), ice melt, pipe insulation, heat tape, lantern (existing pages).
