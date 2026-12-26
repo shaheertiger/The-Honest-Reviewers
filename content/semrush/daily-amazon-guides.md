@@ -122,3 +122,12 @@ Note: Amazon returns no image for FoxFarm Ocean Forest 12 qt (B08W2CB7GV); the c
 - best-trellis: "best trellis" (trellis 2,962), spring (next season)
 - best-bike-helmet: "best bike helmet" (bike helmet 387), spring (next season)
 Skipped: heated mattress pad (owned by heated-mattress-pad-vs-electric-blanket), ice melt, pipe insulation, heat tape, lantern (existing pages).
+
+## 2026-12-26 daily run (4 winter + 2 next-season spring)
+- best-heating-pad: "best heating pad" (heating pad 2,864), winter
+- best-puffer-jacket: "best puffer jacket" (puffer jacket 2,190), winter
+- best-mittens: "best mittens" (mittens 2,090), winter
+- best-flannel-sheets: "best flannel sheets" (flannel sheets 1,635), winter
+- best-rain-boots: "best rain boots" (rain boots 1,572), spring (next season)
+- best-bike-lights: "best bike lights" (bike lights 277), spring (next season)
+Skipped: mulch (thin Amazon catalogue; mulching pages exist), cordless snow shovel (page exists).
