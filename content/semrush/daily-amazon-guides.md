@@ -131,3 +131,12 @@ Skipped: heated mattress pad (owned by heated-mattress-pad-vs-electric-blanket),
 - best-rain-boots: "best rain boots" (rain boots 1,572), spring (next season)
 - best-bike-lights: "best bike lights" (bike lights 277), spring (next season)
 Skipped: mulch (thin Amazon catalogue; mulching pages exist), cordless snow shovel (page exists).
+
+## 2026-12-27 daily run (4 winter + 2 next-season spring)
+- best-weighted-blanket: "best weighted blanket" (weighted blanket 4,290), winter
+- best-ski-helmet: "best ski helmet" (ski helmet 511), winter
+- best-hot-water-bottle: "best hot water bottle" (hot water bottle 609), winter
+- best-down-comforter: "best down comforter" (down comforter 382), winter
+- best-squeegee: "best squeegee" (squeegee 1,927), spring cleaning (next season)
+- best-bike-lock: "best bike lock" (bike lock 236), spring (next season)
+Skipped: hepa air purifier (five air purifier guides exist), car battery charger (best-battery-maintainer overlap), parka (covered by best-puffer-jacket).

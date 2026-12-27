@@ -47,6 +47,12 @@ function lastmodFor(slug) {
 // Buyer's guides that target high-volume search terms. They get a higher
 // sitemap priority than the 0.5 default so crawlers reach them sooner.
 const priorityGuides = new Set([
+  'best-weighted-blanket',
+  'best-ski-helmet',
+  'best-hot-water-bottle',
+  'best-down-comforter',
+  'best-squeegee',
+  'best-bike-lock',
   'best-heating-pad',
   'best-puffer-jacket',
   'best-mittens',
