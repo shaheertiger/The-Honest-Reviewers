@@ -140,3 +140,11 @@ Skipped: mulch (thin Amazon catalogue; mulching pages exist), cordless snow shov
 - best-squeegee: "best squeegee" (squeegee 1,927), spring cleaning (next season)
 - best-bike-lock: "best bike lock" (bike lock 236), spring (next season)
 Skipped: hepa air purifier (five air purifier guides exist), car battery charger (best-battery-maintainer overlap), parka (covered by best-puffer-jacket).
+
+## 2026-12-28 daily run (4 winter + 2 next-season spring)
+- best-thermos: "best thermos" (thermos 2,047), winter
+- best-ice-skates: "best ice skates" (ice skates 1,067), winter
+- best-leg-warmers: "best leg warmers" (leg warmers 1,063), winter
+- best-insulated-coveralls: "best insulated coveralls" (insulated coveralls 324), winter
+- best-tiller: "best tiller" (tiller 728 + rototiller 345), spring (next season)
+- best-landscape-fabric: "best landscape fabric" (landscape fabric 156 + weed barrier 92), spring (next season)
