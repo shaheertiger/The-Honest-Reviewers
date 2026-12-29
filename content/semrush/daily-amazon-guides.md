@@ -148,3 +148,11 @@ Skipped: hepa air purifier (five air purifier guides exist), car battery charger
 - best-insulated-coveralls: "best insulated coveralls" (insulated coveralls 324), winter
 - best-tiller: "best tiller" (tiller 728 + rototiller 345), spring (next season)
 - best-landscape-fabric: "best landscape fabric" (landscape fabric 156 + weed barrier 92), spring (next season)
+
+## 2026-12-29 daily run (4 winter + 2 next-season spring)
+- best-fire-starter: "best fire starter" (fire starter 488), winter
+- best-fireplace-tool-set: "best fireplace tool set" (fireplace tool set 149), winter
+- best-trapper-hat: "best trapper hat" (trapper hat 641), winter
+- best-sherpa-blanket: "best sherpa blanket" (sherpa blanket 484), winter
+- best-balance-bike: "best balance bike" (balance bike 763), spring (next season)
+- best-garden-cart: "best garden cart" (garden cart 190), spring (next season)
