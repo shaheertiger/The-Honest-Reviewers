@@ -156,3 +156,11 @@ Skipped: hepa air purifier (five air purifier guides exist), car battery charger
 - best-sherpa-blanket: "best sherpa blanket" (sherpa blanket 484), winter
 - best-balance-bike: "best balance bike" (balance bike 763), spring (next season)
 - best-garden-cart: "best garden cart" (garden cart 190), spring (next season)
+
+## 2026-12-30 daily run (4 winter + 2 next-season spring)
+- best-beanie: "best beanie" (beanie 2,525 + winter hat 541), winter
+- best-winter-scarf: "best winter scarf" (scarf 2,628), winter
+- best-neck-gaiter: "best neck gaiter" (neck gaiter 598), winter
+- best-work-gloves: "best work gloves" (work gloves 527), winter
+- best-tricycle: "best tricycle" (tricycle 948), spring (next season)
+- best-grow-light: "best grow light" (grow light 215), spring (next season)
