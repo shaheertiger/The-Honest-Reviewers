@@ -164,3 +164,11 @@ Skipped: hepa air purifier (five air purifier guides exist), car battery charger
 - best-work-gloves: "best work gloves" (work gloves 527), winter
 - best-tricycle: "best tricycle" (tricycle 948), spring (next season)
 - best-grow-light: "best grow light" (grow light 215), spring (next season)
+
+## 2026-12-31 daily run (4 winter + 2 next-season spring)
+- best-slipper-socks: "best slipper socks" (slipper socks 768), winter
+- best-windshield-cover: "best windshield cover" (windshield cover 243), winter
+- best-heated-seat-cushion: "best heated seat cushion" (heated seat cushion 227), winter
+- best-boot-tray: "best boot tray" (boot tray 179), winter
+- best-bike-pump: "best bike pump" (bike pump 120), spring (next season)
+- best-garden-gloves: "best garden gloves" (garden gloves 109), spring (next season)
