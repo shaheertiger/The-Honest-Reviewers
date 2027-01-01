@@ -172,3 +172,12 @@ Skipped: hepa air purifier (five air purifier guides exist), car battery charger
 - best-boot-tray: "best boot tray" (boot tray 179), winter
 - best-bike-pump: "best bike pump" (bike pump 120), spring (next season)
 - best-garden-gloves: "best garden gloves" (garden gloves 109), spring (next season)
+
+## 2027-01-01 daily run (4 winter + 2 next-season spring)
+- best-wood-pellets: "best wood pellets" (wood pellets 418), winter
+- best-hunting-boots: "best hunting boots" (hunting boots 500), winter
+- best-heated-insoles: "best heated insoles" (heated insoles 122 + boot warmers 121 + foot warmer 139), winter
+- best-glove-liners: "best glove liners" (glove liners 160), winter
+- best-roller-skates: "best roller skates" (roller skates 1,814), spring (next season)
+- best-hummingbird-feeder: "best hummingbird feeder" (hummingbird feeder 247), spring (next season)
+- Titles from today use "in 2027" (brief updated for the new year).
