@@ -181,3 +181,11 @@ Skipped: hepa air purifier (five air purifier guides exist), car battery charger
 - best-roller-skates: "best roller skates" (roller skates 1,814), spring (next season)
 - best-hummingbird-feeder: "best hummingbird feeder" (hummingbird feeder 247), spring (next season)
 - Titles from today use "in 2027" (brief updated for the new year).
+
+## 2027-01-02 daily run (4 winter + 2 next-season spring)
+- best-flannel-shirt: "best flannel shirt" (flannel shirt 562), winter
+- best-wool-blanket: "best wool blanket" (wool blanket 319), winter
+- best-portable-car-heater: "best portable car heater" (portable car heater 192 + car heater 193), winter
+- best-hot-chocolate-maker: "best hot chocolate maker" (hot chocolate maker 431), winter
+- best-skateboard: "best skateboard" (skateboard 2,921), spring (next season)
+- best-rake: "best rake" (rake 1,093 + leaf rake 151), spring (next season)
